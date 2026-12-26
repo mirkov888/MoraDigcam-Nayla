@@ -7,7 +7,7 @@ stiker 360, Lab Editor/Pro/Timelapse/LUT/Dual/QR, Field Recorder, stabilisasi
 video, foto 108MP bila HAL membuka, rekam berhenti tersimpan saat layar mati.
 
 Package `com.mora.digcam.test`, terpisah dari Mora Digcam versi Claude.
-Basis source: v5.3-tes32 (versionCode 61). Preset Hi8 dipertahankan persis.
+Basis source: v5.3-tes33 (versionCode 62). Preset Hi8 dipertahankan persis.
 
 Dibuat oleh Mora.
 
