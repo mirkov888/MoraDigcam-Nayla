@@ -1,7 +1,7 @@
 """Gambar 29 kamera dan roll film Mora (desain sendiri) untuk rak pilihan kamera."""
 import cairosvg, os
 INK = '#1E1F24'
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'src', 'main')
 
 def rect(x, y, w, h, r, fill, stroke=INK, sw=5, extra=''):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
@@ -240,6 +240,7 @@ CAMS = [
     camcorder('#14803C', '#2C2E34'),              # MINIDV TC BREAK
     compact('#F6F5F1', '#C9C8C2'),                    # NATURAL
 ]
+os.makedirs(os.path.join(ROOT, 'res', 'drawable-xxhdpi'), exist_ok=True)
 for i, body in enumerate(CAMS):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270" viewBox="0 0 360 270">{body}</svg>'
     cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(ROOT, 'res/drawable-xxhdpi', f'cam_{i}.png'))

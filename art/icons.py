@@ -1,7 +1,7 @@
 """10 icon pastel Mora Digcam (digambar sendiri) + 1 dari gambar kiriman pengguna."""
 import cairosvg, io, os, sys
 from PIL import Image, ImageFilter, ImageDraw
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'src', 'main')
 INK = '#3A3350'
 
 def r(x, y, w, h, rx, f, sw=7, st=INK):
@@ -83,6 +83,8 @@ def photo(path_in):
 
 def save(name, bg, fg):
     d = os.path.join(ROOT, 'res', 'drawable-xxxhdpi')
+    os.makedirs(d, exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'res', 'mipmap-anydpi-v26'), exist_ok=True)
     bg.save(os.path.join(d, f'icon_{name}_bg.png'), optimize=True)
     fg.save(os.path.join(d, f'icon_{name}_fg.png'), optimize=True)
     with open(os.path.join(ROOT, 'res', 'mipmap-anydpi-v26', f'icon_{name}.xml'), 'w') as f:
@@ -104,4 +106,14 @@ m = Image.new('L', (288, 288), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 28
 for i, im in enumerate(sheet):
     cut = im.crop((72, 72, 360, 360))
     out.paste(cut.resize((216, 216)), ((i % 5) * 240 + 12, (i // 5) * 240 + 12), m.resize((216, 216)))
+os.makedirs('/tmp/render', exist_ok=True)
 out.save('/tmp/render/icons.png')
+# Ikon utama dan VHS Pop dari SVG repo; VHS Pop foto pengguna tidak disimpan di repo.
+for src, dst in [('bg.svg','ic_bg.png'), ('fg.svg','ic_fg.png')]:
+    svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), src), 'rb').read()
+    cairosvg.svg2png(bytestring=svg, write_to=os.path.join(ROOT, 'res', 'drawable-xxxhdpi', dst), output_width=432, output_height=432)
+if not p:
+    import shutil
+    d = os.path.join(ROOT, 'res', 'drawable-xxxhdpi')
+    shutil.copy(os.path.join(d, 'icon_digicam_bg.png'), os.path.join(d, 'icon_vhspop_bg.png'))
+    shutil.copy(os.path.join(d, 'icon_digicam_fg.png'), os.path.join(d, 'icon_vhspop_fg.png'))
