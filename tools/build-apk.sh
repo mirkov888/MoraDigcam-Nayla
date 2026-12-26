@@ -12,6 +12,13 @@ OUT=out
 rm -rf "$OUT"
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
+# PNG biner tidak ikut snapshot teks; generate dari script art bila belum ada.
+if [ ! -f app/src/main/res/drawable-xxhdpi/cam_0.png ] || [ ! -f app/src/main/res/drawable-xxxhdpi/ic_bg.png ]; then
+  python3 -m pip install --quiet cairosvg pillow
+  python3 art/cams.py
+  python3 art/icons.py
+fi
+
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/compiled.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" \
   --manifest app/src/main/AndroidManifest.xml \
