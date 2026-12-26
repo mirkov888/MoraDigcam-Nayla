@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build APK Mora Digcam Nayla tanpa Gradle: aapt2 + javac + d8 + zipalign + apksigner.
-# Keystore TIDAK disimpan di repo. CI membuat debug keystore sementara;
-# APK CI sertifikatnya beda dari build lokal, tidak bisa menimpa install lama.
+# Keystore TIDAK disimpan di repo. CI membaca keystore yang sama dengan
+# build lokal tes33 dari GitHub Secrets; tanpa secret jatuh ke debug sementara.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,17 +11,6 @@ JAR="$SDK/platforms/android-35/android.jar"
 OUT=out
 rm -rf "$OUT"
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
-
-# PNG biner tidak ikut snapshot teks; generate dari script art bila belum ada.
-if [ ! -f app/src/main/res/drawable-xxhdpi/cam_0.png ] || [ ! -f app/src/main/res/drawable-xxxhdpi/ic_bg.png ]; then
-  # Runner Ubuntu memakai PEP 668 (externally-managed-environment):
-  # pip sistem ditolak, jadi generate PNG lewat venv sementara.
-  VENV="$OUT/art-venv"
-  python3 -m venv "$VENV"
-  "$VENV/bin/pip" install --quiet cairosvg pillow
-  "$VENV/bin/python" art/cams.py
-  "$VENV/bin/python" art/icons.py
-fi
 
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/compiled.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" \
@@ -42,13 +31,51 @@ if [ -d app/src/main/jniLibs ]; then
 fi
 "$BT/zipalign" -f 4 "$OUT/with-dex.apk" "$OUT/aligned.apk"
 
-KS="${MORA_KEYSTORE:-$OUT/debug.keystore}"
-if [ ! -f "$KS" ]; then
+# Signing: utamakan keystore yang sama dengan build lokal tes33 lewat
+# GitHub Secrets (MORA_KEYSTORE_BASE64, MORA_KEYSTORE_PASSWORD,
+# MORA_KEY_ALIAS, MORA_KEY_PASSWORD) supaya APK CI bisa menimpa install lama.
+# Nilai secret tidak pernah dicetak; file keystore sementara dihapus sesudah sign.
+EXPECTED_SHA256="225fe7d9645f5f3831494b2c4168721aa9588f355a485d16cdb764f3696e9ce7"
+TMP_KS=""
+cleanup_ks() { [ -n "$TMP_KS" ] && rm -f "$TMP_KS"; }
+trap cleanup_ks EXIT
+
+if [ -n "${MORA_KEYSTORE_BASE64:-}" ]; then
+  : "${MORA_KEYSTORE_PASSWORD:?Secret MORA_KEYSTORE_PASSWORD kosong}"
+  : "${MORA_KEY_ALIAS:?Secret MORA_KEY_ALIAS kosong}"
+  : "${MORA_KEY_PASSWORD:?Secret MORA_KEY_PASSWORD kosong}"
+  TMP_KS="$(mktemp)"
+  chmod 600 "$TMP_KS"
+  printf '%s' "$MORA_KEYSTORE_BASE64" | base64 -d > "$TMP_KS"
+  "$BT/apksigner" sign --ks "$TMP_KS" \
+    --ks-pass env:MORA_KEYSTORE_PASSWORD \
+    --key-pass env:MORA_KEY_PASSWORD \
+    --ks-key-alias "$MORA_KEY_ALIAS" \
+    --out "$OUT/MoraDigcam-Nayla.apk" "$OUT/aligned.apk"
+  cleanup_ks; TMP_KS=""
+  CERT="$("$BT/apksigner" verify --print-certs "$OUT/MoraDigcam-Nayla.apk" \
+    | grep -i 'SHA-256 digest' | head -1 | grep -oiE '[0-9a-f]{64}' | tr 'A-F' 'a-f')"
+  if [ "$CERT" != "$EXPECTED_SHA256" ]; then
+    echo "FAIL: fingerprint sertifikat APK CI tidak sama dengan tes33 lokal." >&2
+    echo "Periksa secret MORA_KEYSTORE_BASE64/MORA_KEY_ALIAS, jangan install APK ini menimpa." >&2
+    exit 1
+  fi
+  echo "OK: APK ditandatangani keystore yang sama dengan tes33, bisa menimpa install lama."
+elif [ -n "${MORA_KEYSTORE:-}" ] && [ -f "${MORA_KEYSTORE:-}" ]; then
+  "$BT/apksigner" sign --ks "$MORA_KEYSTORE" \
+    --ks-pass env:MORA_KEYSTORE_PASSWORD \
+    --key-pass env:MORA_KEY_PASSWORD \
+    --ks-key-alias "${MORA_KEY_ALIAS:-androiddebugkey}" \
+    --out "$OUT/MoraDigcam-Nayla.apk" "$OUT/aligned.apk"
+else
+  echo "::warning::Secret keystore kosong, memakai debug keystore sementara. APK ini TIDAK bisa menimpa install tes33 lokal, jangan uninstall demi memasangnya."
+  KS="$OUT/debug.keystore"
   keytool -genkeypair -keystore "$KS" -storepass android -keypass android \
     -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=Mora Digcam Nayla,O=Mora,C=ID"
+    -dname "CN=Mora Digcam Nayla,O=Mora,C=ID" >/dev/null 2>&1
+  "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
+    --out "$OUT/MoraDigcam-Nayla.apk" "$OUT/aligned.apk"
+  rm -f "$KS"
 fi
-"$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-  --out "$OUT/MoraDigcam-Nayla.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify "$OUT/MoraDigcam-Nayla.apk"
 echo BUILD_OK "$OUT/MoraDigcam-Nayla.apk"
