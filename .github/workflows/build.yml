@@ -32,17 +32,19 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install build-tools dan platform
-        run: sdkmanager "build-tools;35.0.0" "platforms;android-35" "ndk;26.3.11579264"
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "build-tools;35.0.0" "platforms;android-35" "ndk;26.3.11579264"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
       - name: Build Rust core untuk Android
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.3.11579264
         run: |
-          set -euo pipefail
+          set -euxo pipefail
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/26.3.11579264"
+          test -d "$ANDROID_NDK_HOME"
           TC="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android29-clang"
           export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$TC/armv7a-linux-androideabi29-clang"
