@@ -1,0 +1,28 @@
+# Build output
+out/
+build/
+build-tes/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Rust
+target/
+Cargo.lock.orig
+app/src/main/jniLibs/
+
+# Keystore dan secret: JANGAN pernah commit
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
