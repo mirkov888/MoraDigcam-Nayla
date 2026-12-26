@@ -14,9 +14,13 @@ mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
 # PNG biner tidak ikut snapshot teks; generate dari script art bila belum ada.
 if [ ! -f app/src/main/res/drawable-xxhdpi/cam_0.png ] || [ ! -f app/src/main/res/drawable-xxxhdpi/ic_bg.png ]; then
-  python3 -m pip install --quiet cairosvg pillow
-  python3 art/cams.py
-  python3 art/icons.py
+  # Runner Ubuntu memakai PEP 668 (externally-managed-environment):
+  # pip sistem ditolak, jadi generate PNG lewat venv sementara.
+  VENV="$OUT/art-venv"
+  python3 -m venv "$VENV"
+  "$VENV/bin/pip" install --quiet cairosvg pillow
+  "$VENV/bin/python" art/cams.py
+  "$VENV/bin/python" art/icons.py
 fi
 
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/compiled.zip"
