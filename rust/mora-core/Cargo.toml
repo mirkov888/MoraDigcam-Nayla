@@ -1,0 +1,17 @@
+[package]
+name = "mora-core"
+version = "0.1.0"
+edition = "2021"
+description = "Inti Rust Mora Digcam Nayla: resep, rig, LUT, blend filter"
+license-file = "../../LICENSE-STATUS.md"
+
+[lib]
+name = "mora_core"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
