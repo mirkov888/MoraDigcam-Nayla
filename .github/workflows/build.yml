@@ -63,6 +63,11 @@ jobs:
              ../../app/src/main/jniLibs/x86_64/
 
       - name: Build APK (aapt2 + javac + d8, tanpa Gradle)
+        env:
+          MORA_KEYSTORE_BASE64: ${{ secrets.MORA_KEYSTORE_BASE64 }}
+          MORA_KEYSTORE_PASSWORD: ${{ secrets.MORA_KEYSTORE_PASSWORD }}
+          MORA_KEY_ALIAS: ${{ secrets.MORA_KEY_ALIAS }}
+          MORA_KEY_PASSWORD: ${{ secrets.MORA_KEY_PASSWORD }}
         run: bash tools/build-apk.sh
 
       - name: Upload APK
