@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Required on every map (04-INTEGRATIONS §D, ODbL); not translated. -->
+    <string name="map_attribution" translatable="false">© OpenStreetMap contributors, Protomaps</string>
+    <string name="map_attribution_online" translatable="false">© OpenFreeMap © OpenMapTiles © OpenStreetMap</string>
+    <string name="map_attribution_both" translatable="false">© OpenFreeMap © OpenMapTiles © OpenStreetMap, Protomaps</string>
+    <!-- After one of the credits above, when place files are drawn (T27.7) -->
+    <string name="map_attribution_places" translatable="false">Overture Maps Foundation</string>
+
+    <!-- Interactive map page (Fase 19) -->
+    <string name="map_detail_back">Back</string>
+    <string name="map_detail_no_tiles">The map needs internet or an offline map. Only the route is shown.</string>
+    <string name="map_detail_to_2d">Switch to 2D view</string>
+    <string name="map_detail_to_3d">Switch to 3D view</string>
+    <string name="map_detail_mode_2d">2D</string>
+    <string name="map_detail_mode_3d">3D</string>
+    <string name="map_detail_recenter">Show the whole route</string>
+    <string name="map_detail_zoom_in">Zoom in</string>
+    <string name="map_detail_zoom_out">Zoom out</string>
+    <string name="map_detail_slow">Slow</string>
+    <string name="map_detail_fast">Fast</string>
+    <string name="map_detail_start">Start</string>
+    <string name="map_detail_finish">Finish</string>
+
+    <!-- Picking an earlier ride on a route (T29.1b, T29.2) -->
+    <string name="ride_pick_fastest">FASTEST</string>
+    <string name="ride_pick_hr">HR %1$d</string>
+    <string name="ride_pick_no_hr">no HR</string>
+    <string name="link_no_app">No app on this phone can open links.</string>
+
+    <!-- Weather forecast (T26.1, T26.3) -->
+    <string name="weather_rain_now">Rain is likely now</string>
+    <string name="weather_rain_at">Rain is likely around %1$s</string>
+    <string name="weather_source">Weather data by Open-Meteo.com (CC BY 4.0)</string>
+    <string name="planner_map_locate">My location</string>
+</resources>
