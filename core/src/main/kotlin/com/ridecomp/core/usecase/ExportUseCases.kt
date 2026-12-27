@@ -19,6 +19,7 @@ import com.ridecomp.core.source.Clock
 import com.ridecomp.core.util.Outcome
 import com.ridecomp.core.util.asFailure
 import com.ridecomp.core.util.asSuccess
+import com.ridecomp.core.util.getOrNull
 import com.ridecomp.core.util.runCatchingCancellable
 import java.time.Instant
 import java.time.ZoneId
@@ -189,7 +190,7 @@ public class ExportGpxUseCase(
                 val writer = GpxWriter(sink)
                 writer.begin(activity.name, activity.startedAtMs, markers.getForActivity(activity.id))
                 repository.forEachSample(activity.id, writer::addPoint)
-                writer.end(markers.getForActivity(activity.id))
+                writer.end()
             }
         }
         return result.fold(
@@ -215,7 +216,7 @@ public class ExportKmlUseCase(
             val writer = KmlWriter(object : ByteSink { override fun write(bytes: ByteArray) { buffer.write(bytes) } })
             writer.begin(activity.name)
             repository.forEachSample(activity.id, writer::addPoint)
-            writer.end()
+            writer.end(markers.getForActivity(activity.id))
             val bytes = if (format == ExportFormat.KMZ) KmzPacker.pack(buffer.toByteArray()) else buffer.toByteArray()
             store.write(fileName, bytes)
         }

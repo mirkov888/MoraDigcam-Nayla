@@ -18,5 +18,5 @@ public interface MarkerRepository {
 public object EmptyMarkerRepository : MarkerRepository {
     override suspend fun add(marker: RideMarker): Long = 0L
     override suspend fun getForActivity(activityId: Long): List<RideMarker> = emptyList()
-    override suspend fun setPhoto(markerId: Long, photoUri: String?) = Unit
+    override suspend fun setPhoto(markerId: Long, photoUri: String?): Unit = Unit
 }

@@ -15,7 +15,7 @@ export FIT/GPX/KML/KMZ, widget dan Quick Settings tile. Bahasa Indonesia/Inggris
 - Nama aplikasi: **Mora RideCompUltimate**
 - applicationId: `com.mora.ridecomp` (package internal Kotlin tetap
   `com.ridecomp.*` supaya diff kecil dan aman)
-- Versi: `0.13.0-mora.7` (versionCode 137)
+- Versi: `0.13.0-mora.8` (versionCode 138)
 - Icon: kepala bajak laut hitam memakai topi cowboy, background pink pastel
   (`docs/brand/MoraRideComp-banner.png`, `MoraRideComp-icon-1024.png`)
 

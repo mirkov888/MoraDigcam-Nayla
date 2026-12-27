@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -136,19 +137,26 @@ fun RideCompBottomNav(
             ) {
                 val half = items.size / 2
                 // weight() lives on direct Row children only; tabs fill their weighted box.
+                // The RowScope is captured explicitly so the tab boxes stay direct Row children
+                // even inside the forEachIndexed lambdas.
+                val rowScope = this
                 items.subList(0, half).forEachIndexed { index, item ->
-                    Box(modifier = Modifier.weight(1f)) {
-                        NavTab(item, labelStyle, modifier = Modifier.fillMaxWidth()) { onSelect(index) }
-                    }
+                    with(rowScope) { NavTabBox(item, labelStyle) { onSelect(index) } }
                 }
                 NavFabButton(centerItem, modifier = Modifier.weight(1f), onClick = onCenterClick)
                 items.subList(half, items.size).forEachIndexed { offset, item ->
-                    Box(modifier = Modifier.weight(1f)) {
-                        NavTab(item, labelStyle, modifier = Modifier.fillMaxWidth()) { onSelect(half + offset) }
-                    }
+                    with(rowScope) { NavTabBox(item, labelStyle) { onSelect(half + offset) } }
                 }
             }
         }
+    }
+}
+
+/** One bottom-nav tab in its equal share of the bar; [RowScope] receiver keeps weight() a direct Row child. */
+@Composable
+private fun RowScope.NavTabBox(item: BottomNavItem, labelStyle: TextStyle, onClick: () -> Unit) {
+    Box(modifier = Modifier.weight(1f)) {
+        NavTab(item, labelStyle, modifier = Modifier.fillMaxWidth(), onClick = onClick)
     }
 }
 
