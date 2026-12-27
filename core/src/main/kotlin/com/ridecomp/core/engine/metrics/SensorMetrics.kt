@@ -8,6 +8,7 @@ import com.ridecomp.core.config.Units
 import com.ridecomp.core.model.RidingPosition
 import com.ridecomp.core.model.Sex
 import com.ridecomp.core.model.Surface
+import com.ridecomp.core.engine.rust.MoraRustCore
 import com.ridecomp.core.util.RollingAverage
 import kotlin.math.atan
 import kotlin.math.cos
@@ -96,11 +97,19 @@ public object Zones {
         return if (index < 0) upperPercents.size + 1 else index + 1
     }
 
-    public fun heartRate(bpm: Int?, hrMax: Int?): Int? =
-        of(bpm, hrMax, HeartRateConfig.ZONE_UPPER_PERCENT_HR_MAX, isUpperInclusive = false)
+    public fun heartRate(bpm: Int?, hrMax: Int?): Int? {
+        if (bpm != null && hrMax != null && hrMax > 0) {
+            MoraRustCore.heartRateZone(bpm, hrMax)?.let { return it }
+        }
+        return of(bpm, hrMax, HeartRateConfig.ZONE_UPPER_PERCENT_HR_MAX, isUpperInclusive = false)
+    }
 
-    public fun power(watts: Int?, ftp: Int?): Int? =
-        of(watts, ftp, PowerConfig.ZONE_UPPER_PERCENT_FTP, isUpperInclusive = true)
+    public fun power(watts: Int?, ftp: Int?): Int? {
+        if (watts != null && ftp != null && ftp > 0) {
+            MoraRustCore.powerZone(watts, ftp)?.let { return it }
+        }
+        return of(watts, ftp, PowerConfig.ZONE_UPPER_PERCENT_FTP, isUpperInclusive = true)
+    }
 }
 
 /** Inputs of the estimated power model. */
@@ -121,6 +130,15 @@ public data class PowerModelInput(
  */
 public object EstimatedPowerModel {
     public fun watts(input: PowerModelInput): Int {
+        MoraRustCore.estimatedPowerW(
+            input.totalMassKg,
+            input.speedMps,
+            input.accelerationMps2,
+            input.gradePercent,
+            input.surface.ordinal,
+            input.position.ordinal,
+            input.airDensityKgM3,
+        )?.let { return it.roundToInt() }
         val theta = atan(input.gradePercent / Units.PERCENT)
         val crr = when (input.surface) {
             Surface.ROAD -> EstimatedPowerConfig.CRR_ROAD

@@ -1,5 +1,6 @@
 package com.ridecomp.core.engine.geo
 
+import com.ridecomp.core.engine.rust.MoraRustCore
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -18,6 +19,7 @@ public object GeoMath {
 
     /** Great-circle distance in meters between two WGS84 points (haversine). */
     public fun distanceM(lat1Deg: Double, lon1Deg: Double, lat2Deg: Double, lon2Deg: Double): Double {
+        MoraRustCore.distanceM(lat1Deg, lon1Deg, lat2Deg, lon2Deg)?.let { return it }
         val lat1 = Math.toRadians(lat1Deg)
         val lat2 = Math.toRadians(lat2Deg)
         val dLat = lat2 - lat1
@@ -30,6 +32,7 @@ public object GeoMath {
 
     /** Initial bearing from point 1 to point 2, degrees clockwise from north in 0..360. */
     public fun bearingDeg(lat1Deg: Double, lon1Deg: Double, lat2Deg: Double, lon2Deg: Double): Double {
+        MoraRustCore.bearingDeg(lat1Deg, lon1Deg, lat2Deg, lon2Deg)?.let { return it }
         val lat1 = Math.toRadians(lat1Deg)
         val lat2 = Math.toRadians(lat2Deg)
         val dLon = Math.toRadians(lon2Deg - lon1Deg)

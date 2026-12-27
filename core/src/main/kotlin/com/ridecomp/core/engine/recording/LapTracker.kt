@@ -2,6 +2,7 @@ package com.ridecomp.core.engine.recording
 
 import com.ridecomp.core.config.Units
 import com.ridecomp.core.engine.metrics.AverageMax
+import com.ridecomp.core.engine.rust.MoraRustCore
 import com.ridecomp.core.engine.training.StepCut
 import com.ridecomp.core.model.Lap
 import com.ridecomp.core.model.LapTrigger
@@ -204,5 +205,6 @@ public class LapTracker(private val autoLapM: Double? = null, private val isAuto
     private fun wholeSeconds(fromMs: Long, toMs: Long): Long = toMs / Units.MS_PER_SECOND - fromMs / Units.MS_PER_SECOND
 
     private fun averageSpeedMps(distanceM: Double, movingMs: Long): Double =
-        if (movingMs > 0) distanceM / (movingMs.toDouble() / Units.MS_PER_SECOND) else 0.0
+        MoraRustCore.averageSpeedMps(distanceM, movingMs)
+            ?: if (movingMs > 0) distanceM / (movingMs.toDouble() / Units.MS_PER_SECOND) else 0.0
 }

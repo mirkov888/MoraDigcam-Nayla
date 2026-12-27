@@ -15,9 +15,17 @@ export FIT/GPX, widget dan Quick Settings tile. Bahasa Indonesia/Inggris.
 - Nama aplikasi: **Mora RideComp**
 - applicationId: `com.mora.ridecomp` (package internal Kotlin tetap
   `com.ridecomp.*` supaya diff kecil dan aman)
-- Versi: `0.13.0-mora.1` (versionCode 131)
-- Icon: arc speedometer pink Mora di latar plum gelap
+- Versi: `0.13.0-mora.2` (versionCode 132)
+- Icon: kepala bajak laut hitam memakai topi cowboy, background pink pastel
   (`docs/brand/MoraRideComp-banner.png`, `MoraRideComp-icon-1024.png`)
+
+## Rust core
+
+Hitungan jarak/bearing GPS, kecepatan rata-rata lap, zona heart rate/power,
+dan estimasi power dijalankan Rust (`rust/mora-ride-core`) lewat JNI
+`MoraRustCore`, dengan fallback Kotlin persis bila library native tidak ada.
+CI menjalankan `cargo test`, membangun `libmora_ride_core.so` arm64-v8a dan
+armeabi-v7a dengan cargo-ndk, lalu memasukkannya ke APK.
 
 ## Strava dan Google Drive: mati default
 
