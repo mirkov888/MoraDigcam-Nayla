@@ -1,71 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Mora RideComp icon: black pirate skull wearing a cowboy hat,
-    eye patch and crossbones on pastel pink.
+    Mora RideComp icon: black pirate skull wearing a cowboy hat over an
+    original dark-pink fixed-gear silhouette. The bicycle geometry is
+    Dosnoventa Detroit-inspired (pursuit sloping top tube, steep seat tube,
+    short stays and deep-section wheels), drawn from published geometry,
+    not copied artwork. Pastel pink background is in ic_launcher_background.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.88" android:scaleY="0.88">
-    <!-- Crossbones -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M28,86 L80,66 M28,66 L80,86"
-        android:strokeWidth="5"
-        android:strokeColor="#111111"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#111111"
-        android:pathData="M24,82a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M76,62a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M24,70a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M76,90a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
-    <!-- Skull -->
-    <path
-        android:fillColor="#111111"
-        android:pathData="M54,34 C68,34 76,44 76,57 C76,66 72,71 68,74 L68,83 L40,83 L40,74 C36,71 32,66 32,57 C32,44 40,34 54,34 Z" />
-    <!-- Cowboy hat -->
-    <path
-        android:fillColor="#111111"
-        android:pathData="M39,41 C40,26 47,20 54,25 C61,20 68,26 69,41 C60,37 48,37 39,41 Z" />
-    <path
-        android:fillColor="#111111"
-        android:pathData="M19,44 C34,34 74,34 89,44 C77,51 31,51 19,44 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M40,39 C48,36 60,36 68,39"
-        android:strokeWidth="3"
-        android:strokeColor="#FF8FC7"
-        android:strokeLineCap="round" />
-    <!-- Face cut-outs -->
-    <path
-        android:fillColor="#FFD1E8"
-        android:pathData="M40,58a5,7 0 1,0 10,0a5,7 0 1,0 -10,0z" />
-    <path
-        android:fillColor="#FFD1E8"
-        android:pathData="M54,63 L50,71 L58,71 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M46,76 L46,82 M54,76 L54,82 M62,76 L62,82"
-        android:strokeWidth="2"
-        android:strokeColor="#FFD1E8"
-        android:strokeLineCap="round" />
-    <!-- Eye patch -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M34,50 L74,63"
-        android:strokeWidth="3"
-        android:strokeColor="#FF8FC7"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#111111"
-        android:pathData="M55,58a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
-        android:strokeWidth="2"
-        android:strokeColor="#FFD1E8" />
-    <!-- Earring -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M73,72a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"
-        android:strokeWidth="2.5"
-        android:strokeColor="#FF8FC7" />
+    <!-- Fixed-gear silhouette, dark pink -->
+    <path android:fillColor="#00000000" android:pathData="M17,75a13,13 0 1,0 26,0a13,13 0 1,0 -26,0z M66,75a13,13 0 1,0 26,0a13,13 0 1,0 -26,0z" android:strokeWidth="5.2" android:strokeColor="#B0125C" />
+    <path android:fillColor="#00000000" android:pathData="M30,75 L39.0,75.0 M30,75 L37.8,79.5 M30,75 L34.5,82.8 M30,75 L30.0,84.0 M30,75 L25.5,82.8 M30,75 L22.2,79.5 M30,75 L21.0,75.0 M30,75 L22.2,70.5 M30,75 L25.5,67.2 M30,75 L30.0,66.0 M30,75 L34.5,67.2 M30,75 L37.8,70.5 M79,75 L88.0,75.0 M79,75 L86.8,79.5 M79,75 L83.5,82.8 M79,75 L79.0,84.0 M79,75 L74.5,82.8 M79,75 L71.2,79.5 M79,75 L70.0,75.0 M79,75 L71.2,70.5 M79,75 L74.5,67.2 M79,75 L79.0,66.0 M79,75 L83.5,67.2 M79,75 L86.8,70.5" android:strokeWidth="0.55" android:strokeColor="#B0125C" android:strokeLineCap="round" />
+    <path android:fillColor="#00000000" android:pathData="M30,75 L45,49 M30,75 L52,75 M52,75 L45,49 M45,49 L72,54 M74,59 L52,75 M72,54 L74,59 M74,59 L79,75" android:strokeWidth="4.4" android:strokeColor="#B0125C" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:fillColor="#00000000" android:pathData="M45,49 L43,44 M37,43 L48,43 M72,54 L75,48 L81,48 L83,52 L80,56 L77,53" android:strokeWidth="3.2" android:strokeColor="#B0125C" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:fillColor="#00000000" android:pathData="M46.2,75a5.8,5.8 0 1,0 11.6,0a5.8,5.8 0 1,0 -11.6,0z M52,70 L30,73 M52,80 L30,77 M52,75 L58,81 M54,82 L61,82" android:strokeWidth="2.4" android:strokeColor="#B0125C" android:strokeLineCap="round" />
+    <!-- Pirate skull, black with cowboy hat -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.62" android:scaleY="0.62" android:translateY="-15">
+    <path android:fillColor="#00000000" android:pathData="M28,86 L80,66 M28,66 L80,86" android:strokeWidth="5" android:strokeColor="#111111" android:strokeLineCap="round" />
+    <path android:fillColor="#111111" android:pathData="M24,82a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M76,62a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M24,70a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z M76,90a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+    <path android:fillColor="#111111" android:pathData="M54,34 C68,34 76,44 76,57 C76,66 72,71 68,74 L68,83 L40,83 L40,74 C36,71 32,66 32,57 C32,44 40,34 54,34 Z" />
+    <path android:fillColor="#111111" android:pathData="M39,41 C40,26 47,20 54,25 C61,20 68,26 69,41 C60,37 48,37 39,41 Z" />
+    <path android:fillColor="#111111" android:pathData="M19,44 C34,34 74,34 89,44 C77,51 31,51 19,44 Z" />
+    <path android:fillColor="#00000000" android:pathData="M40,39 C48,36 60,36 68,39" android:strokeWidth="3" android:strokeColor="#FF8FC7" android:strokeLineCap="round" />
+    <path android:fillColor="#FFD1E8" android:pathData="M40,58a5,7 0 1,0 10,0a5,7 0 1,0 -10,0z" />
+    <path android:fillColor="#FFD1E8" android:pathData="M54,63 L50,71 L58,71 Z" />
+    <path android:fillColor="#00000000" android:pathData="M46,76 L46,82 M54,76 L54,82 M62,76 L62,82" android:strokeWidth="2" android:strokeColor="#FFD1E8" android:strokeLineCap="round" />
+    <path android:fillColor="#00000000" android:pathData="M34,50 L74,63" android:strokeWidth="3" android:strokeColor="#FF8FC7" android:strokeLineCap="round" />
+    <path android:fillColor="#111111" android:pathData="M55,58a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" android:strokeWidth="2" android:strokeColor="#FFD1E8" />
+    <path android:fillColor="#00000000" android:pathData="M73,72a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" android:strokeWidth="2.5" android:strokeColor="#FF8FC7" />
     </group>
 </vector>
