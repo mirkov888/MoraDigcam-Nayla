@@ -72,6 +72,12 @@ fun RideSettingsScreen(settings: RideSettings, onEvent: (RideSettingsUiEvent) ->
                         onSelect = { onEvent(RideSettingsUiEvent.AutoPauseDelay(it)) },
                     )
                 }
+                SwitchRow(
+                    label = stringResource(R.string.ride_settings_auto_export),
+                    description = stringResource(R.string.ride_settings_auto_export_description),
+                    isChecked = settings.isAutoExportEnabled,
+                    onCheckedChange = { onEvent(RideSettingsUiEvent.AutoExportEnabled(it)) },
+                )
                 ChoiceChips(
                     label = stringResource(R.string.ride_settings_auto_lap),
                     choices = offOr(

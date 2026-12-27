@@ -12,6 +12,9 @@ import com.ridecomp.core.model.RideEventType
 import com.ridecomp.core.model.RideSample
 import com.ridecomp.core.repository.ActivityProfileRepository
 import com.ridecomp.core.repository.ActivityRepository
+import com.ridecomp.core.repository.EmptyMarkerRepository
+import com.ridecomp.core.repository.MarkerRepository
+import com.ridecomp.core.repository.SettingsRepository
 import com.ridecomp.core.source.Clock
 import com.ridecomp.core.util.Outcome
 import com.ridecomp.core.util.asFailure
@@ -55,11 +58,11 @@ public enum class ExportError { NOT_FOUND, WRITE_FAILED }
 
 /** File names in one place: `RideComp_YYYYMMDD_HHMM.fit` from the local start time (04-INTEGRATIONS §B.4). */
 public object ExportFileNames {
-    private const val PREFIX = "RideComp_"
+    private const val PREFIX = "MoraRideCompUltimate_"
 
     /** One name for every drawn route: the file before it is replaced, so they do not pile up (T31.5). */
     public const val DRAWN_ROUTE: String = PREFIX + "route.gpx"
-    private const val EMERGENCY_PREFIX = "RideComp_emergency_"
+    private const val EMERGENCY_PREFIX = "MoraRideCompUltimate_emergency_"
     private val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmm")
 
     public fun of(activity: Activity, format: ExportFormat, zone: ZoneId): String =
@@ -175,6 +178,7 @@ public class ExportGpxUseCase(
     private val repository: ActivityRepository,
     private val store: ExportFileStore,
     private val zone: ZoneId,
+    private val markers: MarkerRepository = EmptyMarkerRepository,
 ) {
     public suspend operator fun invoke(activityId: Long): Outcome<ExportedFile, ExportError> {
         val activity = repository.get(activityId) ?: return ExportError.NOT_FOUND.asFailure()
@@ -183,9 +187,9 @@ public class ExportGpxUseCase(
             // Bounded: one DB chunk at a time is read and streamed to the file (MEM-05).
             store.stream(fileName) { sink ->
                 val writer = GpxWriter(sink)
-                writer.begin(activity.name, activity.startedAtMs)
+                writer.begin(activity.name, activity.startedAtMs, markers.getForActivity(activity.id))
                 repository.forEachSample(activity.id, writer::addPoint)
-                writer.end()
+                writer.end(markers.getForActivity(activity.id))
             }
         }
         return result.fold(
@@ -200,6 +204,7 @@ public class ExportKmlUseCase(
     private val repository: ActivityRepository,
     private val store: ExportFileStore,
     private val zone: ZoneId,
+    private val markers: MarkerRepository = EmptyMarkerRepository,
 ) {
     public suspend operator fun invoke(activityId: Long, format: ExportFormat): Outcome<ExportedFile, ExportError> {
         require(format == ExportFormat.KML || format == ExportFormat.KMZ)
@@ -218,5 +223,32 @@ public class ExportKmlUseCase(
             onSuccess = { ExportedFile(it, fileName, format).asSuccess() },
             onFailure = { ExportError.WRITE_FAILED.asFailure() },
         )
+    }
+}
+
+/** Publishes an exported file to a user-visible folder (MediaStore Downloads, stage 2). */
+public interface AutoExportPublisher {
+    /** Copies [file] to Downloads/Mora RideCompUltimate; false when that failed. */
+    public suspend fun publish(file: ExportedFile): Boolean
+}
+
+/**
+ * Auto-export after a ride is saved (stage 2, OpenTracks-style): GPX + KML + KMZ, only when
+ * the rider enabled it in settings. Failures never fail the save; returns how many files
+ * were published.
+ */
+public class AutoExportRideUseCase(
+    private val settings: SettingsRepository,
+    private val exportGpx: ExportGpxUseCase,
+    private val exportKml: ExportKmlUseCase,
+    private val publisher: AutoExportPublisher,
+) {
+    public suspend operator fun invoke(activityId: Long): Int {
+        if (!settings.getRideSettings().isAutoExportEnabled) return 0
+        var published = 0
+        exportGpx(activityId).getOrNull()?.let { if (publisher.publish(it)) published++ }
+        exportKml(activityId, ExportFormat.KML).getOrNull()?.let { if (publisher.publish(it)) published++ }
+        exportKml(activityId, ExportFormat.KMZ).getOrNull()?.let { if (publisher.publish(it)) published++ }
+        return published
     }
 }

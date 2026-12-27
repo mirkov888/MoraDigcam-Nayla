@@ -1,5 +1,6 @@
 package com.ridecomp.core.engine.export
 
+import com.ridecomp.core.model.RideMarker
 import com.ridecomp.core.model.RideSample
 import java.io.ByteArrayOutputStream
 import java.util.Locale
@@ -32,8 +33,21 @@ public class KmlWriter(private val sink: ByteSink) {
         )
     }
 
-    public fun end() {
-        write("</gx:Track></Placemark></Document>\n</kml>\n")
+    public fun end(markers: List<RideMarker> = emptyList()) {
+        write("</gx:Track></Placemark>\n")
+        markers.forEach { marker ->
+            val lat = marker.latDeg ?: return@forEach
+            val lon = marker.lonDeg ?: return@forEach
+            val alt = marker.altitudeM ?: 0.0
+            write(
+                "<Placemark><name>${escape(marker.label.ifBlank { "Marker" })}</name>" +
+                    "<description>${iso(marker.timeMs)} · ${one(marker.distanceM)} m" +
+                    (if (marker.photoUri != null) " · photo" else "") + "</description>" +
+                    "<Point><coordinates>${coord(lon)},${coord(lat)},${one(alt)}</coordinates></Point>" +
+                    "</Placemark>\n",
+            )
+        }
+        write("</Document>\n</kml>\n")
     }
 
     private fun write(text: String) = sink.write(text.toByteArray(Charsets.UTF_8))

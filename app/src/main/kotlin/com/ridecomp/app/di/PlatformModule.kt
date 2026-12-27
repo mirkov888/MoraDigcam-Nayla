@@ -52,6 +52,7 @@ import com.ridecomp.core.source.TrainingReminderScheduler
 import com.ridecomp.core.source.WeatherSource
 import com.ridecomp.core.usecase.AppInfoSource
 import com.ridecomp.core.usecase.BackupFiles
+import com.ridecomp.core.usecase.AutoExportRideUseCase
 import com.ridecomp.core.usecase.ExportFitUseCase
 import com.ridecomp.core.usecase.FindDueComponentsUseCase
 import com.ridecomp.core.usecase.GetLiveSegmentsUseCase
@@ -191,6 +192,7 @@ class KoinRecordingDependencies(private val koin: Koin) : RecordingDependencies 
     override val stateHolder get() = koin.get<RideStateHolder>()
     override val alertPlayer get() = koin.get<AlertPlayer>()
     override val exportFit get() = koin.get<ExportFitUseCase>()
+    override val autoExportRide get() = koin.get<AutoExportRideUseCase>()
     override val getRideProfile get() = koin.get<GetRideProfileUseCase>()
     override val resolveRideStart get() = koin.get<ResolveRideStartUseCase>()
     override val getSelectedBike get() = koin.get<GetSelectedBikeUseCase>()

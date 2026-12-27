@@ -2,6 +2,7 @@ package com.ridecomp.core.engine.export
 
 import com.ridecomp.core.config.Units
 import com.ridecomp.core.engine.route.RoutePoint
+import com.ridecomp.core.model.RideMarker
 import com.ridecomp.core.model.RideSample
 import java.time.Instant
 import java.util.Locale
@@ -17,13 +18,27 @@ public interface ByteSink {
  * Points are written one by one, never the whole track in memory.
  */
 public class GpxWriter(private val sink: ByteSink) {
-    public fun begin(name: String, startTimeMs: Long) {
+    public fun begin(name: String, startTimeMs: Long, markers: List<RideMarker> = emptyList()) {
         write(
             "$XML_DECLARATION\n" +
                 "<gpx version=\"1.1\" creator=\"$CREATOR\" xmlns=\"$GPX_NS\" xmlns:gpxtpx=\"$TPX_NS\">\n" +
-                "<metadata><time>${isoTime(startTimeMs)}</time></metadata>\n" +
-                "<trk><name>${escape(name)}</name><type>$TRACK_TYPE</type><trkseg>\n",
+                "<metadata><time>${isoTime(startTimeMs)}</time></metadata>\n",
         )
+        // GPX 1.1 order: waypoints before the track. Markers without a position are skipped;
+        // the photo URI stays in the app (not a portable link), only its presence is noted.
+        markers.forEach { marker ->
+            val lat = marker.latDeg ?: return@forEach
+            val lon = marker.lonDeg ?: return@forEach
+            write(
+                "<wpt lat=\"${coordinate(lat)}\" lon=\"${coordinate(lon)}\">" +
+                    (marker.altitudeM?.let { "<ele>${String.format(Locale.ROOT, ONE_DECIMAL, it)}</ele>" } ?: "") +
+                    "<time>${isoTime(marker.timeMs)}</time>" +
+                    "<name>${escape(marker.label.ifBlank { "Marker" })}</name>" +
+                    "<desc>${String.format(Locale.ROOT, ONE_DECIMAL, marker.distanceM)} m" +
+                    (if (marker.photoUri != null) " · photo" else "") + "</desc></wpt>\n",
+            )
+        }
+        write("<trk><name>${escape(name)}</name><type>$TRACK_TYPE</type><trkseg>\n")
     }
 
     /** A route to follow: no time, nobody rode it yet (T31.5). */
@@ -83,7 +98,7 @@ public class GpxWriter(private val sink: ByteSink) {
 
     public companion object {
         private const val XML_DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-        private const val CREATOR = "RideComp"
+        private const val CREATOR = "Mora RideCompUltimate"
         private const val GPX_NS = "http://www.topografix.com/GPX/1/1"
         private const val TPX_NS = "http://www.garmin.com/xmlschemas/TrackPointExtension/v1"
         private const val TRACK_TYPE = "cycling"

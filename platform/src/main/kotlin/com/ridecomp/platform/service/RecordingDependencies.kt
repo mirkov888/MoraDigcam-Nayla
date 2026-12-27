@@ -17,6 +17,7 @@ import com.ridecomp.core.source.DispatcherProvider
 import com.ridecomp.core.source.LocationSource
 import com.ridecomp.core.source.Logger
 import com.ridecomp.core.source.PressureSource
+import com.ridecomp.core.usecase.AutoExportRideUseCase
 import com.ridecomp.core.usecase.ExportFitUseCase
 import com.ridecomp.core.usecase.GetLiveSegmentsUseCase
 import com.ridecomp.core.usecase.GetRideForecastUseCase
@@ -53,6 +54,9 @@ interface RecordingDependencies {
 
     /** Writes the temporary emergency FIT at ≤ 5 % battery (12-FEATURE-SPECS §3). */
     val exportFit: ExportFitUseCase
+
+    /** Auto-export GPX/KML/KMZ after save when enabled in settings (stage 2). */
+    val autoExportRide: AutoExportRideUseCase
 
     /** Activity profile of a ride (default when the id is unknown or null). */
     val getRideProfile: GetRideProfileUseCase

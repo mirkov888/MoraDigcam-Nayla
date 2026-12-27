@@ -5,7 +5,7 @@ import com.ridecomp.core.config.Units
 import com.ridecomp.core.model.LocationFix
 
 /** Why a fix was rejected; rejected fixes are dropped and logged, never crash the ride (ERR-04). */
-public enum class GpsRejection { INVALID_COORDINATE, POOR_ACCURACY, NOT_NEWER, SPEED_SPIKE }
+public enum class GpsRejection { INVALID_COORDINATE, POOR_ACCURACY, NOT_NEWER, SPEED_SPIKE, GPS_DISABLED }
 
 /**
  * Accepts or rejects GPS fixes (03-ARCHITECTURE §5): invalid coordinates, accuracy worse than

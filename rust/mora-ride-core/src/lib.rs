@@ -1,4 +1,4 @@
-//! Mora RideComp Rust core: geodesy, speed, zones, and estimated power.
+//! Mora RideCompUltimate Rust core: geodesy, speed, zones, and estimated power.
 //! No external crates, so CI only needs rustc/cargo and the Android NDK linker.
 
 const EARTH_RADIUS_M: f64 = 6_371_000.0;

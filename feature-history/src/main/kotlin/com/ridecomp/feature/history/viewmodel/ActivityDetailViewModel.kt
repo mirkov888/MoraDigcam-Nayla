@@ -6,6 +6,7 @@ import com.ridecomp.core.config.Units
 import com.ridecomp.core.model.Activity
 import com.ridecomp.core.model.GuideTip
 import com.ridecomp.core.model.Lap
+import com.ridecomp.core.model.RideMarker
 import com.ridecomp.core.model.RideTotals
 import com.ridecomp.core.model.StravaStatus
 import com.ridecomp.core.model.StravaUpload
@@ -24,6 +25,7 @@ import com.ridecomp.core.usecase.ExportFormat
 import com.ridecomp.core.usecase.FtpEstimate
 import com.ridecomp.core.usecase.GetComparableRidesUseCase
 import com.ridecomp.core.usecase.GetLapsUseCase
+import com.ridecomp.core.usecase.GetRideMarkersUseCase
 import com.ridecomp.core.usecase.HasBarometerUseCase
 import com.ridecomp.core.usecase.HrMaxSource
 import com.ridecomp.core.usecase.LoadActivityAnalysisUseCase
@@ -75,6 +77,8 @@ data class ActivityDetailUiState(
     val activity: Activity? = null,
     val isMissing: Boolean = false,
     val laps: ImmutableList<Lap> = persistentListOf(),
+    /** Rider markers with optional photo (stage 2), oldest first. */
+    val markers: ImmutableList<RideMarker> = persistentListOf(),
     /** Sections in page order, charts vs distance (km/mi) in display units, ≤ 300 points; only those with data. */
     val sections: ImmutableList<DetailSection> = persistentListOf(),
     /** The ride's line for the route sketch (same downsampling as the charts); empty without GPS. */
@@ -195,6 +199,7 @@ data class ActivityDetailUseCases(
     val getComparable: GetComparableRidesUseCase,
     val observeClimbData: ObserveClimbDataUseCase,
     val recalculateClimb: RecalculateRideClimbUseCase,
+    val getMarkers: GetRideMarkersUseCase,
 )
 
 /** Activity detail (T1.13): totals, charts, laps; export/share FIT & GPX (T1.14); delete. */
@@ -239,6 +244,10 @@ class ActivityDetailViewModel(
             observeActivity(activityId).collect { activity ->
                 updateState { copy(activity = activity, isMissing = activity == null) }
             }
+        }
+        viewModelScope.launch {
+            val markers = useCases.getMarkers(activityId)
+            updateState { copy(markers = markers.toImmutableList()) }
         }
         viewModelScope.launch {
             val result = withContext(dispatchers.default) { useCases.loadWorkoutResult(activityId) }

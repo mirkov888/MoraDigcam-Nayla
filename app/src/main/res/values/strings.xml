@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Mora RideComp</string>
+    <string name="app_name" translatable="false">Mora RideCompUltimate</string>
     <string name="nav_home">Ride</string>
     <string name="nav_history">History</string>
     <string name="nav_training">Training</string>
@@ -8,7 +8,7 @@
     <string name="nav_settings">Settings</string>
 
     <!-- Home screen widget (T9.2) -->
-    <string name="widget_title" translatable="false">Mora RideComp</string>
+    <string name="widget_title" translatable="false">Mora RideCompUltimate</string>
     <string name="widget_description">Today\'s training, this week and a start button</string>
     <string name="widget_no_plan">Ready to ride?</string>
     <string name="widget_today">Today: %1$s · %2$d min</string>

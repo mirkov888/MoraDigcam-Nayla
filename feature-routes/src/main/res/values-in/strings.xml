@@ -54,7 +54,7 @@
     <string name="planner_cleared">Semua titik dihapus</string>
     <string name="planner_full">Satu rute paling banyak %1$d titik</string>
     <string name="planner_too_long">Rute ini terlalu panjang untuk disimpan. Hapus beberapa titik.</string>
-    <string name="planner_no_permission">Mora RideComp belum boleh memakai lokasimu</string>
+    <string name="planner_no_permission">Mora RideCompUltimate belum boleh memakai lokasimu</string>
     <string name="planner_gps_off">Lokasi di HP ini mati</string>
     <string name="planner_no_position">Posisimu tidak ketemu. Coba di luar ruangan.</string>
     <string name="planner_straight_no_map">Peta di sini belum diunduh, jadi titik %1$d dan %2$d disambung garis lurus</string>

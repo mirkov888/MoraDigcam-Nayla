@@ -13,6 +13,7 @@ import com.ridecomp.core.engine.ghost.RouteTimeline
 import com.ridecomp.core.engine.metrics.AltitudeSource
 import com.ridecomp.core.engine.metrics.ElevationSnapshot
 import com.ridecomp.core.engine.metrics.ElevationTracker
+import com.ridecomp.core.engine.metrics.GeoidCorrection
 import com.ridecomp.core.engine.route.RouteClimb
 import com.ridecomp.core.engine.route.RouteFollower
 import com.ridecomp.core.engine.route.RoutePoint
@@ -269,7 +270,13 @@ public class RideRecorder(
 
     /** New GPS fix; returns why it was dropped, if it was (ERR-04). */
     public fun onLocation(fix: LocationFix): GpsRejection? =
-        metrics.onFix(fix) { countingMode(it ?: metrics.currentSpeedMps(fix.timeMs)) }
+        // Indoor profile (stage 2): GPS is never started by the service, and a stray fix is
+        // dropped here too, so speed/distance stay purely from BLE sensors.
+        if (!context.isGpsEnabled) {
+            GpsRejection.GPS_DISABLED
+        } else {
+            metrics.onFix(fix) { countingMode(it ?: metrics.currentSpeedMps(fix.timeMs)) }
+        }
 
     /** New sensor data from the BLE layer; connection changes are logged as events (T2.9). */
     public fun onSensor(reading: SensorReading) {
@@ -511,8 +518,14 @@ public class RideRecorder(
         return elevation.add(
             // One source per ride (D-148): a GPS altitude in place of a late barometer reading would carry the
             // barometer's calibration offset and count as a climb each time the source switched.
-            rawAltitudeM = if (altitudeSource == AltitudeSource.BAROMETER) barometric else fix?.altitudeM,
-            gpsAltitudeM = fix?.altitudeM,
+            // Stage 2: calibrate/show orthometric (MSL, EGM2008-based platform value) altitude
+            // when available; see GeoidCorrection for the documented approximation.
+            rawAltitudeM = if (altitudeSource == AltitudeSource.BAROMETER) {
+                barometric
+            } else {
+                GeoidCorrection.bestAltitudeM(fix)
+            },
+            gpsAltitudeM = GeoidCorrection.bestAltitudeM(fix),
             distanceM = metrics.estimatedDistanceM(nowMs),
             isMoving = status == RideStatus.RECORDING,
         )

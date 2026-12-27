@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ride_home_title">Mora RideComp</string>
+    <string name="ride_home_title">Mora RideCompUltimate</string>
     <string name="ride_start_button">MULAI RIDE</string>
     <string name="ride_home_no_last_ride">Belum ada ride. Ringkasan ride terakhir akan tampil di sini.</string>
     <string name="ride_home_last_ride">Ride terakhir: %1$s</string>
@@ -26,6 +26,11 @@
     <string name="ride_pause">PAUSE</string>
     <string name="ride_resume">LANJUTKAN</string>
     <string name="ride_lap">LAP</string>
+    <string name="ride_marker">MARKER</string>
+    <string name="ride_marker_saved">Marker tersimpan</string>
+    <string name="ride_marker_photo_question">Tambah foto ke marker ini? Rekaman tetap berjalan.</string>
+    <string name="ride_marker_camera">Kamera</string>
+    <string name="ride_marker_gallery">Galeri</string>
     <string name="ride_finish_save">SELESAI</string>
     <string name="ride_discard">Buang ride</string>
     <string name="ride_discard_title">Buang ride ini?</string>

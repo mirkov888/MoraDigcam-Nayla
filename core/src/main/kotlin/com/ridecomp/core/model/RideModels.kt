@@ -11,6 +11,11 @@ public data class LocationFix(
     val accuracyM: Double?,
     /** Device-reported speed, when the receiver provides it. */
     val speedMps: Double?,
+    /**
+     * Mean-sea-level (orthometric, EGM2008-based on Android 14+) altitude when the platform
+     * provides it; null otherwise. [altitudeM] stays the WGS84 ellipsoidal altitude.
+     */
+    val mslAltitudeM: Double? = null,
 )
 
 /** Air pressure from the barometer, used for altitude when available (05-DATA-MODEL §3.5). */
@@ -172,4 +177,22 @@ public data class Activity(
     val gpsClimb: TerrainClimb? = null,
     /** The workout as it was when the ride started (T23.3a); only read by `ActivityRepository.get`. */
     val workout: Workout? = null,
+)
+
+/**
+ * A rider marker dropped during a ride (OpenTracks-style, stage 2): time, position (null
+ * indoors / without a fix), distance so far and an optional photo. [photoUri] is a content
+ * URI string (camera capture in app storage or a persisted gallery grant); never a raw path
+ * shared outside the app.
+ */
+public data class RideMarker(
+    val id: Long = 0,
+    val activityId: Long,
+    val timeMs: Long,
+    val latDeg: Double? = null,
+    val lonDeg: Double? = null,
+    val altitudeM: Double? = null,
+    val distanceM: Double = 0.0,
+    val label: String = "",
+    val photoUri: String? = null,
 )

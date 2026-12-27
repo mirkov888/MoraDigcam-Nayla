@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ride_home_title">Mora RideComp</string>
+    <string name="ride_home_title">Mora RideCompUltimate</string>
     <string name="ride_start_button">START RIDE</string>
     <string name="ride_home_no_last_ride">No rides yet. Your last ride summary will appear here.</string>
     <string name="ride_home_last_ride">Last ride: %1$s</string>
@@ -26,6 +26,11 @@
     <string name="ride_pause">PAUSE</string>
     <string name="ride_resume">RESUME</string>
     <string name="ride_lap">LAP</string>
+    <string name="ride_marker">MARKER</string>
+    <string name="ride_marker_saved">Marker saved</string>
+    <string name="ride_marker_photo_question">Add a photo to this marker? Recording keeps running.</string>
+    <string name="ride_marker_camera">Camera</string>
+    <string name="ride_marker_gallery">Gallery</string>
     <string name="ride_finish_save">FINISH</string>
     <string name="ride_discard">Discard ride</string>
     <string name="ride_discard_title">Discard this ride?</string>

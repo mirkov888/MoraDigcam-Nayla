@@ -10,10 +10,12 @@ import com.ridecomp.core.engine.sensors.ErgConfig
 import com.ridecomp.core.engine.sensors.TrainerState
 import com.ridecomp.core.engine.wayback.WayBack
 import com.ridecomp.core.model.Intensity
+import com.ridecomp.core.model.RideMarker
 import com.ridecomp.core.model.RideSettings
 import com.ridecomp.core.model.RideStatus
 import com.ridecomp.core.model.withProfile
 import com.ridecomp.core.source.DispatcherProvider
+import com.ridecomp.core.usecase.AddRideMarkerUseCase
 import com.ridecomp.core.usecase.GetRoutePointsUseCase
 import com.ridecomp.core.usecase.LoadRideTrailUseCase
 import com.ridecomp.core.usecase.ObserveActivityProfilesUseCase
@@ -27,6 +29,7 @@ import com.ridecomp.core.usecase.ObserveTrainerUseCase
 import com.ridecomp.core.usecase.ObserveWayBackUseCase
 import com.ridecomp.core.usecase.PerformIncidentActionUseCase
 import com.ridecomp.core.usecase.PerformRideActionUseCase
+import com.ridecomp.core.usecase.SetMarkerPhotoUseCase
 import com.ridecomp.core.usecase.SetTrainerTargetUseCase
 import com.ridecomp.feature.ride.model.DataPage
 import com.ridecomp.feature.ride.model.DefaultDataPages
@@ -78,6 +81,8 @@ data class RideUseCases(
     val performAction: PerformRideActionUseCase,
     val performIncident: PerformIncidentActionUseCase,
     val getRoutePoints: GetRoutePointsUseCase,
+    val addMarker: AddRideMarkerUseCase,
+    val setMarkerPhoto: SetMarkerPhotoUseCase,
 )
 
 /** The map page: which tiles to draw, the ridden line of a ride without a route (D-90) and the way back to one. */
@@ -243,6 +248,30 @@ class RideViewModel(
 
     override fun onEvent(event: RideAction) {
         useCases.performAction(event)
+    }
+
+    /** Marker just dropped, waiting for the optional photo choice (stage 2); null = none. */
+    private val pendingMarker = MutableStateFlow<RideMarker?>(null)
+    val pendingPhotoMarker: StateFlow<RideMarker?> = pendingMarker
+
+    /** Drops a marker at the current position/distance; recording continues untouched. */
+    fun onMarker() {
+        viewModelScope.launch {
+            val marker = useCases.addMarker(
+                useCases.observeLive.activeActivityId().value,
+                liveRide.value,
+            )
+            if (marker != null) pendingMarker.value = marker
+        }
+    }
+
+    /** Photo chosen (content URI string) or skipped with null; closes the photo choice. */
+    fun onMarkerPhoto(photoUri: String?) {
+        val marker = pendingMarker.value ?: return
+        pendingMarker.value = null
+        if (photoUri != null) {
+            viewModelScope.launch { useCases.setMarkerPhoto(marker.id, photoUri) }
+        }
     }
 
     /** Incident countdown buttons, "I am safe" and manual SOS. */

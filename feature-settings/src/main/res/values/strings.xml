@@ -53,6 +53,8 @@
     <string name="ride_settings_light_reminder">Light reminder</string>
     <string name="ride_settings_light_reminder_description">Alerts once per ride near or after sunset.</string>
     <string name="ride_settings_light_reminder_minutes">Minutes before sunset</string>
+    <string name="ride_settings_auto_export">Auto-export after ride</string>
+    <string name="ride_settings_auto_export_description">Save GPX, KML and KMZ to Downloads/Mora RideCompUltimate when a ride is saved</string>
     <string name="ride_settings_weather">Weather forecast</string>
     <string name="ride_settings_weather_description">Shown before a ride and in Training, with one alert during a ride when rain is likely. Your approximate location (±1 km) is sent to Open-Meteo when you prepare a ride or open Training, and about once an hour while you ride.</string>
     <string name="ride_settings_minutes">%1$d min</string>
@@ -80,12 +82,12 @@
 
     <string name="battery_help_title">My phone kills the app</string>
     <string name="battery_help_intro">Your phone: %1$s. Do the steps below once so long rides are not stopped.</string>
-    <string name="battery_help_xiaomi">Settings → Apps → Mora RideComp → Battery saver: No restrictions. Then Autostart: on. Lock Mora RideComp in recent apps.</string>
-    <string name="battery_help_oppo">Settings → Battery → App battery management → Mora RideComp: allow background activity and auto launch.</string>
-    <string name="battery_help_vivo">Settings → Battery → Background power consumption → Mora RideComp: allow. Also enable Autostart in i Manager.</string>
-    <string name="battery_help_transsion">Phone Master → App management → Auto-start: Mora RideComp on. Battery → Mora RideComp: no restriction.</string>
-    <string name="battery_help_samsung">Settings → Battery → Background usage limits → remove Mora RideComp from sleeping apps. App battery: Unrestricted.</string>
-    <string name="battery_help_generic">Settings → Apps → Mora RideComp → Battery: Unrestricted / Do not optimise.</string>
+    <string name="battery_help_xiaomi">Settings → Apps → Mora RideCompUltimate → Battery saver: No restrictions. Then Autostart: on. Lock Mora RideCompUltimate in recent apps.</string>
+    <string name="battery_help_oppo">Settings → Battery → App battery management → Mora RideCompUltimate: allow background activity and auto launch.</string>
+    <string name="battery_help_vivo">Settings → Battery → Background power consumption → Mora RideCompUltimate: allow. Also enable Autostart in i Manager.</string>
+    <string name="battery_help_transsion">Phone Master → App management → Auto-start: Mora RideCompUltimate on. Battery → Mora RideCompUltimate: no restriction.</string>
+    <string name="battery_help_samsung">Settings → Battery → Background usage limits → remove Mora RideCompUltimate from sleeping apps. App battery: Unrestricted.</string>
+    <string name="battery_help_generic">Settings → Apps → Mora RideCompUltimate → Battery: Unrestricted / Do not optimise.</string>
     <string name="battery_help_more">MORE HELP FOR YOUR PHONE</string>
     <string name="safety_title">Safety</string>
     <string name="safety_disclaimer">Incident detection helps but cannot catch every accident and may raise false alarms. SMS needs mobile signal and credit. While riding, a 30 s countdown lets you cancel before anything is sent.</string>
@@ -136,21 +138,21 @@
     <string name="backup_encrypted_hint">This backup is protected. Enter its password.</string>
     <string name="backup_unlock">Open backup</string>
     <plurals name="backup_summary">
-        <item quantity="one">Backup of %1$s · %2$d ride · Mora RideComp %3$s</item>
-        <item quantity="other">Backup of %1$s · %2$d rides · Mora RideComp %3$s</item>
+        <item quantity="one">Backup of %1$s · %2$d ride · Mora RideCompUltimate %3$s</item>
+        <item quantity="other">Backup of %1$s · %2$d rides · Mora RideCompUltimate %3$s</item>
     </plurals>
     <string name="backup_restore_warning">All rides and settings on this phone will be replaced. A safety copy of the current data is kept on the phone.</string>
     <string name="backup_restore_final">Are you sure? The current data is replaced. To go back later: Backup to a file → Undo the last restore.</string>
     <string name="backup_restore_confirm">Replace all data</string>
     <string name="backup_restore_confirm_final">Yes, restore now</string>
-    <string name="backup_restored">Restore ready. Mora RideComp restarts to finish. Add your emergency contacts again in Safety.</string>
-    <string name="backup_restart">Restart Mora RideComp</string>
+    <string name="backup_restored">Restore ready. Mora RideCompUltimate restarts to finish. Add your emergency contacts again in Safety.</string>
+    <string name="backup_restart">Restart Mora RideCompUltimate</string>
     <string name="backup_cancel">Cancel</string>
     <string name="backup_working">Working… keep the app open.</string>
     <string name="backup_error_password">Wrong password or damaged backup.</string>
-    <string name="backup_error_invalid">This file is not a valid Mora RideComp backup.</string>
+    <string name="backup_error_invalid">This file is not a valid Mora RideCompUltimate backup.</string>
     <string name="backup_error_too_large">This backup is too large to restore.</string>
-    <string name="backup_error_newer">This backup comes from a newer Mora RideComp. Update Mora RideComp first.</string>
+    <string name="backup_error_newer">This backup comes from a newer Mora RideCompUltimate. Update Mora RideCompUltimate first.</string>
     <string name="backup_error_ride">Finish the current ride first.</string>
     <string name="backup_error_write">The file could not be written or read. Try another location.</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
@@ -171,7 +173,7 @@
     <string name="onboarding_gps_ready_unknown">GPS ready</string>
     <string name="onboarding_gps_unavailable">Location is off or not allowed</string>
     <string name="onboarding_tips">Riding over 3 hours? Bring a power bank and use the Auto dim screen mode.</string>
-    <string name="onboarding_finish">Start using Mora RideComp</string>
+    <string name="onboarding_finish">Start using Mora RideCompUltimate</string>
     <string name="profile_hand_position">Hand position</string>
     <string name="profile_hand_tops">Tops</string>
     <string name="profile_hand_hoods">Hoods</string>
@@ -185,7 +187,7 @@
     <string name="settings_group_display">Display &amp; maps</string>
     <string name="settings_group_data">Data &amp; integrations</string>
     <string name="settings_group_other">Other</string>
-    <string name="settings_footer">Mora RideComp · data stays on this phone, no ads or tracking</string>
+    <string name="settings_footer">Mora RideCompUltimate · data stays on this phone, no ads or tracking</string>
     <string name="settings_profile_value">%1$s kg · FTP %2$s</string>
     <string name="settings_none">—</string>
     <string name="settings_auto_pause_on">On · still %1$d s</string>
@@ -205,7 +207,7 @@
     </plurals>
     <string name="safety_remove_contact">Remove contact %1$s</string>
     <string name="safety_sms_example_title">Example SMS</string>
-    <string name="safety_sms_example">Mora RideComp: %1$s may have had a cycling accident at 07:12. Last location: maps.google.com/?q=… (accuracy ±6 m). Automatic message.</string>
+    <string name="safety_sms_example">Mora RideCompUltimate: %1$s may have had a cycling accident at 07:12. Last location: maps.google.com/?q=… (accuracy ±6 m). Automatic message.</string>
     <string name="safety_sms_rider_unknown">a cyclist</string>
     <string name="backup_included_title">Included</string>
     <string name="backup_included">Activities &amp; FIT files · GPX routes · profiles &amp; settings · saved sensors</string>
@@ -223,13 +225,13 @@
     <string name="offline_maps_delete">Delete</string>
     <string name="offline_maps_delete_label">Delete map %1$s</string>
     <string name="offline_maps_storage_title">Phone storage</string>
-    <string name="offline_maps_storage">Mora RideComp maps use %1$s · %2$s free</string>
+    <string name="offline_maps_storage">Mora RideCompUltimate maps use %1$s · %2$s free</string>
     <string name="offline_maps_item">%1$s · imported %2$s</string>
     <string name="offline_maps_howto_title">Your own map file (optional)</string>
     <string name="offline_maps_howto">The province maps above cover most rides. For another area, make a region file with \"pmtiles extract\" from the Protomaps map build on a computer, copy the .pmtiles file to the phone and import it here.</string>
     <string name="offline_maps_error_not_pmtiles">This is not a PMTiles map file.</string>
     <string name="offline_maps_error_version">This PMTiles version is not supported (v3 needed).</string>
-    <string name="offline_maps_error_not_vector">This file holds image tiles; Mora RideComp needs a vector map.</string>
+    <string name="offline_maps_error_not_vector">This file holds image tiles; Mora RideCompUltimate needs a vector map.</string>
     <string name="offline_maps_error_too_large">The map file is larger than 2 GB.</string>
     <string name="offline_maps_error_no_space">Not enough storage on this phone.</string>
     <string name="offline_maps_error_read">The map file cannot be read.</string>
@@ -241,7 +243,7 @@
     <!-- Open source licenses (D-65). Component and license names are proper names. -->
     <string name="settings_licenses">Open source licenses</string>
     <string name="licenses_title">Open source licenses</string>
-    <string name="licenses_intro">Mora RideComp is built with these open source projects and open data. Tap one to read its license.</string>
+    <string name="licenses_intro">Mora RideCompUltimate is built with these open source projects and open data. Tap one to read its license.</string>
     <string name="licenses_maplibre_native" translatable="false">MapLibre Native (Android SDK)</string>
     <string name="licenses_maplibre_components">MapLibre Native bundled components</string>
     <string name="licenses_maplibre_gestures" translatable="false">MapLibre Android Gestures</string>
@@ -264,19 +266,19 @@
     <!-- Help topics (Phase 4G, TG.2) -->
     <string name="guide_first_ride_title">Your first ride</string>
     <string name="guide_first_ride_summary">Start, pause and save a ride.</string>
-    <string name="guide_first_ride_body" formatted="false">1. On the Ride tab, tap START RIDE. Mora RideComp checks GPS and battery first.\n2. Wait until GPS is \"Ready\", then tap START. Recording continues with the screen off or the phone in a pocket.\n3. Swipe left/right to change data pages (speed, distance, map, climb, lap).\n4. Stopped at a red light? Recording pauses automatically and resumes when you ride again.\n5. Done: tap PAUSE, then FINISH &amp; SAVE. Name the ride and tap Save.\nTip: double-tap the ride screen to hide or show the buttons.</string>
+    <string name="guide_first_ride_body" formatted="false">1. On the Ride tab, tap START RIDE. Mora RideCompUltimate checks GPS and battery first.\n2. Wait until GPS is \"Ready\", then tap START. Recording continues with the screen off or the phone in a pocket.\n3. Swipe left/right to change data pages (speed, distance, map, climb, lap).\n4. Stopped at a red light? Recording pauses automatically and resumes when you ride again.\n5. Done: tap PAUSE, then FINISH &amp; SAVE. Name the ride and tap Save.\nTip: double-tap the ride screen to hide or show the buttons.</string>
     <string name="guide_routes_gpx_title">Routes &amp; GPX files</string>
     <string name="guide_routes_gpx_summary">What GPX is and how to add one.</string>
-    <string name="guide_routes_gpx_body" formatted="false">A GPX file holds a route line (the way you will ride). Make one in Strava, Komoot or RideWithGPS, or get it from friends or your club.\n1. Download or save the .gpx file to your phone (from email or WhatsApp, for example).\n2. Open the Routes tab, tap Import GPX and pick the file. Or open the .gpx file from a file manager and choose Mora RideComp.\n3. The route appears in the list with its distance, climbing and elevation profile.\n4. Tap the route → Ride this route to start following it.\nClimbs and sharp turns are found automatically when you import.</string>
+    <string name="guide_routes_gpx_body" formatted="false">A GPX file holds a route line (the way you will ride). Make one in Strava, Komoot or RideWithGPS, or get it from friends or your club.\n1. Download or save the .gpx file to your phone (from email or WhatsApp, for example).\n2. Open the Routes tab, tap Import GPX and pick the file. Or open the .gpx file from a file manager and choose Mora RideCompUltimate.\n3. The route appears in the list with its distance, climbing and elevation profile.\n4. Tap the route → Ride this route to start following it.\nClimbs and sharp turns are found automatically when you import.</string>
     <string name="guide_navigation_title">Following a route</string>
     <string name="guide_navigation_summary">Off-route, turn and climb alerts.</string>
     <string name="guide_navigation_body" formatted="false">While following a route, the Map page shows the route (orange), the part already ridden (blue) and your position.\n• More than ~50 m off the route for 10 seconds: a long buzz, a beep and a red banner. Back on the route: two short buzzes.\n• Sharp turns: alerts about 150 m and 30 m before.\n• Climbs: an alert 500 m before, then the climb page shows distance and climbing left and the grade.\nDrag the map to look around; tap the position button to follow again.</string>
     <string name="guide_offline_maps_title">Maps</string>
     <string name="guide_offline_maps_summary">A street map with internet; a line without it.</string>
-    <string name="guide_offline_maps_body" formatted="false">With internet (Wi‑Fi or mobile data) Mora RideComp shows a street map on the Map page while riding, on the route detail and in ride history. Map: OpenFreeMap (OpenStreetMap data), a few MB per hour of riding.\nMaps you have seen are kept in a cache (Settings → Map, 50–300 MB) and show again without internet.\nFor riding without signal: home offers your region\'s province map (from your last ride), or pick one in Settings → Map → Province maps. Downloads use Wi‑Fi and can pause and continue. The download includes place names, so from Light up workshops and other places also show without internet.\nWith no map at all, routes and tracks still show as a line.\nSettings → Map → Online map: Wi‑Fi &amp; data, Wi‑Fi only, or Off.\nSettings → Map → Map detail sets how many names the map shows. \"Choose automatically\" picks what suits this phone.\n• Area names: cities, districts and villages.\n• Light: also main roads, bicycle, motorcycle and car workshops, tire repair, minimarkets, fuel stations, places of worship and hospitals.\n• Medium: also all road names, food stalls, schools, hotels and banks.\n• Full: also other shops and offices.\nChanging this does not delete maps you downloaded.\nIf the map stutters when you move it, Mora RideComp offers a lighter choice. It never switches by itself.</string>
+    <string name="guide_offline_maps_body" formatted="false">With internet (Wi‑Fi or mobile data) Mora RideCompUltimate shows a street map on the Map page while riding, on the route detail and in ride history. Map: OpenFreeMap (OpenStreetMap data), a few MB per hour of riding.\nMaps you have seen are kept in a cache (Settings → Map, 50–300 MB) and show again without internet.\nFor riding without signal: home offers your region\'s province map (from your last ride), or pick one in Settings → Map → Province maps. Downloads use Wi‑Fi and can pause and continue. The download includes place names, so from Light up workshops and other places also show without internet.\nWith no map at all, routes and tracks still show as a line.\nSettings → Map → Online map: Wi‑Fi &amp; data, Wi‑Fi only, or Off.\nSettings → Map → Map detail sets how many names the map shows. \"Choose automatically\" picks what suits this phone.\n• Area names: cities, districts and villages.\n• Light: also main roads, bicycle, motorcycle and car workshops, tire repair, minimarkets, fuel stations, places of worship and hospitals.\n• Medium: also all road names, food stalls, schools, hotels and banks.\n• Full: also other shops and offices.\nChanging this does not delete maps you downloaded.\nIf the map stutters when you move it, Mora RideCompUltimate offers a lighter choice. It never switches by itself.</string>
     <string name="guide_sensors_title">Connecting sensors</string>
     <string name="guide_sensors_summary">Heart rate, cadence, speed and power.</string>
-    <string name="guide_sensors_body" formatted="false">Bluetooth sensors add data the phone cannot measure: heart rate (chest strap/armband), cadence (pedal turns), wheel speed and power meters.\n1. Wake the sensor (wear the HR strap, turn the pedals or wheel).\n2. Open the Sensors tab; the search starts by itself (tap Scan again if needed).\n3. Tap the sensor that appears to pair it. Only once.\n4. On your next ride the sensor connects by itself. The HR/CAD/PWR marks at the top of the ride screen turn green when connected.\nA sensor drops out mid-ride? Recording continues and Mora RideComp keeps trying to reconnect.</string>
+    <string name="guide_sensors_body" formatted="false">Bluetooth sensors add data the phone cannot measure: heart rate (chest strap/armband), cadence (pedal turns), wheel speed and power meters.\n1. Wake the sensor (wear the HR strap, turn the pedals or wheel).\n2. Open the Sensors tab; the search starts by itself (tap Scan again if needed).\n3. Tap the sensor that appears to pair it. Only once.\n4. On your next ride the sensor connects by itself. The HR/CAD/PWR marks at the top of the ride screen turn green when connected.\nA sensor drops out mid-ride? Recording continues and Mora RideCompUltimate keeps trying to reconnect.</string>
     <string name="guide_watches_title">Heart rate sources</string>
     <string name="guide_watches_summary">HR sensors, watches and how to connect them.</string>
     <string name="guide_watches_body" formatted="false">Heart rate can come from three sources:\n1. Heart rate sensor (chest strap or armband, Bluetooth): the most accurate for cycling and works with every phone. Put on and wet the strap, open Sensors, tap Search and tap the sensor to pair it.\n2. A watch with HR broadcast: turn the feature on in the watch (see your brand below), then search. The watch shows as \"Watch · Heart rate\"; tap it to pair.\n3. A watch without HR broadcast (experimental): for now only the Aolon GTR 3 with the GloryFit app. Close GloryFit, turn on \"Show all Bluetooth devices\", search again and tap Check. Other watches without HR broadcast cannot be used yet; Check tells you when one is not supported.\nWatch not listed? Turn on \"Show all Bluetooth devices\", search again and tap Check. Still nothing? Close the watch\'s own app or turn its phone connection off for a moment: many watches allow only one Bluetooth connection.\nTurning on HR broadcast per brand (menu names differ per model):\n• Garmin: hold MENU > Health &amp; Wellness (or Sensors &amp; Accessories / Watch Sensors) > Wrist Heart Rate > Broadcast Heart Rate.\n• Polar: start training, choose a sport, then in pre-training open the quick menu > Share HR with other devices. Sharing stops when you leave training.\n• COROS: hold BACK on the watch face > Toolbox > Broadcast HR.\n• Suunto (Race, Vertical 2): in the sport mode\'s options before you start, turn on heart rate broadcast. Works only while recording.\n• Amazfit/Zepp (Zepp OS 3+): look for Heart Rate Push; on some models it only runs during a workout.\n• Xiaomi Smart Band: Settings > Share HR (Band 11), or Workout > Workout settings > HR broadcast (Band 10 Pro).\n• Huawei: app list > Settings > HR Data Broadcasts. Tested with HUAWEI WATCH FIT 5 Pro.\nWrist heart rate can lag a few seconds and be less exact on climbs or rough roads. For precise zone training, use a chest strap.</string>
@@ -285,7 +287,7 @@
     <string name="guide_export_strava_body" formatted="false">Fastest: link Strava once in Settings → Strava (tap Connect with Strava, then Authorize). Then:\n1. Open the ride in History.\n2. Tap Upload to Strava. When it says View on Strava, the ride is there.\nTurn on Upload rides automatically and every saved ride goes by itself.\nOther apps (Garmin Connect, TrainingPeaks, Komoot): tap Send FIT file or Send GPX file. Not sure which? Tap What are FIT and GPX? on the ride page.\nEstimated power is never written to the FIT file, so your power data stays honest.</string>
     <string name="guide_backup_title">Backup &amp; changing phones</string>
     <string name="guide_backup_summary">Keep your ride history safe.</string>
-    <string name="guide_backup_body" formatted="false">Your rides exist only on this phone until they are backed up.\nAutomatic, to Google Drive\n1. Settings → Backup &amp; export data → Connect Google Drive, then choose an account.\n2. Set a backup password and write it down. Without it nobody can open the backup.\n3. Every new ride is sent by itself over Wi-Fi, while the app is open and no ride is running. Mora RideComp only sees the files it made on your Drive.\nChanging phones\n1. Install Mora RideComp on the new phone → Already have a backup? → Connect Google Drive with the same account.\n2. Choose a backup, enter its password and confirm. All data on that phone is replaced by the backup.\nWithout a Google account\nMake a backup file under Backup to a file, keep it anywhere, and open it with Choose backup file.\nEmergency contacts and offline maps are not in the backup; add them again after restoring.</string>
+    <string name="guide_backup_body" formatted="false">Your rides exist only on this phone until they are backed up.\nAutomatic, to Google Drive\n1. Settings → Backup &amp; export data → Connect Google Drive, then choose an account.\n2. Set a backup password and write it down. Without it nobody can open the backup.\n3. Every new ride is sent by itself over Wi-Fi, while the app is open and no ride is running. Mora RideCompUltimate only sees the files it made on your Drive.\nChanging phones\n1. Install Mora RideCompUltimate on the new phone → Already have a backup? → Connect Google Drive with the same account.\n2. Choose a backup, enter its password and confirm. All data on that phone is replaced by the backup.\nWithout a Google account\nMake a backup file under Backup to a file, keep it anywhere, and open it with Choose backup file.\nEmergency contacts and offline maps are not in the backup; add them again after restoring.</string>
     <string name="guide_records_segments_title">Records &amp; segments</string>
     <string name="guide_records_segments_summary">Automatic PRs and your own segments.</string>
     <string name="guide_records_segments_body" formatted="false">Records (PRs) are found every time you save a ride: fastest distances (1–100 km), best power (with a power meter), longest ride, most climbing. See History → Records.\nA segment is a favourite stretch of road you want to time, like a Strava segment but offline.\n1. Open a ride in History → Create a segment from this ride → drag the two handles to the start and end → Save. Or on a route: Make segment on a climb.\n2. Later rides over it in the same direction are matched automatically.\n3. While riding, a banner shows as you approach; on the segment the screen shows how far ahead or behind your record you are.</string>
@@ -297,13 +299,13 @@
     <string name="guide_share_card_body" formatted="false">1. Open the ride in History → Share a card.\n2. Choose Story (9:16) or Square (1:1), the statistics to show (up to 4) and the theme.\n3. \"Hide start and end of the route\" is on by default so your home is not visible.\n4. Tap Share and choose WhatsApp, Instagram or another app.\nThe card has no map and no coordinates, only the shape of the route.</string>
     <string name="guide_safety_title">Safety &amp; crash detection</string>
     <string name="guide_safety_summary">Emergency SMS if you crash.</string>
-    <string name="guide_safety_body" formatted="false">When turned on, Mora RideComp detects hard impacts while riding.\n1. Settings → Safety → add up to 3 emergency contacts → turn on Incident detection.\n2. If a crash is detected, an alarm sounds and a 30-second countdown appears. Tap I\'M OK if you are fine.\n3. If nobody taps it, an SMS with your location goes to your emergency contacts.\nSend a test SMS first so your contacts know. Detection is not perfect; ride carefully.</string>
+    <string name="guide_safety_body" formatted="false">When turned on, Mora RideCompUltimate detects hard impacts while riding.\n1. Settings → Safety → add up to 3 emergency contacts → turn on Incident detection.\n2. If a crash is detected, an alarm sounds and a 30-second countdown appears. Tap I\'M OK if you are fine.\n3. If nobody taps it, an SMS with your location goes to your emergency contacts.\nSend a test SMS first so your contacts know. Detection is not perfect; ride carefully.</string>
     <string name="guide_battery_title">Battery &amp; phones that kill the app</string>
     <string name="guide_battery_summary">So recording never stops mid-ride.</string>
-    <string name="guide_battery_body" formatted="false">Some phone makers (Xiaomi, Oppo, Realme, Vivo, Infinix, Samsung) stop apps in the background to save battery, which can stop recording.\n1. Open Settings → the yellow \"My phone kills the app\" card and follow the steps for your phone (allow Autostart / don\'t restrict battery).\n2. At ≤ 20% battery Mora RideComp switches to saver mode; at ≤ 5% the ride is saved as an emergency file.\n3. The \"Auto dim\" or \"Off\" screen mode saves the most battery.</string>
+    <string name="guide_battery_body" formatted="false">Some phone makers (Xiaomi, Oppo, Realme, Vivo, Infinix, Samsung) stop apps in the background to save battery, which can stop recording.\n1. Open Settings → the yellow \"My phone kills the app\" card and follow the steps for your phone (allow Autostart / don\'t restrict battery).\n2. At ≤ 20% battery Mora RideCompUltimate switches to saver mode; at ≤ 5% the ride is saved as an emergency file.\n3. The \"Auto dim\" or \"Off\" screen mode saves the most battery.</string>
     <string name="guide_gps_signal_title">Lost GPS signal</string>
     <string name="guide_gps_signal_summary">In a forest, a tunnel or between tall buildings.</string>
-    <string name="guide_gps_signal_body" formatted="false">In dense forest, tunnels, valleys or between tall buildings the phone can lose the satellites. Mora RideComp keeps recording:\n• \"GPS signal lost · still recording\" shows and the time keeps running.\n• When the signal is back and you are following a GPX route, the missed distance is measured along the route. Without a route it is joined in a straight line from the last point, so on a winding trail it can come out a little short.\n• On the ride detail map, the part without signal is drawn dashed.\n\nFor a steadier signal:\n• Mount the phone on the handlebar facing the sky, not in a bag or pocket.\n• Wait for \"GPS ready\" before riding into the forest or a tunnel.\n• Turn off battery saving for Mora RideComp (Battery topic). On many phones the GPS seems lost because the app is held back with the screen off, not because of the signal.\n• Use a Bluetooth wheel speed sensor: speed and distance stay right even with no GPS at all.</string>
+    <string name="guide_gps_signal_body" formatted="false">In dense forest, tunnels, valleys or between tall buildings the phone can lose the satellites. Mora RideCompUltimate keeps recording:\n• \"GPS signal lost · still recording\" shows and the time keeps running.\n• When the signal is back and you are following a GPX route, the missed distance is measured along the route. Without a route it is joined in a straight line from the last point, so on a winding trail it can come out a little short.\n• On the ride detail map, the part without signal is drawn dashed.\n\nFor a steadier signal:\n• Mount the phone on the handlebar facing the sky, not in a bag or pocket.\n• Wait for \"GPS ready\" before riding into the forest or a tunnel.\n• Turn off battery saving for Mora RideCompUltimate (Battery topic). On many phones the GPS seems lost because the app is held back with the screen off, not because of the signal.\n• Use a Bluetooth wheel speed sensor: speed and distance stay right even with no GPS at all.</string>
     <!-- Rider level, tips and Help (Phase 4G) -->
     <string name="guide_level_beginner">Beginner</string>
     <string name="guide_level_beginner_hint">New to cycling or less than 1 year. Tips on every screen.</string>
@@ -319,7 +321,7 @@
     <string name="guide_tip_learn_more">Learn more</string>
     <string name="guide_tip_close">Close tip</string>
     <string name="guide_tip_first_ride">Tap START RIDE. The ride keeps recording with the screen off; pause and save when you finish.</string>
-    <string name="guide_tip_routes">A GPX file is a route line made in Strava, Komoot or similar. Import it here and Mora RideComp guides you along it.</string>
+    <string name="guide_tip_routes">A GPX file is a route line made in Strava, Komoot or similar. Import it here and Mora RideCompUltimate guides you along it.</string>
     <string name="guide_tip_sensors">Heart-rate, cadence, speed and power sensors connect over Bluetooth. Wake the sensor, then tap it in the list to pair once.</string>
     <string name="guide_tip_export">Tap Upload to Strava below; link your account once in Settings → Strava. For other apps, send the FIT file.</string>
     <string name="guide_tip_backup">Connect Google Drive once and every new ride is backed up by itself. Or make a backup file yourself now and then.</string>
@@ -332,7 +334,7 @@
     <string name="strava_connect_hint">Strava opens. Keep \"Upload your activities\" ticked and tap Authorize.</string>
     <string name="strava_connect">Connect with Strava</string>
     <string name="strava_connected">Connected to Strava</string>
-    <string name="strava_connected_hint">Rides already on Strava stay there if you disconnect. You can also remove Mora RideComp at strava.com/settings/apps.</string>
+    <string name="strava_connected_hint">Rides already on Strava stay there if you disconnect. You can also remove Mora RideCompUltimate at strava.com/settings/apps.</string>
     <string name="strava_message_connected">Connected. You can now upload rides to Strava.</string>
     <string name="strava_message_denied">Strava was not connected (cancelled).</string>
     <string name="strava_message_scope">\"Upload your activities\" must stay ticked. Tap Connect again.</string>
@@ -343,13 +345,13 @@
     <string name="settings_strava_connected">Connected</string>
     <string name="settings_strava_not_connected">Not connected</string>
     <string name="strava_auto_upload">Upload rides automatically</string>
-    <string name="strava_auto_upload_hint">After you save a ride it goes to Strava by itself while Mora RideComp is open (with internet).</string>
+    <string name="strava_auto_upload_hint">After you save a ride it goes to Strava by itself while Mora RideCompUltimate is open (with internet).</string>
     <string name="strava_disconnect">Disconnect Strava</string>
     <string name="strava_disconnect_title">Disconnect Strava?</string>
-    <string name="strava_disconnect_message">Mora RideComp loses access to your Strava account and stops uploading. Rides already on Strava stay there. You can connect again later.</string>
-    <string name="strava_message_disconnected">Disconnected. Mora RideComp no longer has access to Strava.</string>
-    <string name="strava_message_disconnected_locally">Disconnected on this phone. No internet to tell Strava: remove Mora RideComp at strava.com/settings/apps to be sure.</string>
-    <string name="strava_unavailable">Strava upload is not available in this version of Mora RideComp. You can still send the FIT file to Strava from a ride\'s detail page.</string>
+    <string name="strava_disconnect_message">Mora RideCompUltimate loses access to your Strava account and stops uploading. Rides already on Strava stay there. You can connect again later.</string>
+    <string name="strava_message_disconnected">Disconnected. Mora RideCompUltimate no longer has access to Strava.</string>
+    <string name="strava_message_disconnected_locally">Disconnected on this phone. No internet to tell Strava: remove Mora RideCompUltimate at strava.com/settings/apps to be sure.</string>
+    <string name="strava_unavailable">Strava upload is not available in this version of Mora RideCompUltimate. You can still send the FIT file to Strava from a ride\'s detail page.</string>
     <string name="strava_cancel">Cancel</string>
     <string name="strava_hero_title">Send your rides to Strava</string>
     <string name="strava_hero_text">Link your Strava account once. No more exporting files.</string>
@@ -358,7 +360,7 @@
     <string name="strava_benefit_auto_title">Or fully automatic</string>
     <string name="strava_benefit_auto_text">Turn it on and every saved ride goes by itself</string>
     <string name="strava_benefit_private_title">Upload permission only</string>
-    <string name="strava_benefit_private_text">Mora RideComp cannot see your other Strava data</string>
+    <string name="strava_benefit_private_text">Mora RideCompUltimate cannot see your other Strava data</string>
     <string name="strava_powered_by" translatable="false">Powered by Strava</string>
     <string name="onboarding_allow_all">Allow all &amp; continue</string>
     <string name="language_title">Language</string>
@@ -485,7 +487,7 @@
     <string name="update_download">Download version %1$s</string>
     <string name="update_how">Install the new APK over this app: rides, bikes and settings stay. Never uninstall first.</string>
     <string name="settings_update">App updates</string>
-    <string name="welcome_app_name" translatable="false">Mora RideComp</string>
+    <string name="welcome_app_name" translatable="false">Mora RideCompUltimate</string>
     <string name="welcome_sample_speed_unit">km/h</string>
     <string name="welcome_feature_free">Free, no account, open source.</string>
     <string name="welcome_start">Get started</string>
@@ -541,12 +543,12 @@
         <item quantity="one">Show %1$d province</item>
         <item quantity="other">Show %1$d provinces</item>
     </plurals>
-    <string name="onboarding_permissions_art">Sample lock screen: Mora RideComp keeps recording with the screen off</string>
+    <string name="onboarding_permissions_art">Sample lock screen: Mora RideCompUltimate keeps recording with the screen off</string>
     <string name="onboarding_location_blocked">Location was denied. Open the app settings and allow precise location.</string>
     <string name="onboarding_open_settings">Open app settings</string>
     <string name="onboarding_battery_title">Unrestricted battery</string>
-    <string name="onboarding_battery_reason">Your phone won\'t stop Mora RideComp</string>
-    <string name="onboarding_lock_recording">Mora RideComp is recording</string>
+    <string name="onboarding_battery_reason">Your phone won\'t stop Mora RideCompUltimate</string>
+    <string name="onboarding_lock_recording">Mora RideCompUltimate is recording</string>
     <string name="onboarding_lock_distance">18.6 km</string>
     <string name="onboarding_lock_speed">27.4 km/h</string>
     <string name="onboarding_lock_note">Screen off, still recording</string>
@@ -591,7 +593,7 @@
     <string name="tour_turn_distance">120 m</string>
     <string name="tour_turn">Turn right onto Jalan Dago</string>
     <string name="tour_train_title">Know what to train today</string>
-    <string name="tour_train_text">Pick your goal. Mora RideComp sets a daily target that follows your last rides.</string>
+    <string name="tour_train_text">Pick your goal. Mora RideCompUltimate sets a daily target that follows your last rides.</string>
     <string name="tour_train_art">Sample target: %1$d of %2$d min</string>
     <string name="tour_minutes_left">min left</string>
     <string name="tour_train_type">Tempo ride</string>
@@ -606,7 +608,7 @@
     <string name="drive_only_here_title">Your rides exist only on this phone</string>
     <string name="drive_only_here_text">If the phone is lost or breaks, your history is lost too.</string>
     <string name="drive_connect_title">Automatic backup to Google Drive</string>
-    <string name="drive_connect_text">After every new ride, Mora RideComp saves a copy to your Google Drive.</string>
+    <string name="drive_connect_text">After every new ride, Mora RideCompUltimate saves a copy to your Google Drive.</string>
     <string name="drive_connect_points">• Locked with a password you choose\n• Cannot see other files on your Drive\n• Never runs during a ride</string>
     <string name="drive_connect">Connect Google Drive</string>
     <string name="drive_unavailable">This phone has no Google services, so Drive backup is not possible. Backup to a file still works.</string>
@@ -617,7 +619,7 @@
     <string name="drive_password_text">The backup holds ride locations and heart rate, so it is locked before it goes to Drive. Do not use your Google account password.</string>
     <string name="drive_password_old_backups">Backups already on Drive keep the old password. A new backup with the new password is made right away.</string>
     <string name="drive_password_note_title">Write this password down</string>
-    <string name="drive_password_note_text">You need it when you change phones. If you forget it, nobody can open the backup, not even Mora RideComp.</string>
+    <string name="drive_password_note_text">You need it when you change phones. If you forget it, nobody can open the backup, not even Mora RideCompUltimate.</string>
     <string name="drive_password_noted">I wrote it down</string>
     <string name="drive_password_save">Save and back up now</string>
     <string name="drive_password_easy">Too easy to guess. Try a few unrelated words.</string>
@@ -661,15 +663,15 @@
     <string name="drive_disconnect_yes">Disconnect</string>
     <string name="drive_restore">Restore from Google Drive</string>
     <string name="drive_pick_title">Choose a backup</string>
-    <string name="drive_pick_text">Mora RideComp backups on %1$s</string>
-    <string name="drive_pick_empty">No Mora RideComp backups on this account yet.</string>
+    <string name="drive_pick_text">Mora RideCompUltimate backups on %1$s</string>
+    <string name="drive_pick_empty">No Mora RideCompUltimate backups on this account yet.</string>
     <string name="drive_pick_hint">Choose one, then enter its password. Nothing on this phone changes until you confirm.</string>
     <string name="drive_downloading">Downloading the backup…</string>
     <string name="drive_start_fresh">Start a new backup</string>
     <string name="drive_this_phone">this phone</string>
     <string name="drive_error_offline">The connection was interrupted. Tried again when you open the app.</string>
     <string name="drive_error_no_network">No internet. Check the connection, then try again.</string>
-    <string name="drive_error_access">Mora RideComp is not allowed to use Google Drive. Connect again and allow access.</string>
+    <string name="drive_error_access">Mora RideCompUltimate is not allowed to use Google Drive. Connect again and allow access.</string>
     <string name="drive_error_drive_full">Your Google Drive is full. Free some space, then try again.</string>
     <string name="drive_error_phone_full">The phone is almost out of storage. Free some space, then try again.</string>
     <string name="drive_error_damaged">The data on this phone is damaged, so it was not sent. Older backups on Drive are still safe.</string>

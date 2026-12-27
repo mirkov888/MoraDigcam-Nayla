@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Build
 import android.os.Looper
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
@@ -60,6 +61,14 @@ class AndroidLocationSource(private val context: Context, private val clock: Clo
             altitudeM = if (hasAltitude()) altitude else null,
             accuracyM = if (hasAccuracy()) accuracy.toDouble() else null,
             speedMps = if (hasSpeed()) speed.toDouble() else null,
+            // Android 14+: platform MSL altitude (EGM2008-based where provided), stage 2.
+            mslAltitudeM = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                hasMslAltitude()
+            ) {
+                mslAltitudeMeters
+            } else {
+                null
+            },
         )
     }
 

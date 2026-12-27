@@ -54,7 +54,7 @@
     <string name="planner_cleared">All points deleted</string>
     <string name="planner_full">No more points: the limit is %1$d</string>
     <string name="planner_too_long">This route is too long to save. Delete some points.</string>
-    <string name="planner_no_permission">Mora RideComp may not use your location yet</string>
+    <string name="planner_no_permission">Mora RideCompUltimate may not use your location yet</string>
     <string name="planner_gps_off">Location is off on this phone</string>
     <string name="planner_no_position">Your position was not found. Try outside.</string>
     <string name="planner_straight_no_map">Straight line, no map downloaded here: points %1$d–%2$d</string>

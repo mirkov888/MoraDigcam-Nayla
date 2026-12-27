@@ -55,6 +55,7 @@ internal object SettingsKeys {
     const val LIGHT_REMINDER_MINUTES_BEFORE = "ride.light_reminder_minutes_before"
     const val LONG_RIDE_HOURS = "ride.long_ride_hours"
     const val WEATHER_ENABLED = "ride.weather_enabled"
+    const val AUTO_EXPORT_ENABLED = "ride.auto_export_enabled"
     const val WEATHER_LAST = "weather.last"
     const val ONBOARDING_DONE = "app.onboarding_done"
     const val DATA_PAGES = "ride.data_pages"
@@ -171,6 +172,8 @@ internal fun List<SettingEntity>.toRideSettings(): RideSettings {
         lightReminderMinutesBefore = values.lightReminderMinutes(defaults.lightReminderMinutesBefore),
         longRideHours = values.longRideHours(),
         isWeatherEnabled = values.weatherEnabled(defaults.isWeatherEnabled),
+        isAutoExportEnabled = values[SettingsKeys.AUTO_EXPORT_ENABLED]?.toBooleanStrictOrNull()
+            ?: defaults.isAutoExportEnabled,
     )
 }
 
@@ -199,6 +202,7 @@ internal fun RideSettings.toEntities(): List<SettingEntity> = listOf(
     SettingEntity(SettingsKeys.LIGHT_REMINDER_MINUTES_BEFORE, lightReminderMinutesBefore.toString()),
     SettingEntity(SettingsKeys.LONG_RIDE_HOURS, longRideHours?.toString() ?: SettingsKeys.OFF),
     SettingEntity(SettingsKeys.WEATHER_ENABLED, isWeatherEnabled.toString()),
+    SettingEntity(SettingsKeys.AUTO_EXPORT_ENABLED, isAutoExportEnabled.toString()),
 )
 
 private const val LEVEL_SEPARATOR = ","

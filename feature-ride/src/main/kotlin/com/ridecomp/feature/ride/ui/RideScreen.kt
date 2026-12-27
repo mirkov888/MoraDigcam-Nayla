@@ -143,6 +143,7 @@ fun RideRoute(
     val trainer by viewModel.trainer.collectAsStateWithLifecycle()
     val ergPresets by viewModel.ergPresets.collectAsStateWithLifecycle()
     val route by viewModel.route.collectAsStateWithLifecycle()
+    val pendingMarker by viewModel.pendingPhotoMarker.collectAsStateWithLifecycle()
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
             RideEffect.OpenSummary -> onFinished()
@@ -169,6 +170,7 @@ fun RideRoute(
         live = live,
         formatter = formatter,
         onAction = viewModel::onEvent,
+        onMarker = viewModel::onMarker,
         pages = pages,
         onIncident = viewModel::onIncident,
         isSosAvailable = isSosAvailable,
@@ -197,6 +199,9 @@ fun RideRoute(
                 }
             },
     )
+    pendingMarker?.let { marker ->
+        MarkerPhotoDialog(marker = marker, onPhoto = viewModel::onMarkerPhoto)
+    }
 }
 
 @Composable
@@ -205,6 +210,7 @@ fun RideScreen(
     formatter: UnitFormatter,
     onAction: (RideAction) -> Unit,
     modifier: Modifier = Modifier,
+    onMarker: () -> Unit = {},
     pages: List<DataPage> = DefaultDataPages.ALL,
     onIncident: (IncidentAction) -> Unit = {},
     isSosAvailable: Boolean = false,
@@ -273,6 +279,15 @@ fun RideScreen(
                 count = screens.size,
                 current = pagerState.currentPage,
                 description = stringResource(R.string.ride_page_indicator, pagerState.currentPage + 1, screens.size),
+            )
+        }
+        if (status == RideStatus.RECORDING || status == RideStatus.AUTO_PAUSED) {
+            BigButton(
+                text = stringResource(R.string.ride_marker),
+                onClick = onMarker,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = RideCompDimens.spacingSm),
+                size = BigButtonSize.COMPACT,
+                style = BigButtonStyle.OUTLINE,
             )
         }
         RideControlBar(status, onAction, isSkippingStep = isWorkoutRunning)

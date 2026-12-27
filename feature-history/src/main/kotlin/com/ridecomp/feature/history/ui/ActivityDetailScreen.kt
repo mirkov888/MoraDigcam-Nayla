@@ -253,6 +253,7 @@ fun ActivityDetailScreen(
                         }
                     }
                     if (state.laps.size >= MIN_LAPS) item(key = ITEM_LAPS) { Laps(state, format) }
+                    if (state.markers.isNotEmpty()) item(key = ITEM_MARKERS) { Markers(state, format) }
                     tipContent?.let { item(key = ITEM_TIP) { it() } }
                     item(key = ITEM_EXPORT) {
                         ExportSection(state, onEvent, onSaveFit, onOpenStravaHelp) {
@@ -342,6 +343,7 @@ private const val MIN_LAPS = 2
 private const val ITEM_HEADER = "header"
 private const val ITEM_SHARE = "share"
 private const val ITEM_LAPS = "laps"
+private const val ITEM_MARKERS = "markers"
 private const val ITEM_HEART_RATE_TIP = "heart_rate_tip"
 private const val ITEM_ESTIMATED_POWER_ZONES = "estimated_power_zones"
 private const val ITEM_TIP = "tip"
@@ -359,6 +361,35 @@ private fun Laps(state: ActivityDetailUiState, format: UnitFormatter) {
         SectionHeader(stringResource(R.string.detail_laps), horizontalPadding = RideCompDimens.none)
         state.laps.forEach { lap ->
             LapCard(lap, format, isFastest = lap == fastest)
+        }
+    }
+}
+
+/** Rider markers (stage 2): time, distance, position and photo presence, oldest first. */
+@Composable
+private fun Markers(state: ActivityDetailUiState, format: UnitFormatter) {
+    val colors = RideCompTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(RideCompDimens.cardGap)) {
+        SectionHeader(stringResource(R.string.detail_markers), horizontalPadding = RideCompDimens.none)
+        state.markers.forEach { marker ->
+            RideCompCard {
+                Text(
+                    text = marker.label.ifBlank { stringResource(R.string.detail_marker) },
+                    style = RideCompTheme.typography.bodyStrong,
+                    color = colors.textPrimary,
+                )
+                val place = if (marker.latDeg != null && marker.lonDeg != null) {
+                    String.format(java.util.Locale.ROOT, "%.5f, %.5f", marker.latDeg, marker.lonDeg)
+                } else {
+                    stringResource(R.string.detail_marker_no_position)
+                }
+                Text(
+                    text = "${format.distance(marker.distanceM)} ${format.distanceUnit} · $place" +
+                        if (marker.photoUri != null) " · " + stringResource(R.string.detail_marker_photo) else "",
+                    style = RideCompTheme.typography.caption,
+                    color = colors.textSecondary,
+                )
+            }
         }
     }
 }

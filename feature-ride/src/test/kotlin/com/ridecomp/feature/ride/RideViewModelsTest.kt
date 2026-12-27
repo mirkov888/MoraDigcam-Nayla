@@ -326,6 +326,13 @@ class RideViewModelsTest {
             PerformRideActionUseCase(controller),
             PerformIncidentActionUseCase(controller),
             GetRoutePointsUseCase(FakeRouteRepository()),
+            com.ridecomp.core.usecase.AddRideMarkerUseCase(
+                com.ridecomp.core.repository.EmptyMarkerRepository,
+                com.ridecomp.core.testing.FakeClock(),
+            ),
+            com.ridecomp.core.usecase.SetMarkerPhotoUseCase(
+                com.ridecomp.core.repository.EmptyMarkerRepository,
+            ),
         ),
         TestDispatcherProvider(UnconfinedTestDispatcher()),
         RideMapUseCases(

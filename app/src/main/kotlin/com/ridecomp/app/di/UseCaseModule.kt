@@ -54,12 +54,16 @@ import com.ridecomp.core.usecase.EstimateHrMaxUseCase
 import com.ridecomp.core.usecase.EvaluateBestEffortsUseCase
 import com.ridecomp.core.usecase.ExportActivityUseCase
 import com.ridecomp.core.usecase.ExportFileStore
+import com.ridecomp.core.usecase.AddRideMarkerUseCase
+import com.ridecomp.core.usecase.AutoExportPublisher
+import com.ridecomp.core.usecase.AutoExportRideUseCase
 import com.ridecomp.core.usecase.ExportFitUseCase
 import com.ridecomp.core.usecase.ExportGpxUseCase
 import com.ridecomp.core.usecase.ExportKmlUseCase
 import com.ridecomp.core.usecase.ExportedFileHandler
 import com.ridecomp.core.usecase.ExtendTrainingToTodayUseCase
 import com.ridecomp.core.usecase.FindDueComponentsUseCase
+import com.ridecomp.core.usecase.GetRideMarkersUseCase
 import com.ridecomp.core.usecase.FindPositionUseCase
 import com.ridecomp.core.usecase.FindSafetyCopyUseCase
 import com.ridecomp.core.usecase.ForgetSensorUseCase
@@ -210,6 +214,7 @@ import com.ridecomp.core.usecase.ReviewTrainingDayUseCase
 import com.ridecomp.core.usecase.RideSessionUseCase
 import com.ridecomp.core.usecase.RunDriveBackupUseCase
 import com.ridecomp.core.usecase.SaveActivityFileUseCase
+import com.ridecomp.core.usecase.SetMarkerPhotoUseCase
 import com.ridecomp.core.usecase.SaveActivityProfileUseCase
 import com.ridecomp.core.usecase.SaveBikeUseCase
 import com.ridecomp.core.usecase.SaveComponentUseCase
@@ -257,6 +262,7 @@ import com.ridecomp.core.usecase.SuggestWorkoutUseCase
 import com.ridecomp.core.usecase.SummarizeWorkoutUseCase
 import com.ridecomp.core.usecase.TrainingCalendar
 import com.ridecomp.core.usecase.TrainingLoadStep
+import com.ridecomp.platform.export.AndroidAutoExportPublisher
 import com.ridecomp.platform.export.AndroidExportFileStore
 import com.ridecomp.platform.export.AndroidExportedFileHandler
 import com.ridecomp.platform.export.AndroidShareCardFiles
@@ -278,6 +284,7 @@ internal val PLACES_INDEX = named("places")
 val useCaseModule = module {
     single<ExportFileStore> { AndroidExportFileStore(androidContext(), get()) }
     single<ExportedFileHandler> { AndroidExportedFileHandler(androidContext(), get()) }
+    single<AutoExportPublisher> { AndroidAutoExportPublisher(androidContext(), get()) }
     single<ShareCardFiles> { AndroidShareCardFiles(androidContext(), get()) }
     factory { ZoneId.systemDefault() }
 
@@ -298,10 +305,14 @@ val useCaseModule = module {
     factory { LoadActivityAnalysisUseCase(get(), get(), get(), get(), get()) }
     factory { LoadWorkoutResultUseCase(get()) }
     factory { HasBarometerUseCase(get()) }
+    factory { AddRideMarkerUseCase(get(), get()) }
+    factory { SetMarkerPhotoUseCase(get()) }
+    factory { GetRideMarkersUseCase(get()) }
+    factory { AutoExportRideUseCase(get(), get(), get(), get()) }
     factory { EstimateFtpUseCase(get(), get(), get(), get()) }
     factory { ExportFitUseCase(get(), get(), get(), get(), get()) }
-    factory { ExportGpxUseCase(get(), get(), get()) }
-    factory { ExportKmlUseCase(get(), get(), get()) }
+    factory { ExportGpxUseCase(get(), get(), get(), get()) }
+    factory { ExportKmlUseCase(get(), get(), get(), get()) }
     factory { ObserveProfileUseCase(get()) }
     factory { HasProfileUseCase(get()) }
     factory { ObserveHasProfileUseCase(get()) }

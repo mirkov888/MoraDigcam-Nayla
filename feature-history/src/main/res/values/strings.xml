@@ -14,6 +14,10 @@
     <string name="detail_distance">Distance</string>
     <string name="detail_ascent">Ascent</string>
     <string name="detail_laps">Laps</string>
+    <string name="detail_markers">Markers</string>
+    <string name="detail_marker">Marker</string>
+    <string name="detail_marker_no_position">no position</string>
+    <string name="detail_marker_photo">photo</string>
     <string name="detail_lap_row">Lap %1$d</string>
     <string name="detail_strava_help">Upload manually on strava.com</string>
     <string name="detail_delete">Delete activity</string>
@@ -25,8 +29,8 @@
     <string name="detail_saved_copy">File saved.</string>
 
     <string name="strava_title">Upload to Strava</string>
-    <string name="strava_intro">Strava accepts the FIT file from Mora RideComp. Upload is free and manual:</string>
-    <string name="strava_step_1">1. Open the ride in Mora RideComp and tap EXPORT FIT. Choose Strava if it is offered, or save the file (Drive or Downloads).</string>
+    <string name="strava_intro">Strava accepts the FIT file from Mora RideCompUltimate. Upload is free and manual:</string>
+    <string name="strava_step_1">1. Open the ride in Mora RideCompUltimate and tap EXPORT FIT. Choose Strava if it is offered, or save the file (Drive or Downloads).</string>
     <string name="strava_step_2">2. In a browser go to strava.com, sign in, and open “Upload activity” (on a phone, switch the browser to “Desktop site” if the page is missing).</string>
     <string name="strava_step_3">3. Choose “File”, select the .fit file and save. Speed, distance, elevation and (from Phase 2) heart rate, cadence and power appear in Strava.</string>
     <string name="strava_note">Automatic upload via the Strava API is an optional later feature and needs a Strava subscription.</string>

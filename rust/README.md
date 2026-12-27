@@ -1,4 +1,4 @@
-# Rust core Mora RideComp
+# Rust core Mora RideCompUltimate
 
 `mora-ride-core` menghitung haversine distance, bearing, average speed,
 heart-rate zone, power zone, dan estimated power. Kotlin memanggilnya lewat

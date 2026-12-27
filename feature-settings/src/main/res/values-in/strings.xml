@@ -52,6 +52,8 @@
     <string name="ride_settings_light_reminder">Pengingat lampu</string>
     <string name="ride_settings_light_reminder_description">Sekali per ride, mendekati atau setelah matahari terbenam.</string>
     <string name="ride_settings_light_reminder_minutes">Menit sebelum matahari terbenam</string>
+    <string name="ride_settings_auto_export">Ekspor otomatis sesudah ride</string>
+    <string name="ride_settings_auto_export_description">Simpan GPX, KML dan KMZ ke Download/Mora RideCompUltimate saat ride disimpan</string>
     <string name="ride_settings_weather">Ramalan cuaca</string>
     <string name="ride_settings_weather_description">Tampil sebelum ride dan di Latihan, dan satu peringatan saat ride bila mungkin hujan. Perkiraan lokasi (±1 km) dikirim ke Open-Meteo saat kamu menyiapkan ride atau membuka Latihan, dan sekitar sekali per jam selama ride.</string>
     <string name="ride_settings_minutes">%1$d mnt</string>
@@ -79,12 +81,12 @@
 
     <string name="battery_help_title">HP saya mematikan app</string>
     <string name="battery_help_intro">HP kamu: %1$s. Lakukan langkah di bawah sekali saja agar ride panjang tidak terhenti.</string>
-    <string name="battery_help_xiaomi">Setelan → Aplikasi → Mora RideComp → Penghemat baterai: Tanpa batasan. Lalu Mulai otomatis: aktif. Kunci Mora RideComp di aplikasi terbaru.</string>
-    <string name="battery_help_oppo">Setelan → Baterai → Manajemen baterai aplikasi → Mora RideComp: izinkan aktivitas latar dan peluncuran otomatis.</string>
-    <string name="battery_help_vivo">Setelan → Baterai → Konsumsi daya latar belakang → Mora RideComp: izinkan. Aktifkan juga Mulai otomatis di i Manager.</string>
-    <string name="battery_help_transsion">Phone Master → Manajemen aplikasi → Mulai otomatis: Mora RideComp aktif. Baterai → Mora RideComp: tanpa batasan.</string>
-    <string name="battery_help_samsung">Setelan → Baterai → Batas penggunaan latar → keluarkan Mora RideComp dari aplikasi tidur. Baterai aplikasi: Tidak dibatasi.</string>
-    <string name="battery_help_generic">Setelan → Aplikasi → Mora RideComp → Baterai: Tidak dibatasi / Jangan optimalkan.</string>
+    <string name="battery_help_xiaomi">Setelan → Aplikasi → Mora RideCompUltimate → Penghemat baterai: Tanpa batasan. Lalu Mulai otomatis: aktif. Kunci Mora RideCompUltimate di aplikasi terbaru.</string>
+    <string name="battery_help_oppo">Setelan → Baterai → Manajemen baterai aplikasi → Mora RideCompUltimate: izinkan aktivitas latar dan peluncuran otomatis.</string>
+    <string name="battery_help_vivo">Setelan → Baterai → Konsumsi daya latar belakang → Mora RideCompUltimate: izinkan. Aktifkan juga Mulai otomatis di i Manager.</string>
+    <string name="battery_help_transsion">Phone Master → Manajemen aplikasi → Mulai otomatis: Mora RideCompUltimate aktif. Baterai → Mora RideCompUltimate: tanpa batasan.</string>
+    <string name="battery_help_samsung">Setelan → Baterai → Batas penggunaan latar → keluarkan Mora RideCompUltimate dari aplikasi tidur. Baterai aplikasi: Tidak dibatasi.</string>
+    <string name="battery_help_generic">Setelan → Aplikasi → Mora RideCompUltimate → Baterai: Tidak dibatasi / Jangan optimalkan.</string>
     <string name="battery_help_more">BANTUAN LAIN UNTUK HP KAMU</string>
     <string name="safety_title">Keselamatan</string>
     <string name="safety_disclaimer">Deteksi insiden membantu, tetapi tidak menjamin semua kecelakaan terdeteksi dan bisa memberi alarm palsu. SMS butuh sinyal seluler dan pulsa. Saat ride, hitung mundur 30 detik memberi kesempatan membatalkan sebelum SMS dikirim.</string>
@@ -132,20 +134,20 @@
     <string name="backup_encrypted_hint">Backup ini dilindungi. Masukkan kata sandinya.</string>
     <string name="backup_unlock">Buka backup</string>
     <plurals name="backup_summary">
-        <item quantity="other">Backup tanggal %1$s · %2$d ride · Mora RideComp %3$s</item>
+        <item quantity="other">Backup tanggal %1$s · %2$d ride · Mora RideCompUltimate %3$s</item>
     </plurals>
     <string name="backup_restore_warning">Semua ride dan pengaturan di HP ini akan diganti. Salinan pengaman data saat ini disimpan di HP.</string>
     <string name="backup_restore_final">Yakin? Data sekarang diganti. Kalau berubah pikiran, buka Backup ke file → Batalkan restore terakhir.</string>
     <string name="backup_restore_confirm">Ganti semua data</string>
     <string name="backup_restore_confirm_final">Ya, restore sekarang</string>
-    <string name="backup_restored">Restore siap. Mora RideComp dimulai ulang untuk menyelesaikannya. Isi lagi kontak darurat di Keselamatan.</string>
-    <string name="backup_restart">Mulai ulang Mora RideComp</string>
+    <string name="backup_restored">Restore siap. Mora RideCompUltimate dimulai ulang untuk menyelesaikannya. Isi lagi kontak darurat di Keselamatan.</string>
+    <string name="backup_restart">Mulai ulang Mora RideCompUltimate</string>
     <string name="backup_cancel">Batal</string>
     <string name="backup_working">Sedang diproses… biarkan app tetap terbuka.</string>
     <string name="backup_error_password">Kata sandi salah atau backup rusak.</string>
-    <string name="backup_error_invalid">File ini bukan backup Mora RideComp yang valid.</string>
+    <string name="backup_error_invalid">File ini bukan backup Mora RideCompUltimate yang valid.</string>
     <string name="backup_error_too_large">Backup ini terlalu besar untuk di-restore.</string>
-    <string name="backup_error_newer">Backup ini dari Mora RideComp yang lebih baru. Perbarui Mora RideComp dulu.</string>
+    <string name="backup_error_newer">Backup ini dari Mora RideCompUltimate yang lebih baru. Perbarui Mora RideCompUltimate dulu.</string>
     <string name="backup_error_ride">Selesaikan ride yang sedang berjalan dulu.</string>
     <string name="backup_error_write">File tidak bisa ditulis atau dibaca. Coba lokasi lain.</string>
     <string name="onboarding_step">Langkah %1$d dari %2$d</string>
@@ -166,7 +168,7 @@
     <string name="onboarding_gps_ready_unknown">GPS siap</string>
     <string name="onboarding_gps_unavailable">Lokasi mati atau belum diizinkan</string>
     <string name="onboarding_tips">Ride lebih dari 3 jam? Bawa power bank dan pakai mode layar Redup otomatis.</string>
-    <string name="onboarding_finish">Mulai pakai Mora RideComp</string>
+    <string name="onboarding_finish">Mulai pakai Mora RideCompUltimate</string>
     <string name="profile_hand_position">Posisi tangan</string>
     <string name="profile_hand_tops">Tops</string>
     <string name="profile_hand_hoods">Hoods</string>
@@ -180,7 +182,7 @@
     <string name="settings_group_display">Tampilan &amp; peta</string>
     <string name="settings_group_data">Data &amp; integrasi</string>
     <string name="settings_group_other">Lainnya</string>
-    <string name="settings_footer">Mora RideComp · data tersimpan lokal, tanpa iklan &amp; tracking</string>
+    <string name="settings_footer">Mora RideCompUltimate · data tersimpan lokal, tanpa iklan &amp; tracking</string>
     <string name="settings_profile_value">%1$s kg · FTP %2$s</string>
     <string name="settings_none">—</string>
     <string name="settings_auto_pause_on">Aktif · diam %1$d dtk</string>
@@ -198,7 +200,7 @@
     </plurals>
     <string name="safety_remove_contact">Hapus kontak %1$s</string>
     <string name="safety_sms_example_title">Contoh SMS</string>
-    <string name="safety_sms_example">Mora RideComp: %1$s mungkin mengalami kecelakaan saat bersepeda pada 07:12. Lokasi terakhir: maps.google.com/?q=… (akurasi ±6 m). Pesan otomatis.</string>
+    <string name="safety_sms_example">Mora RideCompUltimate: %1$s mungkin mengalami kecelakaan saat bersepeda pada 07:12. Lokasi terakhir: maps.google.com/?q=… (akurasi ±6 m). Pesan otomatis.</string>
     <string name="safety_sms_rider_unknown">pesepeda</string>
     <string name="backup_included_title">Termasuk</string>
     <string name="backup_included">Aktivitas &amp; file FIT · rute GPX · profil &amp; pengaturan · sensor tersimpan</string>
@@ -216,13 +218,13 @@
     <string name="offline_maps_delete">Hapus</string>
     <string name="offline_maps_delete_label">Hapus peta %1$s</string>
     <string name="offline_maps_storage_title">Penyimpanan HP</string>
-    <string name="offline_maps_storage">Peta Mora RideComp memakai %1$s · tersisa %2$s</string>
+    <string name="offline_maps_storage">Peta Mora RideCompUltimate memakai %1$s · tersisa %2$s</string>
     <string name="offline_maps_item">%1$s · diimpor %2$s</string>
     <string name="offline_maps_howto_title">File peta sendiri (opsional)</string>
     <string name="offline_maps_howto">Peta provinsi di atas sudah cukup untuk kebanyakan ride. Untuk area lain, buat file wilayah dengan perintah \"pmtiles extract\" dari build peta Protomaps di komputer, salin file .pmtiles ke HP, lalu impor di sini.</string>
     <string name="offline_maps_error_not_pmtiles">Ini bukan file peta PMTiles.</string>
     <string name="offline_maps_error_version">Versi file PMTiles ini belum didukung (butuh v3).</string>
-    <string name="offline_maps_error_not_vector">File ini berisi peta gambar; Mora RideComp butuh peta vektor.</string>
+    <string name="offline_maps_error_not_vector">File ini berisi peta gambar; Mora RideCompUltimate butuh peta vektor.</string>
     <string name="offline_maps_error_too_large">File peta lebih besar dari 2 GB.</string>
     <string name="offline_maps_error_no_space">Ruang penyimpanan HP tidak cukup.</string>
     <string name="offline_maps_error_read">File peta tidak bisa dibaca.</string>
@@ -233,7 +235,7 @@
     <!-- Lisensi open source (D-65). -->
     <string name="settings_licenses">Lisensi open source</string>
     <string name="licenses_title">Lisensi open source</string>
-    <string name="licenses_intro">Mora RideComp dibangun dengan proyek open source dan data terbuka berikut. Ketuk untuk membaca lisensinya.</string>
+    <string name="licenses_intro">Mora RideCompUltimate dibangun dengan proyek open source dan data terbuka berikut. Ketuk untuk membaca lisensinya.</string>
     <string name="licenses_maplibre_components">Komponen bawaan MapLibre Native</string>
     <string name="licenses_apache_libraries">AndroidX, Jetpack Compose, Room, Kotlin, kotlinx, Koin, MapLibre Java, OkHttp, Okio, Gson, Timber, Stately, JSpecify</string>
     <string name="licenses_openstreetmap">Data peta OpenStreetMap</string>
@@ -246,19 +248,19 @@
     <!-- Topik bantuan (Fase 4G, TG.2) -->
     <string name="guide_first_ride_title">Ride pertamamu</string>
     <string name="guide_first_ride_summary">Mulai, jeda, dan simpan ride.</string>
-    <string name="guide_first_ride_body" formatted="false">1. Di tab Ride, tekan MULAI RIDE. Mora RideComp memeriksa GPS dan baterai dulu.\n2. Tunggu sampai GPS \"Siap\", lalu tekan MULAI. Rekaman berjalan walau layar mati atau HP di saku.\n3. Geser layar ke kiri/kanan untuk pindah halaman data (kecepatan, jarak, peta, tanjakan, lap).\n4. Berhenti di lampu merah? Rekaman jeda otomatis dan lanjut sendiri saat kamu jalan lagi.\n5. Selesai: tekan PAUSE, lalu SELESAI &amp; SIMPAN. Beri nama ride, lalu tekan Simpan.\nTips: ketuk dua kali layar ride untuk menyembunyikan/menampilkan tombol.</string>
+    <string name="guide_first_ride_body" formatted="false">1. Di tab Ride, tekan MULAI RIDE. Mora RideCompUltimate memeriksa GPS dan baterai dulu.\n2. Tunggu sampai GPS \"Siap\", lalu tekan MULAI. Rekaman berjalan walau layar mati atau HP di saku.\n3. Geser layar ke kiri/kanan untuk pindah halaman data (kecepatan, jarak, peta, tanjakan, lap).\n4. Berhenti di lampu merah? Rekaman jeda otomatis dan lanjut sendiri saat kamu jalan lagi.\n5. Selesai: tekan PAUSE, lalu SELESAI &amp; SIMPAN. Beri nama ride, lalu tekan Simpan.\nTips: ketuk dua kali layar ride untuk menyembunyikan/menampilkan tombol.</string>
     <string name="guide_routes_gpx_title">Rute &amp; file GPX</string>
     <string name="guide_routes_gpx_summary">Apa itu GPX dan cara memasukkannya.</string>
-    <string name="guide_routes_gpx_body" formatted="false">GPX adalah file berisi garis rute (jalur yang akan kamu lewati). Kamu bisa membuatnya di Strava, Komoot, RideWithGPS, atau mendapatkannya dari teman/komunitas.\n1. Unduh atau simpan file .gpx ke HP (misalnya dari email atau WhatsApp).\n2. Buka tab Rute, tekan Import GPX, lalu pilih filenya. Bisa juga: buka file .gpx dari file manager → pilih Mora RideComp.\n3. Rute muncul di daftar dengan jarak, tanjakan, dan profil elevasi.\n4. Tekan rute → Ride rute ini untuk mulai mengikuti rute tersebut.\nTanjakan dan belokan tajam pada rute dideteksi otomatis saat import.</string>
+    <string name="guide_routes_gpx_body" formatted="false">GPX adalah file berisi garis rute (jalur yang akan kamu lewati). Kamu bisa membuatnya di Strava, Komoot, RideWithGPS, atau mendapatkannya dari teman/komunitas.\n1. Unduh atau simpan file .gpx ke HP (misalnya dari email atau WhatsApp).\n2. Buka tab Rute, tekan Import GPX, lalu pilih filenya. Bisa juga: buka file .gpx dari file manager → pilih Mora RideCompUltimate.\n3. Rute muncul di daftar dengan jarak, tanjakan, dan profil elevasi.\n4. Tekan rute → Ride rute ini untuk mulai mengikuti rute tersebut.\nTanjakan dan belokan tajam pada rute dideteksi otomatis saat import.</string>
     <string name="guide_navigation_title">Mengikuti rute</string>
     <string name="guide_navigation_summary">Peringatan keluar jalur, belokan, dan tanjakan.</string>
     <string name="guide_navigation_body" formatted="false">Saat mengikuti rute, halaman Peta menunjukkan rute (oranye), bagian yang sudah dilalui (biru), dan posisimu.\n• Keluar jalur lebih dari ~50 m selama 10 detik: HP bergetar panjang dan berbunyi, muncul banner merah. Saat kembali ke rute: getar dua kali.\n• Belokan tajam: peringatan sekitar 150 m dan 30 m sebelumnya.\n• Tanjakan: peringatan 500 m sebelumnya, lalu halaman tanjakan menunjukkan sisa jarak, sisa naik, dan grade.\nGeser peta untuk melihat sekitar; tekan tombol posisi untuk kembali mengikuti.</string>
     <string name="guide_offline_maps_title">Peta</string>
     <string name="guide_offline_maps_summary">Peta jalan saat ada internet; garis saat tidak ada.</string>
-    <string name="guide_offline_maps_body" formatted="false">Saat ada internet (Wi‑Fi atau data seluler) Mora RideComp menampilkan peta jalan di halaman Peta saat ride, detail rute, dan riwayat. Peta: OpenFreeMap (data OpenStreetMap), beberapa MB per jam ride.\nPeta yang pernah tampil disimpan di cache (Setelan → Peta, 50–300 MB) dan dipakai lagi tanpa internet.\nUntuk ride tanpa sinyal: Beranda menawarkan peta provinsi wilayahmu (dari ride terakhir), atau pilih di Setelan → Peta → Peta per provinsi. Unduhan lewat Wi‑Fi, bisa dijeda dan dilanjutkan. Nama tempat ikut diunduh, jadi mulai dari pilihan Ringan, bengkel dan tempat lain tetap tampil tanpa internet.\nTanpa peta sama sekali, rute dan jejak tetap tampil sebagai garis.\nSetelan → Peta → Peta online: Wi‑Fi &amp; data, Hanya Wi‑Fi, atau Mati.\nSetelan → Peta → Detail peta mengatur seberapa banyak nama yang tampil. \"Pilih otomatis\" menyesuaikan dengan HP ini.\n• Nama daerah: kota, kecamatan, dan desa.\n• Ringan: ditambah jalan besar, bengkel sepeda, motor, dan mobil, tambal ban, minimarket, SPBU, tempat ibadah, dan rumah sakit.\n• Sedang: ditambah semua nama jalan, warung, sekolah, hotel, dan bank.\n• Lengkap: ditambah toko lain dan kantor.\nMengganti pilihan ini tidak menghapus peta yang sudah diunduh.\nKalau peta tersendat saat digeser, Mora RideComp menawarkan pilihan yang lebih ringan. Mora RideComp tidak menggantinya sendiri.</string>
+    <string name="guide_offline_maps_body" formatted="false">Saat ada internet (Wi‑Fi atau data seluler) Mora RideCompUltimate menampilkan peta jalan di halaman Peta saat ride, detail rute, dan riwayat. Peta: OpenFreeMap (data OpenStreetMap), beberapa MB per jam ride.\nPeta yang pernah tampil disimpan di cache (Setelan → Peta, 50–300 MB) dan dipakai lagi tanpa internet.\nUntuk ride tanpa sinyal: Beranda menawarkan peta provinsi wilayahmu (dari ride terakhir), atau pilih di Setelan → Peta → Peta per provinsi. Unduhan lewat Wi‑Fi, bisa dijeda dan dilanjutkan. Nama tempat ikut diunduh, jadi mulai dari pilihan Ringan, bengkel dan tempat lain tetap tampil tanpa internet.\nTanpa peta sama sekali, rute dan jejak tetap tampil sebagai garis.\nSetelan → Peta → Peta online: Wi‑Fi &amp; data, Hanya Wi‑Fi, atau Mati.\nSetelan → Peta → Detail peta mengatur seberapa banyak nama yang tampil. \"Pilih otomatis\" menyesuaikan dengan HP ini.\n• Nama daerah: kota, kecamatan, dan desa.\n• Ringan: ditambah jalan besar, bengkel sepeda, motor, dan mobil, tambal ban, minimarket, SPBU, tempat ibadah, dan rumah sakit.\n• Sedang: ditambah semua nama jalan, warung, sekolah, hotel, dan bank.\n• Lengkap: ditambah toko lain dan kantor.\nMengganti pilihan ini tidak menghapus peta yang sudah diunduh.\nKalau peta tersendat saat digeser, Mora RideCompUltimate menawarkan pilihan yang lebih ringan. Mora RideCompUltimate tidak menggantinya sendiri.</string>
     <string name="guide_sensors_title">Menyambungkan sensor</string>
     <string name="guide_sensors_summary">Detak jantung, cadence, kecepatan, dan power.</string>
-    <string name="guide_sensors_body" formatted="false">Sensor Bluetooth menambah data yang tidak bisa diukur HP: detak jantung (sabuk dada/gelang), cadence (putaran pedal), kecepatan roda, dan power meter.\n1. Nyalakan sensor (pakai sabuk HR, putar pedal/roda agar sensor bangun).\n2. Buka tab Sensor; pencarian berjalan otomatis (tekan Scan ulang bila perlu).\n3. Pilih sensor yang muncul untuk memasangkannya. Cukup sekali.\n4. Saat ride berikutnya, sensor tersambung otomatis. Indikator HR/CAD/PWR di bagian atas layar ride berwarna hijau bila tersambung.\nSensor putus di tengah ride? Rekaman tetap jalan dan Mora RideComp mencoba menyambung ulang.</string>
+    <string name="guide_sensors_body" formatted="false">Sensor Bluetooth menambah data yang tidak bisa diukur HP: detak jantung (sabuk dada/gelang), cadence (putaran pedal), kecepatan roda, dan power meter.\n1. Nyalakan sensor (pakai sabuk HR, putar pedal/roda agar sensor bangun).\n2. Buka tab Sensor; pencarian berjalan otomatis (tekan Scan ulang bila perlu).\n3. Pilih sensor yang muncul untuk memasangkannya. Cukup sekali.\n4. Saat ride berikutnya, sensor tersambung otomatis. Indikator HR/CAD/PWR di bagian atas layar ride berwarna hijau bila tersambung.\nSensor putus di tengah ride? Rekaman tetap jalan dan Mora RideCompUltimate mencoba menyambung ulang.</string>
     <string name="guide_watches_title">Sumber detak jantung</string>
     <string name="guide_watches_summary">Sensor HR, jam tangan, dan cara menyambungkannya.</string>
     <string name="guide_watches_body" formatted="false">Detak jantung bisa didapat dari tiga sumber:\n1. Sensor HR (strap dada atau lengan, Bluetooth): paling akurat untuk bersepeda dan bisa dipakai di semua HP. Pakai dan basahi strapnya, buka Sensor, ketuk Cari sensor, lalu ketuk sensornya untuk memasangkan.\n2. Jam tangan dengan broadcast HR: nyalakan fiturnya di jam (lihat merekmu di bawah), lalu Cari sensor. Jam tampil sebagai \"Jam tangan · Detak jantung\"; ketuk untuk memasangkan.\n3. Jam tangan tanpa broadcast HR (eksperimental): saat ini hanya Aolon GTR 3 dengan aplikasi GloryFit. Tutup GloryFit, nyalakan \"Tampilkan semua perangkat Bluetooth\", cari lagi, lalu ketuk Periksa. Jam lain tanpa broadcast HR belum bisa dipakai; Periksa memberi tahu bila tidak didukung.\nJam tidak muncul? Nyalakan \"Tampilkan semua perangkat Bluetooth\", cari lagi, lalu ketuk Periksa. Masih tidak ada? Tutup aplikasi bawaan jam atau matikan sebentar koneksinya ke HP: banyak jam hanya mengizinkan satu koneksi Bluetooth.\nMenyalakan broadcast HR per merek (nama menu beda per model):\n• Garmin: tahan MENU > Health &amp; Wellness (atau Sensors &amp; Accessories / Watch Sensors) > Wrist Heart Rate > Broadcast Heart Rate.\n• Polar: mulai latihan, pilih olahraga, lalu di layar sebelum latihan buka menu cepat > Share HR with other devices. Berbagi berhenti saat keluar dari latihan.\n• COROS: di tampilan jam tahan BACK > Toolbox > Broadcast HR.\n• Suunto (Race, Vertical 2): di opsi mode olahraga sebelum mulai, nyalakan broadcast detak jantung. Hanya berjalan saat merekam.\n• Amazfit/Zepp (Zepp OS 3+): cari Heart Rate Push; di sebagian model hanya berjalan saat latihan.\n• Xiaomi Smart Band: Settings > Share HR (Band 11), atau Workout > Workout settings > HR broadcast (Band 10 Pro).\n• Huawei: daftar aplikasi > Settings > HR Data Broadcasts (di jam berbahasa Indonesia namanya bisa berbeda). Sudah diuji dengan HUAWEI WATCH FIT 5 Pro.\nDetak jantung dari pergelangan bisa terlambat beberapa detik dan kurang tepat saat menanjak atau jalan bergetar. Untuk latihan zona yang teliti, pakai strap dada.</string>
@@ -267,7 +269,7 @@
     <string name="guide_export_strava_body" formatted="false">Paling cepat: tautkan Strava sekali di Setelan → Strava (ketuk Hubungkan dengan Strava, lalu Authorize). Setelah itu:\n1. Buka ride di Riwayat.\n2. Ketuk Upload ke Strava. Saat muncul Lihat di Strava, ride sudah ada di sana.\nAktifkan Upload ride otomatis agar setiap ride yang disimpan terkirim sendiri.\nAplikasi lain (Garmin Connect, TrainingPeaks, Komoot): ketuk Kirim file FIT atau Kirim file GPX. Bingung pilih yang mana? Ketuk Apa itu FIT dan GPX? di halaman ride.\nPower hasil estimasi tidak dimasukkan ke file FIT agar data power-mu tetap jujur.</string>
     <string name="guide_backup_title">Backup &amp; pindah HP</string>
     <string name="guide_backup_summary">Jaga riwayat ride agar tidak hilang.</string>
-    <string name="guide_backup_body" formatted="false">Ride kamu hanya ada di HP ini sampai di-backup.\nOtomatis ke Google Drive\n1. Setelan → Backup &amp; export data → Hubungkan Google Drive, lalu pilih akun.\n2. Buat kata sandi backup dan catat. Tanpa kata sandi ini backup tidak bisa dibuka oleh siapa pun.\n3. Setiap ride baru dikirim sendiri lewat Wi-Fi, saat app terbuka dan tidak sedang ride. Mora RideComp hanya bisa melihat file buatannya sendiri di Drive.\nPindah HP\n1. Pasang Mora RideComp di HP baru → Sudah punya backup? → Hubungkan Google Drive dengan akun yang sama.\n2. Pilih backup, masukkan kata sandinya, lalu konfirmasi. Semua data di HP itu diganti isi backup.\nTanpa akun Google\nBuat file backup di bagian Backup ke file, simpan di mana saja, lalu buka dengan Restore dari file.\nKontak darurat dan peta offline tidak ikut backup; isi lagi setelah restore.</string>
+    <string name="guide_backup_body" formatted="false">Ride kamu hanya ada di HP ini sampai di-backup.\nOtomatis ke Google Drive\n1. Setelan → Backup &amp; export data → Hubungkan Google Drive, lalu pilih akun.\n2. Buat kata sandi backup dan catat. Tanpa kata sandi ini backup tidak bisa dibuka oleh siapa pun.\n3. Setiap ride baru dikirim sendiri lewat Wi-Fi, saat app terbuka dan tidak sedang ride. Mora RideCompUltimate hanya bisa melihat file buatannya sendiri di Drive.\nPindah HP\n1. Pasang Mora RideCompUltimate di HP baru → Sudah punya backup? → Hubungkan Google Drive dengan akun yang sama.\n2. Pilih backup, masukkan kata sandinya, lalu konfirmasi. Semua data di HP itu diganti isi backup.\nTanpa akun Google\nBuat file backup di bagian Backup ke file, simpan di mana saja, lalu buka dengan Restore dari file.\nKontak darurat dan peta offline tidak ikut backup; isi lagi setelah restore.</string>
     <string name="guide_records_segments_title">Rekor &amp; segmen</string>
     <string name="guide_records_segments_summary">PR otomatis dan \"segmen\" milikmu sendiri.</string>
     <string name="guide_records_segments_body" formatted="false">Rekor (PR) dihitung otomatis setiap ride disimpan: jarak tercepat (1–100 km), power terbaik (bila punya power meter), ride terjauh, tanjakan terbanyak. Lihat di Riwayat → Rekor.\nSegmen adalah potongan jalan favorit yang ingin kamu ukur waktunya, seperti segmen Strava tapi tanpa internet.\n1. Buka ride di Riwayat → Buat segmen dari ride ini → geser dua pegangan ke awal dan akhir → Simpan. Atau dari rute: Jadikan segmen pada tanjakan.\n2. Ride berikutnya yang melewati segmen itu searah dicocokkan otomatis.\n3. Saat ride, mendekati segmen muncul banner; selama segmen layar menunjukkan selisih waktu dengan rekormu.</string>
@@ -279,13 +281,13 @@
     <string name="guide_share_card_body" formatted="false">1. Buka ride di Riwayat → Bagikan kartu.\n2. Pilih Story (9:16) atau Kotak (1:1), statistik yang ingin ditampilkan (maks 4), dan tema.\n3. \"Sembunyikan awal &amp; akhir rute\" aktif secara default agar lokasi rumahmu tidak terlihat.\n4. Tekan Bagikan dan pilih WhatsApp, Instagram, atau aplikasi lain.\nKartu tidak memuat peta atau koordinat, hanya bentuk garis rute.</string>
     <string name="guide_safety_title">Keselamatan &amp; deteksi jatuh</string>
     <string name="guide_safety_summary">SMS darurat bila kamu jatuh.</string>
-    <string name="guide_safety_body" formatted="false">Bila diaktifkan, Mora RideComp mendeteksi benturan keras saat ride.\n1. Setelan → Keselamatan → tambah hingga 3 kontak darurat → aktifkan Deteksi insiden.\n2. Bila terdeteksi jatuh, alarm berbunyi dan hitung mundur 30 detik muncul. Tekan SAYA BAIK-BAIK SAJA bila tidak apa-apa.\n3. Bila tidak ditekan, SMS berisi lokasimu dikirim ke kontak darurat.\nKirim SMS uji dulu agar kontak tahu. Deteksi ini tidak sempurna; tetap berhati-hati.</string>
+    <string name="guide_safety_body" formatted="false">Bila diaktifkan, Mora RideCompUltimate mendeteksi benturan keras saat ride.\n1. Setelan → Keselamatan → tambah hingga 3 kontak darurat → aktifkan Deteksi insiden.\n2. Bila terdeteksi jatuh, alarm berbunyi dan hitung mundur 30 detik muncul. Tekan SAYA BAIK-BAIK SAJA bila tidak apa-apa.\n3. Bila tidak ditekan, SMS berisi lokasimu dikirim ke kontak darurat.\nKirim SMS uji dulu agar kontak tahu. Deteksi ini tidak sempurna; tetap berhati-hati.</string>
     <string name="guide_battery_title">Baterai &amp; HP yang mematikan app</string>
     <string name="guide_battery_summary">Agar rekaman tidak berhenti di tengah jalan.</string>
-    <string name="guide_battery_body" formatted="false">Beberapa merek HP (Xiaomi, Oppo, Realme, Vivo, Infinix, Samsung) mematikan aplikasi di latar belakang untuk menghemat baterai, sehingga rekaman bisa berhenti.\n1. Buka Setelan → kartu kuning \"HP saya mematikan app\" dan ikuti langkah untuk merek HP-mu (izinkan Autostart / jangan batasi baterai).\n2. Saat baterai ≤ 20%, Mora RideComp masuk mode hemat; ≤ 5%, ride disimpan darurat.\n3. Mode layar \"Redup otomatis\" atau \"Mati\" menghemat baterai paling banyak.</string>
+    <string name="guide_battery_body" formatted="false">Beberapa merek HP (Xiaomi, Oppo, Realme, Vivo, Infinix, Samsung) mematikan aplikasi di latar belakang untuk menghemat baterai, sehingga rekaman bisa berhenti.\n1. Buka Setelan → kartu kuning \"HP saya mematikan app\" dan ikuti langkah untuk merek HP-mu (izinkan Autostart / jangan batasi baterai).\n2. Saat baterai ≤ 20%, Mora RideCompUltimate masuk mode hemat; ≤ 5%, ride disimpan darurat.\n3. Mode layar \"Redup otomatis\" atau \"Mati\" menghemat baterai paling banyak.</string>
     <string name="guide_gps_signal_title">Sinyal GPS hilang</string>
     <string name="guide_gps_signal_summary">Di hutan, terowongan, atau di antara gedung tinggi.</string>
-    <string name="guide_gps_signal_body" formatted="false">Di hutan lebat, terowongan, lembah, atau di antara gedung tinggi, HP bisa kehilangan sinyal satelit. Mora RideComp tetap merekam:\n• Muncul tulisan \"Sinyal GPS hilang · tetap merekam\" dan waktu tetap berjalan.\n• Saat sinyal kembali dan kamu sedang mengikuti rute GPX, jarak yang hilang dihitung sepanjang rute. Tanpa rute, jarak disambung lurus dari titik terakhir, jadi di jalur berkelok bisa sedikit lebih pendek.\n• Di peta detail ride, bagian tanpa sinyal digambar putus-putus.\n\nAgar sinyal lebih stabil:\n• Taruh HP di setang menghadap langit, jangan di tas atau saku.\n• Tunggu \"GPS siap\" sebelum masuk hutan atau terowongan.\n• Matikan penghemat baterai untuk Mora RideComp (topik Baterai). Di banyak HP, GPS seperti hilang karena app ditahan saat layar mati, bukan karena sinyalnya.\n• Pakai sensor kecepatan roda (Bluetooth): kecepatan dan jarak tetap akurat walau GPS hilang total.</string>
+    <string name="guide_gps_signal_body" formatted="false">Di hutan lebat, terowongan, lembah, atau di antara gedung tinggi, HP bisa kehilangan sinyal satelit. Mora RideCompUltimate tetap merekam:\n• Muncul tulisan \"Sinyal GPS hilang · tetap merekam\" dan waktu tetap berjalan.\n• Saat sinyal kembali dan kamu sedang mengikuti rute GPX, jarak yang hilang dihitung sepanjang rute. Tanpa rute, jarak disambung lurus dari titik terakhir, jadi di jalur berkelok bisa sedikit lebih pendek.\n• Di peta detail ride, bagian tanpa sinyal digambar putus-putus.\n\nAgar sinyal lebih stabil:\n• Taruh HP di setang menghadap langit, jangan di tas atau saku.\n• Tunggu \"GPS siap\" sebelum masuk hutan atau terowongan.\n• Matikan penghemat baterai untuk Mora RideCompUltimate (topik Baterai). Di banyak HP, GPS seperti hilang karena app ditahan saat layar mati, bukan karena sinyalnya.\n• Pakai sensor kecepatan roda (Bluetooth): kecepatan dan jarak tetap akurat walau GPS hilang total.</string>
     <!-- Level pesepeda, tips, dan Bantuan (Fase 4G) -->
     <string name="guide_level_beginner">Pemula</string>
     <string name="guide_level_beginner_hint">Baru mulai atau kurang dari 1 tahun. Tips di setiap layar.</string>
@@ -301,7 +303,7 @@
     <string name="guide_tip_learn_more">Pelajari</string>
     <string name="guide_tip_close">Tutup tips</string>
     <string name="guide_tip_first_ride">Tekan MULAI RIDE. Rekaman tetap berjalan walau layar mati; jeda dan simpan saat selesai.</string>
-    <string name="guide_tip_routes">File GPX adalah garis rute yang dibuat di Strava, Komoot, atau sejenisnya. Import di sini dan Mora RideComp akan memandumu.</string>
+    <string name="guide_tip_routes">File GPX adalah garis rute yang dibuat di Strava, Komoot, atau sejenisnya. Import di sini dan Mora RideCompUltimate akan memandumu.</string>
     <string name="guide_tip_sensors">Sensor detak jantung, cadence, kecepatan, dan power tersambung lewat Bluetooth. Nyalakan sensor, lalu ketuk di daftar untuk dipasangkan sekali.</string>
     <string name="guide_tip_export">Ketuk Upload ke Strava di bawah; tautkan akun sekali di Setelan → Strava. Untuk aplikasi lain, kirim file FIT.</string>
     <string name="guide_tip_backup">Hubungkan Google Drive sekali, lalu setiap ride baru di-backup sendiri. Atau buat file backup sendiri sesekali.</string>
@@ -314,7 +316,7 @@
     <string name="strava_connect_hint">Strava akan terbuka. Biarkan \"Upload your activities\" tercentang lalu ketuk Authorize.</string>
     <string name="strava_connect">Hubungkan dengan Strava</string>
     <string name="strava_connected">Terhubung ke Strava</string>
-    <string name="strava_connected_hint">Ride yang sudah di Strava tetap ada jika Anda memutus koneksi. Akses Mora RideComp juga bisa dicabut di strava.com/settings/apps.</string>
+    <string name="strava_connected_hint">Ride yang sudah di Strava tetap ada jika Anda memutus koneksi. Akses Mora RideCompUltimate juga bisa dicabut di strava.com/settings/apps.</string>
     <string name="strava_message_connected">Terhubung. Ride kini bisa di-upload ke Strava.</string>
     <string name="strava_message_denied">Strava tidak jadi dihubungkan (dibatalkan).</string>
     <string name="strava_message_scope">\"Upload your activities\" harus tetap tercentang. Ketuk Hubungkan lagi.</string>
@@ -325,13 +327,13 @@
     <string name="settings_strava_connected">Terhubung</string>
     <string name="settings_strava_not_connected">Belum terhubung</string>
     <string name="strava_auto_upload">Upload ride otomatis</string>
-    <string name="strava_auto_upload_hint">Setelah ride disimpan, ride langsung dikirim ke Strava selama Mora RideComp terbuka (dengan internet).</string>
+    <string name="strava_auto_upload_hint">Setelah ride disimpan, ride langsung dikirim ke Strava selama Mora RideCompUltimate terbuka (dengan internet).</string>
     <string name="strava_disconnect">Putuskan Strava</string>
     <string name="strava_disconnect_title">Putuskan Strava?</string>
-    <string name="strava_disconnect_message">Mora RideComp tidak lagi punya akses ke akun Strava dan berhenti meng-upload. Ride yang sudah ada di Strava tetap ada. Anda bisa menghubungkan lagi nanti.</string>
-    <string name="strava_message_disconnected">Terputus. Mora RideComp tidak lagi punya akses ke Strava.</string>
-    <string name="strava_message_disconnected_locally">Terputus di HP ini. Tidak ada internet untuk memberi tahu Strava: hapus Mora RideComp di strava.com/settings/apps agar pasti.</string>
-    <string name="strava_unavailable">Upload ke Strava belum tersedia di versi Mora RideComp ini. Anda tetap bisa mengirim file FIT ke Strava dari halaman detail ride.</string>
+    <string name="strava_disconnect_message">Mora RideCompUltimate tidak lagi punya akses ke akun Strava dan berhenti meng-upload. Ride yang sudah ada di Strava tetap ada. Anda bisa menghubungkan lagi nanti.</string>
+    <string name="strava_message_disconnected">Terputus. Mora RideCompUltimate tidak lagi punya akses ke Strava.</string>
+    <string name="strava_message_disconnected_locally">Terputus di HP ini. Tidak ada internet untuk memberi tahu Strava: hapus Mora RideCompUltimate di strava.com/settings/apps agar pasti.</string>
+    <string name="strava_unavailable">Upload ke Strava belum tersedia di versi Mora RideCompUltimate ini. Anda tetap bisa mengirim file FIT ke Strava dari halaman detail ride.</string>
     <string name="strava_cancel">Batal</string>
     <string name="strava_hero_title">Kirim ride ke Strava</string>
     <string name="strava_hero_text">Tautkan akun Strava sekali saja. Tidak perlu lagi ekspor file.</string>
@@ -340,7 +342,7 @@
     <string name="strava_benefit_auto_title">Atau otomatis</string>
     <string name="strava_benefit_auto_text">Aktifkan, lalu setiap ride yang disimpan terkirim sendiri</string>
     <string name="strava_benefit_private_title">Hanya izin upload</string>
-    <string name="strava_benefit_private_text">Mora RideComp tidak bisa melihat data Strava Anda yang lain</string>
+    <string name="strava_benefit_private_text">Mora RideCompUltimate tidak bisa melihat data Strava Anda yang lain</string>
     <string name="onboarding_allow_all">Izinkan semua &amp; lanjut</string>
     <string name="language_title">Bahasa</string>
     <string name="language_back">Kembali</string>
@@ -514,12 +516,12 @@
     <plurals name="elevation_all">
         <item quantity="other">Lihat %1$d provinsi</item>
     </plurals>
-    <string name="onboarding_permissions_art">Contoh layar kunci: Mora RideComp tetap merekam saat layar mati</string>
+    <string name="onboarding_permissions_art">Contoh layar kunci: Mora RideCompUltimate tetap merekam saat layar mati</string>
     <string name="onboarding_location_blocked">Izin lokasi ditolak. Buka setelan aplikasi, lalu izinkan lokasi akurat.</string>
     <string name="onboarding_open_settings">Buka setelan aplikasi</string>
     <string name="onboarding_battery_title">Baterai tanpa batas</string>
-    <string name="onboarding_battery_reason">HP tidak mematikan Mora RideComp</string>
-    <string name="onboarding_lock_recording">Mora RideComp merekam</string>
+    <string name="onboarding_battery_reason">HP tidak mematikan Mora RideCompUltimate</string>
+    <string name="onboarding_lock_recording">Mora RideCompUltimate merekam</string>
     <string name="onboarding_lock_distance">18,6 km</string>
     <string name="onboarding_lock_speed">27,4 km/j</string>
     <string name="onboarding_lock_note">Layar mati, ride tetap terekam</string>
@@ -564,7 +566,7 @@
     <string name="tour_turn_distance">120 m</string>
     <string name="tour_turn">Belok kanan ke Jalan Dago</string>
     <string name="tour_train_title">Tahu harus latihan apa hari ini</string>
-    <string name="tour_train_text">Pilih tujuanmu. Mora RideComp memberi target harian yang menyesuaikan ride terakhirmu.</string>
+    <string name="tour_train_text">Pilih tujuanmu. Mora RideCompUltimate memberi target harian yang menyesuaikan ride terakhirmu.</string>
     <string name="tour_train_art">Contoh target: %1$d dari %2$d menit</string>
     <string name="tour_minutes_left">menit lagi</string>
     <string name="tour_train_type">Tempo ride</string>
@@ -579,7 +581,7 @@
     <string name="drive_only_here_title">Ride kamu hanya ada di HP ini</string>
     <string name="drive_only_here_text">Kalau HP hilang atau rusak, riwayatnya ikut hilang.</string>
     <string name="drive_connect_title">Backup otomatis ke Google Drive</string>
-    <string name="drive_connect_text">Setiap ada ride baru, Mora RideComp menyimpan salinannya ke Google Drive kamu.</string>
+    <string name="drive_connect_text">Setiap ada ride baru, Mora RideCompUltimate menyimpan salinannya ke Google Drive kamu.</string>
     <string name="drive_connect_points">• Dikunci dengan kata sandi buatanmu\n• Tidak bisa melihat file lain di Drive\n• Tidak berjalan saat ride</string>
     <string name="drive_connect">Hubungkan Google Drive</string>
     <string name="drive_unavailable">HP ini tidak punya layanan Google, jadi backup ke Drive tidak bisa dipakai. Backup ke file tetap bisa.</string>
@@ -590,7 +592,7 @@
     <string name="drive_password_text">Backup berisi lokasi ride dan detak jantung, jadi dikunci dulu sebelum disimpan ke Drive. Jangan pakai kata sandi akun Google kamu.</string>
     <string name="drive_password_old_backups">Backup yang sudah ada di Drive tetap memakai kata sandi lama. Backup baru langsung dibuat dengan kata sandi baru.</string>
     <string name="drive_password_note_title">Catat kata sandi ini</string>
-    <string name="drive_password_note_text">Kamu butuh kata sandi ini saat ganti HP. Kalau lupa, backup tidak bisa dibuka oleh siapa pun, termasuk Mora RideComp.</string>
+    <string name="drive_password_note_text">Kamu butuh kata sandi ini saat ganti HP. Kalau lupa, backup tidak bisa dibuka oleh siapa pun, termasuk Mora RideCompUltimate.</string>
     <string name="drive_password_noted">Sudah saya catat</string>
     <string name="drive_password_save">Simpan dan backup sekarang</string>
     <string name="drive_password_easy">Terlalu mudah ditebak. Coba beberapa kata yang tidak berhubungan.</string>
@@ -634,15 +636,15 @@
     <string name="drive_disconnect_yes">Putuskan</string>
     <string name="drive_restore">Restore dari Google Drive</string>
     <string name="drive_pick_title">Pilih backup</string>
-    <string name="drive_pick_text">Backup Mora RideComp di %1$s</string>
-    <string name="drive_pick_empty">Belum ada backup Mora RideComp di akun ini.</string>
+    <string name="drive_pick_text">Backup Mora RideCompUltimate di %1$s</string>
+    <string name="drive_pick_empty">Belum ada backup Mora RideCompUltimate di akun ini.</string>
     <string name="drive_pick_hint">Pilih satu, lalu masukkan kata sandinya. Data di HP ini belum berubah sampai kamu konfirmasi.</string>
     <string name="drive_downloading">Mengunduh backup…</string>
     <string name="drive_start_fresh">Mulai backup baru</string>
     <string name="drive_this_phone">HP ini</string>
     <string name="drive_error_offline">Internet terganggu. Dicoba lagi saat app dibuka.</string>
     <string name="drive_error_no_network">Tidak ada internet. Periksa koneksi, lalu coba lagi.</string>
-    <string name="drive_error_access">Mora RideComp belum diizinkan memakai Google Drive. Hubungkan lagi dan izinkan aksesnya.</string>
+    <string name="drive_error_access">Mora RideCompUltimate belum diizinkan memakai Google Drive. Hubungkan lagi dan izinkan aksesnya.</string>
     <string name="drive_error_drive_full">Google Drive kamu penuh. Kosongkan sebagian, lalu coba lagi.</string>
     <string name="drive_error_phone_full">Penyimpanan HP hampir penuh. Kosongkan sebagian, lalu coba lagi.</string>
     <string name="drive_error_damaged">Data di HP ini rusak, jadi tidak dikirim. Backup lama di Drive tetap aman.</string>

@@ -32,6 +32,7 @@ import com.ridecomp.core.model.withBike
 import com.ridecomp.core.model.withProfile
 import com.ridecomp.core.util.UnitFormatter
 import com.ridecomp.core.util.onSuccess
+import com.ridecomp.core.util.runCatchingCancellable
 import com.ridecomp.platform.locale.AppLocale
 import com.ridecomp.platform.voice.RideVoiceCoach
 import kotlinx.coroutines.CoroutineScope
@@ -199,7 +200,12 @@ class RecordingService : LifecycleService() {
         // Before stopRide(): stopSelf() there leads to onDestroy() cancelling this scope (T22.2).
         // deps.checkComponentServiceDue() itself never throws past a failed check (see its impl),
         // so stopRide() below always runs.
-        if (isEnding && savedActivityId != null) deps.checkComponentServiceDue(savedActivityId)
+        if (isEnding && savedActivityId != null) {
+            deps.checkComponentServiceDue(savedActivityId)
+            // Stage 2 auto-export (no-op unless enabled); never blocks or fails the save.
+            runCatchingCancellable { deps.autoExportRide(savedActivityId) }
+                .onFailure { deps.logger.warn(TAG, it) { "Auto-export failed" } }
+        }
         when {
             isEnding -> stopRide()
             // Ride over (summary screen): GPS, sensors and wakelock off now; stay foreground until save/discard.

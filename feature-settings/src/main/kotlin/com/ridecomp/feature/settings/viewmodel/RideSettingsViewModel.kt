@@ -49,6 +49,9 @@ sealed interface RideSettingsUiEvent {
     /** Forecast before a ride (T26.1). */
     data class WeatherEnabled(val isEnabled: Boolean) : RideSettingsUiEvent
 
+    /** Auto-export GPX/KML/KMZ after save (stage 2). */
+    data class AutoExportEnabled(val isEnabled: Boolean) : RideSettingsUiEvent
+
     /** Planned hours of a long ride (T28.1); null = off. */
     data class LongRide(val hours: Int?) : RideSettingsUiEvent
 }
@@ -89,6 +92,7 @@ class RideSettingsViewModel(
             is RideSettingsUiEvent.LightReminderMinutes ->
                 currentState.copy(lightReminderMinutesBefore = event.minutes)
             is RideSettingsUiEvent.WeatherEnabled -> currentState.copy(isWeatherEnabled = event.isEnabled)
+            is RideSettingsUiEvent.AutoExportEnabled -> currentState.copy(isAutoExportEnabled = event.isEnabled)
             is RideSettingsUiEvent.LongRide -> currentState.copy(longRideHours = event.hours)
         }
         updateState { updated }

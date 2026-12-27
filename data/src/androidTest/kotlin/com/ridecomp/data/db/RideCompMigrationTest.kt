@@ -433,6 +433,34 @@ class RideCompMigrationTest {
         assertEquals(null, time)
     }
 
+    @Test
+    fun migrate_18_to_19_adds_markers_deleted_with_the_ride() {
+        helper.createDatabase(TEST_DB_19, 18).apply {
+            execSQL(
+                "INSERT INTO activities (id, uuid, name, status, started_at, elapsed_s, moving_s, distance_m, " +
+                    "ascent_m, descent_m, avg_speed, max_speed, last_checkpoint_at, analysis_version) " +
+                    "VALUES (1, 'u', 'Ride', 'finished', 1, 60, 60, 900.0, 5.0, 5.0, 8.3, 9.0, 1, 4)",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(TEST_DB_19, 19, true, RideCompMigrations.MIGRATION_18_19)
+        db.execSQL(
+            "INSERT INTO markers (activity_id, t, lat, lon, altitude_m, distance_m, label, photo_uri) " +
+                "VALUES (1, 1000, -7.8, 110.36, 512.0, 900.0, '', 'content://photo/1')",
+        )
+        db.query("SELECT COUNT(*) FROM markers").use { cursor ->
+            cursor.moveToFirst()
+            assertEquals(1, cursor.getInt(0))
+        }
+        db.execSQL("PRAGMA foreign_keys = ON")
+        db.execSQL("DELETE FROM activities WHERE id = 1")
+        db.query("SELECT COUNT(*) FROM markers").use { cursor ->
+            cursor.moveToFirst()
+            assertEquals(0, cursor.getInt(0))
+        }
+        db.close()
+    }
+
     /** Opens a migrated database with the DAOs of the newest version, whatever version the test went to. */
     private fun openLatest(name: String): RideCompDatabase = Room.databaseBuilder(
         InstrumentationRegistry.getInstrumentation().targetContext,
@@ -477,5 +505,6 @@ class RideCompMigrationTest {
         const val TEST_DB_16 = "migration-16-test.db"
         const val TEST_DB_17 = "migration-17-test.db"
         const val TEST_DB_18 = "migration-18-test.db"
+        const val TEST_DB_19 = "migration-19-test.db"
     }
 }

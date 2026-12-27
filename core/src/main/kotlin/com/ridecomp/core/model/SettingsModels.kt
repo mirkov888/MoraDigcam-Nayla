@@ -96,6 +96,8 @@ public data class RideSettings(
     val longRideHours: Int? = null,
     /** Forecast before a ride, for which the rounded place is sent to the weather service (T26.1); off by default. */
     val isWeatherEnabled: Boolean = false,
+    /** Auto-export GPX+KML+KMZ to Downloads after a ride is saved (stage 2); off by default. */
+    val isAutoExportEnabled: Boolean = false,
 )
 
 /** Age in whole years at [nowMs] (UTC year difference), or null without a birth year. */

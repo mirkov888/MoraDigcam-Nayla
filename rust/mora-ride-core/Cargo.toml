@@ -3,7 +3,7 @@ name = "mora-ride-core"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "Rust ride calculations for Mora RideComp"
+description = "Rust ride calculations for Mora RideCompUltimate"
 
 [lib]
 name = "mora_ride_core"

@@ -175,7 +175,7 @@
     <string name="share_stat_heart_rate">Avg HR</string>
     <string name="share_stat_power">Avg power</string>
     <string name="share_stat_calories">Calories</string>
-    <string name="share_footer" translatable="false">Mora RideComp</string>
+    <string name="share_footer" translatable="false">Mora RideCompUltimate</string>
     <string name="share_failed">The card could not be shared. Try again, or close other apps if the phone is short on memory.</string>
     <!-- Share card v2 (T4.5b) -->
     <string name="share_template_classic">Classic</string>

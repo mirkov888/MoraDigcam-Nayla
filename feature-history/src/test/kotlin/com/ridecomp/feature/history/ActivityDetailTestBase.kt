@@ -164,6 +164,9 @@ abstract class ActivityDetailTestBase {
             getComparable = getComparable,
             observeClimbData = observeClimbData(elevation, dispatcher),
             recalculateClimb = recalculateClimb(repository, terrain, dispatcher),
+            getMarkers = com.ridecomp.core.usecase.GetRideMarkersUseCase(
+                com.ridecomp.core.repository.EmptyMarkerRepository,
+            ),
         )
         val strava = ActivityStravaUseCases(
             ObserveStravaStatusUseCase(stravaStore, FakeStravaApi.SETUP),
