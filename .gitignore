@@ -1,28 +1,40 @@
-# Build output
-out/
-build/
-build-tes/
-*.apk
-*.aab
-*.dex
-*.class
-
-# Rust
-target/
-Cargo.lock.orig
-app/src/main/jniLibs/
-
-# Keystore dan secret: JANGAN pernah commit
-*.keystore
-*.jks
-*.p12
-*.pem
-*.key
-.env
-.env.*
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
 local.properties
 
-# IDE / OS
+# Build
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
 .idea/
-*.iml
-.DS_Store
+
+# Rahasia — JANGAN di-commit (SUP-11, SEC-BLD-02)
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+secrets.properties
+.env
+
+# Laporan scan lokal
+dependency-check-report.*
+.kotlin/
+.superpowers/
+
+# Python
+__pycache__/
