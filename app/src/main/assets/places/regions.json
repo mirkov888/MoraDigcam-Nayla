@@ -1,0 +1,692 @@
+{
+ "schema": 1,
+ "version": "places-2026-12",
+ "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+ "license": "ODbL-1.0 (OpenStreetMap data); CDLA-Permissive-2.0, Apache-2.0, CC0-1.0 (Overture Maps places)",
+ "regions": [
+  {
+   "id": "places-aceh",
+   "name": "Aceh",
+   "bbox": [
+    94.7717,
+    1.4587,
+    98.6867,
+    6.2744
+   ],
+   "files": [
+    {
+     "name": "places-aceh.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-aceh.pmtiles",
+     "sizeBytes": 854247,
+     "sha256": "51ecc061ebeca226baa2973bb2bbda32dee7e0088b543bc22944bce6c60b61ae"
+    }
+   ]
+  },
+  {
+   "id": "places-bali",
+   "name": "Bali",
+   "bbox": [
+    114.4127,
+    -9.0502,
+    115.8324,
+    -7.4628
+   ],
+   "files": [
+    {
+     "name": "places-bali.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-bali.pmtiles",
+     "sizeBytes": 1390167,
+     "sha256": "3cf4a17f16f7d3eab8c3d684891ce124183940544b9830dec612b3320625c040"
+    }
+   ]
+  },
+  {
+   "id": "places-bangka-belitung",
+   "name": "Kepulauan Bangka Belitung",
+   "bbox": [
+    104.9996,
+    -4.9994,
+    109.3898,
+    -0.2733
+   ],
+   "files": [
+    {
+     "name": "places-bangka-belitung.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-bangka-belitung.pmtiles",
+     "sizeBytes": 216984,
+     "sha256": "9a40e26a494c367317595b28dd5f09c9c80bf23c3111620b50e82bfed480d15d"
+    }
+   ]
+  },
+  {
+   "id": "places-banten",
+   "name": "Banten",
+   "bbox": [
+    104.6513,
+    -7.4566,
+    106.78,
+    -5.4996
+   ],
+   "files": [
+    {
+     "name": "places-banten.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-banten.pmtiles",
+     "sizeBytes": 1571881,
+     "sha256": "b1f22bd5dd08eb7dac886969494e699a813e27383a2c7b1e35296e6f375f0ea2"
+    }
+   ]
+  },
+  {
+   "id": "places-bengkulu",
+   "name": "Bengkulu",
+   "bbox": [
+    100.6205,
+    -5.719,
+    103.7811,
+    -2.2887
+   ],
+   "files": [
+    {
+     "name": "places-bengkulu.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-bengkulu.pmtiles",
+     "sizeBytes": 332084,
+     "sha256": "47488ff709553f4864b06641eecbb743bda4b9b078927fee6a631b08f62afce4"
+    }
+   ]
+  },
+  {
+   "id": "places-di-yogyakarta",
+   "name": "DI Yogyakarta",
+   "bbox": [
+    109.9018,
+    -8.4159,
+    110.8387,
+    -7.5413
+   ],
+   "files": [
+    {
+     "name": "places-di-yogyakarta.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-di-yogyakarta.pmtiles",
+     "sizeBytes": 1185253,
+     "sha256": "ff3ae1870ffd620d5da3d53341fd9db1d8f0659737098054b28a55e237282e93"
+    }
+   ]
+  },
+  {
+   "id": "places-dki-jakarta",
+   "name": "DKI Jakarta",
+   "bbox": [
+    106.3147,
+    -6.3745,
+    106.974,
+    -4.9994
+   ],
+   "files": [
+    {
+     "name": "places-dki-jakarta.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-dki-jakarta.pmtiles",
+     "sizeBytes": 2618414,
+     "sha256": "3d7538ea74d1a8fc23b2a6589faf5206cb411fed5a9a8a7259b6071828259336"
+    }
+   ]
+  },
+  {
+   "id": "places-gorontalo",
+   "name": "Gorontalo",
+   "bbox": [
+    121.1612,
+    -0.0666,
+    123.5519,
+    1.3647
+   ],
+   "files": [
+    {
+     "name": "places-gorontalo.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-gorontalo.pmtiles",
+     "sizeBytes": 157270,
+     "sha256": "f999fa794fcb51c006bcade91efaa54a216773a139f1b9960dc00afbfa538238"
+    }
+   ]
+  },
+  {
+   "id": "places-jambi",
+   "name": "Jambi",
+   "bbox": [
+    101.1306,
+    -2.7701,
+    105.0122,
+    -0.6436
+   ],
+   "files": [
+    {
+     "name": "places-jambi.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-jambi.pmtiles",
+     "sizeBytes": 389539,
+     "sha256": "28400512767f9d33e7b69715f2900777e953dc45e4d6381f8304b6006534b155"
+    }
+   ]
+  },
+  {
+   "id": "places-jawa-barat",
+   "name": "Jawa Barat",
+   "bbox": [
+    106.051,
+    -8.0207,
+    109.0698,
+    -4.0388
+   ],
+   "files": [
+    {
+     "name": "places-jawa-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-jawa-barat.pmtiles",
+     "sizeBytes": 6643112,
+     "sha256": "89ccb973606a10ecde12c8813ca27b00fe2d182abffb525a2bc1291c4ebf6889"
+    }
+   ]
+  },
+  {
+   "id": "places-jawa-tengah",
+   "name": "Jawa Tengah",
+   "bbox": [
+    108.5559,
+    -8.4412,
+    111.869,
+    -4.0388
+   ],
+   "files": [
+    {
+     "name": "places-jawa-tengah.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-jawa-tengah.pmtiles",
+     "sizeBytes": 4188065,
+     "sha256": "a7dceb818712b65aa077b811e1e61803213cfbb75333ede55d9a1f5ee36e267c"
+    }
+   ]
+  },
+  {
+   "id": "places-jawa-timur",
+   "name": "Jawa Timur",
+   "bbox": [
+    110.8816,
+    -9.0301,
+    116.4842,
+    -4.8927
+   ],
+   "files": [
+    {
+     "name": "places-jawa-timur.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-jawa-timur.pmtiles",
+     "sizeBytes": 5507002,
+     "sha256": "a13c9630c751ac1c89843e8a08e12a2462587aabcf0a5f37718cb6cbe24afc19"
+    }
+   ]
+  },
+  {
+   "id": "places-kalimantan-barat",
+   "name": "Kalimantan Barat",
+   "bbox": [
+    108.1387,
+    -4.7153,
+    114.2054,
+    2.3149
+   ],
+   "files": [
+    {
+     "name": "places-kalimantan-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kalimantan-barat.pmtiles",
+     "sizeBytes": 945648,
+     "sha256": "e62447bb82d4bf966eba0ad04251279a8d2a56b8c31b299ef2c9838a84a617df"
+    }
+   ]
+  },
+  {
+   "id": "places-kalimantan-selatan",
+   "name": "Kalimantan Selatan",
+   "bbox": [
+    113.9911,
+    -5.4139,
+    117.6466,
+    -1.3126
+   ],
+   "files": [
+    {
+     "name": "places-kalimantan-selatan.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kalimantan-selatan.pmtiles",
+     "sizeBytes": 560873,
+     "sha256": "a1aaf9ec68bee5025425b27bd8ecb4d0ab292964fb16f2d6b09a490c4498d958"
+    }
+   ]
+  },
+  {
+   "id": "places-kalimantan-tengah",
+   "name": "Kalimantan Tengah",
+   "bbox": [
+    110.6795,
+    -5.1883,
+    115.8494,
+    0.791
+   ],
+   "files": [
+    {
+     "name": "places-kalimantan-tengah.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kalimantan-tengah.pmtiles",
+     "sizeBytes": 758080,
+     "sha256": "2ae68cfc6cc8697fbbaa5b088b8178aade4d5a107750da8bdf33e7ade4fd36f9"
+    }
+   ]
+  },
+  {
+   "id": "places-kalimantan-timur",
+   "name": "Kalimantan Timur",
+   "bbox": [
+    113.8343,
+    -2.454,
+    119.6681,
+    2.569
+   ],
+   "files": [
+    {
+     "name": "places-kalimantan-timur.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kalimantan-timur.pmtiles",
+     "sizeBytes": 930727,
+     "sha256": "3c2ab4f4cd2b12795ccc16f53aa3c16da0ddb1cd2ba5bd78dcea291f3473143b"
+    }
+   ]
+  },
+  {
+   "id": "places-kalimantan-utara",
+   "name": "Kalimantan Utara",
+   "bbox": [
+    114.5652,
+    1.114,
+    118.7651,
+    4.4078
+   ],
+   "files": [
+    {
+     "name": "places-kalimantan-utara.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kalimantan-utara.pmtiles",
+     "sizeBytes": 193487,
+     "sha256": "2958d37bace6f2f83dc72350ea380b21f156d14437aa7893d3f93862033cf0f2"
+    }
+   ]
+  },
+  {
+   "id": "places-kepulauan-riau",
+   "name": "Kepulauan Riau",
+   "bbox": [
+    103.0646,
+    -1.5138,
+    109.7135,
+    4.9966
+   ],
+   "files": [
+    {
+     "name": "places-kepulauan-riau.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-kepulauan-riau.pmtiles",
+     "sizeBytes": 2605188,
+     "sha256": "d85bdf1aa7820364749d33a6c229174fcdd7aba09e40c3c1f6040fc8dc298aa0"
+    }
+   ]
+  },
+  {
+   "id": "places-lampung",
+   "name": "Lampung",
+   "bbox": [
+    103.5069,
+    -6.455,
+    106.8467,
+    -3.7237
+   ],
+   "files": [
+    {
+     "name": "places-lampung.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-lampung.pmtiles",
+     "sizeBytes": 2816669,
+     "sha256": "f8d5bf1cdb3634bfd1b6a7c62ddbe499da6cf0a1a2e3f7361c3e34cbf627148f"
+    }
+   ]
+  },
+  {
+   "id": "places-maluku",
+   "name": "Maluku",
+   "bbox": [
+    124.9518,
+    -8.5523,
+    135.5899,
+    -2.2664
+   ],
+   "files": [
+    {
+     "name": "places-maluku.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-maluku.pmtiles",
+     "sizeBytes": 242615,
+     "sha256": "ce8f9aeb6ce81815a455de9e1737055f0cc26613c1c8b4a6f4a886679abee382"
+    }
+   ]
+  },
+  {
+   "id": "places-maluku-utara",
+   "name": "Maluku Utara",
+   "bbox": [
+    123.9232,
+    -2.7956,
+    130.0686,
+    3.4076
+   ],
+   "files": [
+    {
+     "name": "places-maluku-utara.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-maluku-utara.pmtiles",
+     "sizeBytes": 600134,
+     "sha256": "a7c0db30161c451a7def912dce7f58796f9cf587e26a5a3d89a8d78b8ee79981"
+    }
+   ]
+  },
+  {
+   "id": "places-nusa-tenggara-barat",
+   "name": "Nusa Tenggara Barat",
+   "bbox": [
+    115.57,
+    -9.3098,
+    119.4887,
+    -7.512
+   ],
+   "files": [
+    {
+     "name": "places-nusa-tenggara-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-nusa-tenggara-barat.pmtiles",
+     "sizeBytes": 672911,
+     "sha256": "f41a4ef031dd4ea0360b2ce573a1b90e82bf1528da840ff403dc8f771c06d7c8"
+    }
+   ]
+  },
+  {
+   "id": "places-nusa-tenggara-timur",
+   "name": "Nusa Tenggara Timur",
+   "bbox": [
+    118.371,
+    -11.2086,
+    125.5501,
+    -6.7574
+   ],
+   "files": [
+    {
+     "name": "places-nusa-tenggara-timur.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-nusa-tenggara-timur.pmtiles",
+     "sizeBytes": 631094,
+     "sha256": "8d473006bbf7ce94b565d7299800200e531e795edad358456fc3f99f9f5772dd"
+    }
+   ]
+  },
+  {
+   "id": "places-papua",
+   "name": "Papua",
+   "bbox": [
+    133.5218,
+    -3.9567,
+    141.013,
+    1.1369
+   ],
+   "files": [
+    {
+     "name": "places-papua.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua.pmtiles",
+     "sizeBytes": 170512,
+     "sha256": "4c34ef252498de079d008d474a7d1c99cc8825baab4fb13021c208bebf02ee93"
+    }
+   ]
+  },
+  {
+   "id": "places-papua-barat",
+   "name": "Papua Barat",
+   "bbox": [
+    131.2767,
+    -4.8517,
+    135.3342,
+    0.5605
+   ],
+   "files": [
+    {
+     "name": "places-papua-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua-barat.pmtiles",
+     "sizeBytes": 106938,
+     "sha256": "df8d696ff5f285710634016dc219d112c2dedbe839d6b73a15de712d94dfdc54"
+    }
+   ]
+  },
+  {
+   "id": "places-papua-barat-daya",
+   "name": "Papua Barat Daya",
+   "bbox": [
+    129.0848,
+    -2.9766,
+    133.5218,
+    1.2874
+   ],
+   "files": [
+    {
+     "name": "places-papua-barat-daya.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua-barat-daya.pmtiles",
+     "sizeBytes": 105406,
+     "sha256": "895e6d3e741b4b7b05aa0648d549c09cb42b8f7c729711940c194b49fefa7b4f"
+    }
+   ]
+  },
+  {
+   "id": "places-papua-pegunungan",
+   "name": "Papua Pegunungan",
+   "bbox": [
+    137.827,
+    -5.2648,
+    141.0,
+    -3.107
+   ],
+   "files": [
+    {
+     "name": "places-papua-pegunungan.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua-pegunungan.pmtiles",
+     "sizeBytes": 48152,
+     "sha256": "f508b650742818fcc88a93eeeeb3d8705a58656faea9fbe34762f6b5d7a46757"
+    }
+   ]
+  },
+  {
+   "id": "places-papua-selatan",
+   "name": "Papua Selatan",
+   "bbox": [
+    137.4156,
+    -9.3861,
+    141.0194,
+    -4.5413
+   ],
+   "files": [
+    {
+     "name": "places-papua-selatan.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua-selatan.pmtiles",
+     "sizeBytes": 47047,
+     "sha256": "86e09cc5e106a2cebad96554b74b9820a1b7e71efe1cc4e7987b133ab98cd347"
+    }
+   ]
+  },
+  {
+   "id": "places-papua-tengah",
+   "name": "Papua Tengah",
+   "bbox": [
+    134.5853,
+    -5.46,
+    138.3018,
+    -2.1825
+   ],
+   "files": [
+    {
+     "name": "places-papua-tengah.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-papua-tengah.pmtiles",
+     "sizeBytes": 55445,
+     "sha256": "d7c787689e730ef233690629c824881205613376563883874bd960bfd82e2ab6"
+    }
+   ]
+  },
+  {
+   "id": "places-riau",
+   "name": "Riau",
+   "bbox": [
+    100.0248,
+    -1.1282,
+    103.952,
+    3.2269
+   ],
+   "files": [
+    {
+     "name": "places-riau.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-riau.pmtiles",
+     "sizeBytes": 5750936,
+     "sha256": "d3655008b7b11346aec6089175144ead66279b2f21c326520ffdd24d0f2dbcbb"
+    }
+   ]
+  },
+  {
+   "id": "places-sulawesi-barat",
+   "name": "Sulawesi Barat",
+   "bbox": [
+    116.9905,
+    -3.9747,
+    119.8748,
+    -0.2275
+   ],
+   "files": [
+    {
+     "name": "places-sulawesi-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sulawesi-barat.pmtiles",
+     "sizeBytes": 506376,
+     "sha256": "441396855889612a5a2a4ff1df5dad5681e21bec8412f3edc3e5da24bde26982"
+    }
+   ]
+  },
+  {
+   "id": "places-sulawesi-selatan",
+   "name": "Sulawesi Selatan",
+   "bbox": [
+    116.3438,
+    -7.9722,
+    122.2749,
+    -1.8906
+   ],
+   "files": [
+    {
+     "name": "places-sulawesi-selatan.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sulawesi-selatan.pmtiles",
+     "sizeBytes": 1267711,
+     "sha256": "2f91ca1cb31cb7b85cc6693d7f688ed9f4d06d161dbba097137386b0ffb784c8"
+    }
+   ]
+  },
+  {
+   "id": "places-sulawesi-tengah",
+   "name": "Sulawesi Tengah",
+   "bbox": [
+    118.8772,
+    -3.6514,
+    124.9619,
+    1.5836
+   ],
+   "files": [
+    {
+     "name": "places-sulawesi-tengah.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sulawesi-tengah.pmtiles",
+     "sizeBytes": 1155208,
+     "sha256": "24d674d82876711ead84166bf375756ceede68fdb0be51363768185bcf409ab6"
+    }
+   ]
+  },
+  {
+   "id": "places-sulawesi-tenggara",
+   "name": "Sulawesi Tenggara",
+   "bbox": [
+    120.6399,
+    -6.9673,
+    125.5962,
+    -2.7733
+   ],
+   "files": [
+    {
+     "name": "places-sulawesi-tenggara.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sulawesi-tenggara.pmtiles",
+     "sizeBytes": 259715,
+     "sha256": "cb99912d343eec496660531cc63ae8873773cb1184c273efe2364d02c2b09cf6"
+    }
+   ]
+  },
+  {
+   "id": "places-sulawesi-utara",
+   "name": "Sulawesi Utara",
+   "bbox": [
+    123.0963,
+    -0.5534,
+    127.754,
+    5.764
+   ],
+   "files": [
+    {
+     "name": "places-sulawesi-utara.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sulawesi-utara.pmtiles",
+     "sizeBytes": 610076,
+     "sha256": "2056ce6a68a23cd47df391ea3100c8f406aa2aa675e9e67cb8b734136df346b5"
+    }
+   ]
+  },
+  {
+   "id": "places-sumatera-barat",
+   "name": "Sumatera Barat",
+   "bbox": [
+    98.2364,
+    -3.884,
+    101.8929,
+    0.9067
+   ],
+   "files": [
+    {
+     "name": "places-sumatera-barat.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sumatera-barat.pmtiles",
+     "sizeBytes": 973047,
+     "sha256": "aeeeb1b0c9482a750952297f4ea4b07226b454a5b6648fc388545cb8987dd2fe"
+    }
+   ]
+  },
+  {
+   "id": "places-sumatera-selatan",
+   "name": "Sumatera Selatan",
+   "bbox": [
+    102.0639,
+    -4.9242,
+    106.6026,
+    -1.5138
+   ],
+   "files": [
+    {
+     "name": "places-sumatera-selatan.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sumatera-selatan.pmtiles",
+     "sizeBytes": 1041458,
+     "sha256": "10e152f4577b15c5501e3cdf53dae1e11b613e7145575f33c32b754838e79e3f"
+    }
+   ]
+  },
+  {
+   "id": "places-sumatera-utara",
+   "name": "Sumatera Utara",
+   "bbox": [
+    96.7204,
+    -1.0336,
+    100.5496,
+    4.4395
+   ],
+   "files": [
+    {
+     "name": "places-sumatera-utara.pmtiles",
+     "url": "https://github.com/wahyurama-creator/Ridecomp/releases/download/places-2026-12/places-sumatera-utara.pmtiles",
+     "sizeBytes": 1487807,
+     "sha256": "0a3c4b0275b421ed2b22da734c92799ac557b411ed73c7791f31995950878ddd"
+    }
+   ]
+  }
+ ]
+}

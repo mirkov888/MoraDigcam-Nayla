@@ -1,0 +1,23 @@
+Mora RideComp
+Copyright (C) 2026 Mora (fork maintainer)
+
+This product is a fork of RideComp by Wahyu Rama
+(https://github.com/wahyurama-creator/Ridecomp), based on release v0.13.0.
+RideComp is Copyright (C) 2026 Wahyu Rama and licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Changes made in this fork (Apache License 2.0, section 4(b)):
+- Rebranded application name to "Mora RideComp" and applicationId to
+  com.mora.ridecomp; version 0.13.0-mora.1.
+- App icon recolored (Mora pink on dark plum).
+- Strava integration disabled by default (empty client ID / token server);
+  redirect scheme changed to moraridecomp.
+- Google Drive backup folder renamed to "Mora RideComp Backup".
+  Drive sign-in requires the fork maintainer's own Google Cloud OAuth
+  Android client for com.mora.ridecomp; it is not configured by default.
+
+Third-party data attributions (unchanged from upstream):
+- Maps: (c) OpenStreetMap contributors, via OpenFreeMap, OpenMapTiles and
+  Protomaps, ODbL 1.0.
+- Climb/elevation data: Copernicus terms as documented upstream.
+- Weather: Open-Meteo, CC BY 4.0.
