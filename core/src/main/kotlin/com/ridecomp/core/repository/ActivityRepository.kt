@@ -51,6 +51,14 @@ public interface ActivityRepository {
 
     public suspend fun rename(activityId: Long, name: String)
 
+    /** Persists OpenTracks Public API metadata given at start (stage 4); nulls keep stored values. */
+    public suspend fun setPublicApiMetadata(
+        activityId: Long,
+        description: String?,
+        category: String?,
+        icon: String?,
+    )
+
     public suspend fun markFitExported(activityId: Long, fitPath: String, atMs: Long)
 
     /** One ride, with the workout it followed (lists and [observe] leave [Activity.workout] out). */

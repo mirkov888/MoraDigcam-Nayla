@@ -187,9 +187,13 @@ public class RideRecorder(
         settings.isWeatherEnabled,
     )
     private var forecastRequest: ForecastRequest? = null
-    private val battery = BatteryModePolicy(settings.isBatterySaverEnabled)
+    private val battery = BatteryModePolicy(
+        settings.isBatterySaverEnabled || settings.isLongRideEnabled,
+        floorMode = if (settings.isLongRideEnabled) BatteryMode.SAVER else BatteryMode.NORMAL,
+    )
     private val adaptiveGps = AdaptiveGpsPolicy(
-        targetHours = settings.longRideHours.takeIf { context.isGpsEnabled },
+        // LongRide keeps GPS at full 1 Hz accuracy; only the rest of the phone slows down.
+        targetHours = settings.longRideHours.takeIf { context.isGpsEnabled && !settings.isLongRideEnabled },
         isFollowingRoute = context.routePoints.isNotEmpty(),
     )
     private var gpsIntervalChangedAtMs: Long? = null

@@ -104,6 +104,12 @@ public data class RideSettings(
      * off every public-API entry point is a no-op.
      */
     val isPublicApiEnabled: Boolean = false,
+    /**
+     * LongRide mode (stage 4): everything else slows down so the phone lasts — display capped at
+     * 60 Hz, battery Saver floor (breadcrumb map, auto-dim), no online tiles — but GPS stays at
+     * full 1 Hz accuracy and the planned-hours slow-GPS above is ignored. Off by default.
+     */
+    val isLongRideEnabled: Boolean = false,
 )
 
 /** Age in whole years at [nowMs] (UTC year difference), or null without a birth year. */

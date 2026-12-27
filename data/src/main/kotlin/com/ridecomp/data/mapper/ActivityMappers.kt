@@ -75,6 +75,9 @@ internal fun ActivityEntity.toDomain(): Activity? = status.toActivityStatus()?.l
         bikeId = bikeId,
         ghostActivityId = ghostActivityId,
         gpsClimb = gpsAscentM?.let { TerrainClimb(it, gpsDescentM ?: 0.0) },
+        description = description,
+        category = category,
+        icon = icon,
     )
 }
 

@@ -63,4 +63,8 @@ data class ActivityEntity(
     /** Climb by GPS (v17, T27.3c) once `ascent_m`/`descent_m` come from the terrain; null = they are the originals. */
     @ColumnInfo(name = "gps_ascent_m") val gpsAscentM: Double? = null,
     @ColumnInfo(name = "gps_descent_m") val gpsDescentM: Double? = null,
+    /** OpenTracks Public API metadata (v21, stage 4); null when the start intent gave none. */
+    @ColumnInfo(name = "description") val description: String? = null,
+    @ColumnInfo(name = "category") val category: String? = null,
+    @ColumnInfo(name = "icon") val icon: String? = null,
 )

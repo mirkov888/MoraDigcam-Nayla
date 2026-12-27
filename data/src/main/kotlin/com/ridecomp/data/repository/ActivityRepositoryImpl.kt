@@ -86,6 +86,15 @@ class ActivityRepositoryImpl(
         activityDao.setName(activityId, name)
     }
 
+    override suspend fun setPublicApiMetadata(
+        activityId: Long,
+        description: String?,
+        category: String?,
+        icon: String?,
+    ) {
+        activityDao.setPublicApiMetadata(activityId, description, category, icon)
+    }
+
     override suspend fun markFitExported(activityId: Long, fitPath: String, atMs: Long) {
         activityDao.setFitExported(activityId, fitPath, atMs)
     }

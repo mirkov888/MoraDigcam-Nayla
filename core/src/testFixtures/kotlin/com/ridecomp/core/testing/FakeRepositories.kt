@@ -149,6 +149,21 @@ public class FakeActivityRepository :
         update(activityId) { it.copy(name = name) }
     }
 
+    override suspend fun setPublicApiMetadata(
+        activityId: Long,
+        description: String?,
+        category: String?,
+        icon: String?,
+    ) {
+        update(activityId) {
+            it.copy(
+                description = description ?: it.description,
+                category = category ?: it.category,
+                icon = icon ?: it.icon,
+            )
+        }
+    }
+
     override suspend fun markFitExported(activityId: Long, fitPath: String, atMs: Long) {
         update(activityId) { it.copy(fitPath = fitPath, fitExportedAtMs = atMs) }
     }

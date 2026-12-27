@@ -69,7 +69,10 @@
     <string name="ride_settings_screen_off">Off (data in notification)</string>
     <string name="ride_settings_battery_saver">Battery saver at 20 %</string>
     <string name="ride_settings_battery_saver_description">Critical (10 %) and emergency (5 %) modes always stay on.</string>
-    <string name="ride_settings_long_ride">Long ride</string>
+        <string name="ride_settings_longride_mode">LongRide battery mode</string>
+    <string name="ride_settings_longride_mode_description">For long rides: display capped at 60 Hz, breadcrumb map instead of online tiles, screen auto-dims and performance drops so the phone lasts — but GPS stays at full 1 Hz accuracy. Applies from the next ride.</string>
+    <string name="ride_settings_longride_system_saver">Open system battery saver settings</string>
+<string name="ride_settings_long_ride">Long ride</string>
     <string name="ride_settings_long_ride_description">How long you plan to ride. If the battery would not last, GPS is read every 3–5 seconds. The track gets coarser in corners and segment times can be a few seconds off. Applies from the next ride.</string>
     <string name="ride_settings_hours">%1$d h</string>
     <string name="ride_settings_volume_buttons">Volume buttons</string>

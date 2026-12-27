@@ -20,6 +20,10 @@ import java.io.File
 import org.mapsforge.map.android.graphics.AndroidGraphicFactory
 import org.mapsforge.map.android.util.AndroidUtil
 import org.mapsforge.map.android.view.MapView
+import org.mapsforge.core.graphics.Style
+import org.mapsforge.core.model.LatLong
+import org.mapsforge.map.layer.overlay.Circle
+import org.mapsforge.map.layer.overlay.Polyline
 import org.mapsforge.map.layer.renderer.TileRendererLayer
 import org.mapsforge.map.reader.MapFile
 import org.mapsforge.map.rendertheme.ExternalRenderTheme
@@ -49,6 +53,11 @@ fun MapsforgeMapView(
     description: String,
     modifier: Modifier = Modifier,
     onError: () -> Unit = {},
+    /** Ride map (stage 4): live position to follow, null keeps the file's start position. */
+    centerLatDeg: Double? = null,
+    centerLonDeg: Double? = null,
+    /** Ridden line as (lat, lon) pairs, drawn over the offline map. */
+    trail: List<Pair<Double, Double>> = emptyList(),
 ) {
     val context = LocalContext.current
     val mapView = remember(mapFile, themeFile) {
@@ -59,6 +68,11 @@ fun MapsforgeMapView(
     }
     LaunchedEffect(mapView) {
         if (mapView == null) onError()
+    }
+    // Follow the rider and redraw the ridden line; overlays are rebuilt only when they change.
+    LaunchedEffect(mapView, centerLatDeg, centerLonDeg, trail) {
+        val view = mapView ?: return@LaunchedEffect
+        updateRideOverlays(view, centerLatDeg, centerLonDeg, trail)
     }
     Box(modifier = modifier.semantics { contentDescription = description }) {
         if (mapView != null) {
@@ -111,3 +125,40 @@ private fun createMapsforgeView(
 /** The user's XML theme when it is there, else the internal Mapsforge theme. */
 private fun renderTheme(themeFile: File?): XmlRenderTheme =
     if (themeFile != null && themeFile.isFile) ExternalRenderTheme(themeFile) else MapsforgeThemes.DEFAULT
+
+/** Trail + position overlays for the ride map; replaced wholesale, cheap at 1 Hz. */
+private fun updateRideOverlays(
+    view: MapView,
+    centerLatDeg: Double?,
+    centerLonDeg: Double?,
+    trail: List<Pair<Double, Double>>,
+) {
+    val layers = view.layerManager.layers
+    // Drop previous overlays (everything after the tile renderer layer at index 0).
+    while (layers.size() > 1) layers.remove(layers.size() - 1)
+    if (trail.size >= 2) {
+        val paint = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+            setColor(android.graphics.Color.rgb(176, 18, 92))
+            setStrokeWidth(6f)
+            setStyle(Style.STROKE)
+        }
+        val line = Polyline(paint, AndroidGraphicFactory.INSTANCE)
+        line.latLongs.addAll(trail.map { LatLong(it.first, it.second) })
+        layers.add(line)
+    }
+    if (centerLatDeg != null && centerLonDeg != null) {
+        val center = LatLong(centerLatDeg, centerLonDeg)
+        val fill = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+            setColor(android.graphics.Color.rgb(255, 126, 182))
+            setStyle(Style.FILL)
+        }
+        val stroke = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+            setColor(android.graphics.Color.WHITE)
+            setStrokeWidth(3f)
+            setStyle(Style.STROKE)
+        }
+        layers.add(Circle(center, 12f, fill, stroke))
+        view.setCenter(center)
+    }
+    view.layerManager.redrawLayers()
+}

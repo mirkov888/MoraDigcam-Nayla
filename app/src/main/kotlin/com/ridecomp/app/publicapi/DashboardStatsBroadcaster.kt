@@ -63,7 +63,7 @@ class DashboardStatsBroadcaster(
     fun onRecordingStarted(request: PublicApiStartRequest, applyTrackName: Boolean) {
         job?.cancel()
         job = scope.launch {
-            if (applyTrackName) renameNewRide(request.trackName)
+            if (applyTrackName) applyMetadata(request)
             if (request.hasStatsTarget) sendLoop(request)
         }
     }
@@ -75,16 +75,28 @@ class DashboardStatsBroadcaster(
         job = null
     }
 
-    /** Waits for the recording service to create the ride, then names it; the save flow keeps the name. */
-    private suspend fun renameNewRide(trackName: String?) {
-        if (trackName == null) return
+    /** Waits for the recording service to create the ride, then persists name + metadata (stage 4). */
+    private suspend fun applyMetadata(request: PublicApiStartRequest) {
+        if (request.trackName == null && request.trackDescription == null &&
+            request.trackCategory == null && request.trackIcon == null
+        ) {
+            return
+        }
         val activityId = withTimeoutOrNull(START_TIMEOUT_MS) {
             controller.activeActivityId.first { it != null }
         } ?: run {
             logger.warn(TAG) { "Public API: ride did not start, track name not applied" }
             return
         }
-        runCatchingCancellable { activities.rename(activityId, trackName) }
+        runCatchingCancellable {
+            request.trackName?.let { activities.rename(activityId, it) }
+            activities.setPublicApiMetadata(
+                activityId,
+                request.trackDescription,
+                request.trackCategory,
+                request.trackIcon,
+            )
+        }
             .onFailure { logger.warn(TAG, it) { "Public API: renaming the ride failed" } }
     }
 

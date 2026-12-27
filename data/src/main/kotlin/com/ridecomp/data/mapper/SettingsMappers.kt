@@ -57,6 +57,7 @@ internal object SettingsKeys {
     const val WEATHER_ENABLED = "ride.weather_enabled"
     const val AUTO_EXPORT_ENABLED = "ride.auto_export_enabled"
     const val PUBLIC_API_ENABLED = "ride.public_api_enabled"
+    const val LONG_RIDE_ENABLED = "ride.long_ride_enabled"
     const val WEATHER_LAST = "weather.last"
     const val ONBOARDING_DONE = "app.onboarding_done"
     const val DATA_PAGES = "ride.data_pages"
@@ -177,6 +178,8 @@ internal fun List<SettingEntity>.toRideSettings(): RideSettings {
             ?: defaults.isAutoExportEnabled,
         isPublicApiEnabled = values[SettingsKeys.PUBLIC_API_ENABLED]?.toBooleanStrictOrNull()
             ?: defaults.isPublicApiEnabled,
+        isLongRideEnabled = values[SettingsKeys.LONG_RIDE_ENABLED]?.toBooleanStrictOrNull()
+            ?: defaults.isLongRideEnabled,
     )
 }
 
@@ -207,6 +210,7 @@ internal fun RideSettings.toEntities(): List<SettingEntity> = listOf(
     SettingEntity(SettingsKeys.WEATHER_ENABLED, isWeatherEnabled.toString()),
     SettingEntity(SettingsKeys.AUTO_EXPORT_ENABLED, isAutoExportEnabled.toString()),
     SettingEntity(SettingsKeys.PUBLIC_API_ENABLED, isPublicApiEnabled.toString()),
+    SettingEntity(SettingsKeys.LONG_RIDE_ENABLED, isLongRideEnabled.toString()),
 )
 
 private const val LEVEL_SEPARATOR = ","

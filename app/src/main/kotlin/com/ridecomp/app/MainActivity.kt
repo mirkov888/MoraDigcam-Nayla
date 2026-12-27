@@ -8,6 +8,7 @@ import android.view.Display
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,7 +56,7 @@ class MainActivity : ComponentActivity() {
         // The cached theme colors the window and bars before the first frame (T11.9, D-126).
         val theme = ThemeCache.read(this)
         applyWindowTheme(isDark(theme))
-        requestHighestRefreshRate()
+        requestRefreshRate(longRide = false)
         if (savedInstanceState == null) {
             IncomingGpx.offer(intent)
             IncomingStravaAuth.offer(intent)
@@ -65,6 +66,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Maps load their native library on the IO dispatcher, not the main thread (T11.2a).
             // The tile cache limit from Settings, given to MapLibre when a map is prepared (T11.11).
+            val longRide = remember { observeSettings().map { it.isLongRideEnabled }.distinctUntilChanged() }
+            val isLongRide by longRide.collectAsStateWithLifecycle(initialValue = false)
+            LaunchedEffect(isLongRide) {
+                isLongRideEnabled = isLongRide
+                requestRefreshRate(longRide = isLongRide)
+            }
             val cacheLimit = remember { observeSettings().map { it.mapCacheLimit.bytes }.distinctUntilChanged() }
             val cacheLimitBytes by cacheLimit.collectAsStateWithLifecycle(initialValue = null)
             // Read by each map as it opens. Another choice gives another reader, so an open map follows it (T27.7).
@@ -90,7 +97,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // The display can change while paused (foldable, external screen); re-ask, it is a no-op if already set.
-        requestHighestRefreshRate()
+        requestRefreshRate(longRide = isLongRideEnabled)
     }
 
     /**
@@ -99,7 +106,11 @@ class MainActivity : ComponentActivity() {
      * (which would resize the window and reload maps). The system may still cap the rate (battery saver,
      * thermal, per-app setting); this is a request, not a guarantee of 120 fps.
      */
-    private fun requestHighestRefreshRate() {
+    /** LongRide mode caps the display at 60 Hz; otherwise ask for the fastest mode (stage 4). */
+    @Volatile
+    private var isLongRideEnabled: Boolean = false
+
+    private fun requestRefreshRate(longRide: Boolean) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
         val screen: Display? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             display
@@ -108,12 +119,17 @@ class MainActivity : ComponentActivity() {
             windowManager.defaultDisplay
         }
         val current = screen?.mode ?: return
-        val best = screen.supportedModes
+        val sameSize = screen.supportedModes
             .filter { it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight }
-            .maxByOrNull { it.refreshRate } ?: return
-        if (best.modeId == current.modeId || best.refreshRate <= current.refreshRate + REFRESH_EPSILON_HZ) return
+        val best = if (longRide) {
+            sameSize.filter { it.refreshRate <= LONG_RIDE_MAX_HZ + REFRESH_EPSILON_HZ }
+                .maxByOrNull { it.refreshRate } ?: sameSize.minByOrNull { it.refreshRate }
+        } else {
+            sameSize.maxByOrNull { it.refreshRate }
+        } ?: return
         val attrs = window.attributes
         if (attrs.preferredDisplayModeId == best.modeId) return
+        if (best.modeId == current.modeId && attrs.preferredDisplayModeId == 0) return
         attrs.preferredDisplayModeId = best.modeId
         window.attributes = attrs
         logger.info(TAG) {
@@ -145,5 +161,6 @@ class MainActivity : ComponentActivity() {
 
         /** Ignore float noise between modes that are really the same rate. */
         const val REFRESH_EPSILON_HZ = 0.5f
+        const val LONG_RIDE_MAX_HZ = 60f
     }
 }

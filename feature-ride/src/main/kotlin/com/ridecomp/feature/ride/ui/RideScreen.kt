@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -112,6 +113,8 @@ import com.ridecomp.ui.component.LineChart
 import com.ridecomp.ui.component.PageIndicator
 import com.ridecomp.ui.component.StatCard
 import com.ridecomp.ui.map.MapPoint
+import com.ridecomp.ui.map.MapsforgeMapView
+import com.ridecomp.ui.map.MapsforgeStore
 import com.ridecomp.ui.map.RouteMap
 import com.ridecomp.ui.theme.RideCompDimens
 import com.ridecomp.ui.theme.RideCompTheme
@@ -484,13 +487,28 @@ private fun NavigationPage(
     val current = live.value
     // Battery saver turns the tile map into the breadcrumb (13-UI-SCREENS #14, 12-FEATURE-SPECS §3).
     val isTileMap = map.hasMap && current.batteryMode == BatteryMode.NORMAL
+    // Stage 4: picked Mapsforge offline map is the ride map (no network tiles), except when the
+    // battery is critical/emergency and only the breadcrumb stays.
+    val context = LocalContext.current
+    val useMapsforge = remember(context) { MapsforgeStore.isRideMapSelected(context) } &&
+        current.batteryMode < BatteryMode.CRITICAL
     val followsRoute = route != null && !map.isBackToStart
     val racing = current.ghost?.takeIf { followsRoute && it.phase == GhostPhase.RACING }
     val ghost = racing?.ghostAlongM?.let { route?.line?.pointAt(it) }
     Column(modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f)) {
             val hasLabelRoom = maxHeight >= RideCompDimens.ghostLabelMinMapHeight
-            if (isTileMap) {
+            if (useMapsforge) {
+                MapsforgeMapView(
+                    mapFile = MapsforgeStore.mapFile(context),
+                    themeFile = MapsforgeStore.themeFile(context),
+                    description = stringResource(R.string.breadcrumb_description),
+                    modifier = Modifier.fillMaxSize(),
+                    centerLatDeg = current.latDeg,
+                    centerLonDeg = current.lonDeg,
+                    trail = remember(map.trail) { map.trail.map { it.latDeg to it.lonDeg } },
+                )
+            } else if (isTileMap) {
                 RideMap(route.takeIf { followsRoute }, map, live, ghost, Modifier.fillMaxSize())
             } else {
                 BreadcrumbMap(

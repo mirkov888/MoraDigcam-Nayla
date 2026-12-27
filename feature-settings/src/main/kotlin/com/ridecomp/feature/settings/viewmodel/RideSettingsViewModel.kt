@@ -57,6 +57,9 @@ sealed interface RideSettingsUiEvent {
 
     /** Planned hours of a long ride (T28.1); null = off. */
     data class LongRide(val hours: Int?) : RideSettingsUiEvent
+
+    /** LongRide battery mode (stage 4): 60 Hz + Saver floor, GPS stays 1 Hz accurate. */
+    data class LongRideEnabled(val isEnabled: Boolean) : RideSettingsUiEvent
 }
 
 class RideSettingsViewModel(
@@ -98,6 +101,7 @@ class RideSettingsViewModel(
             is RideSettingsUiEvent.AutoExportEnabled -> currentState.copy(isAutoExportEnabled = event.isEnabled)
             is RideSettingsUiEvent.PublicApiEnabled -> currentState.copy(isPublicApiEnabled = event.isEnabled)
             is RideSettingsUiEvent.LongRide -> currentState.copy(longRideHours = event.hours)
+            is RideSettingsUiEvent.LongRideEnabled -> currentState.copy(isLongRideEnabled = event.isEnabled)
         }
         updateState { updated }
         viewModelScope.launch { saveSettings(updated) }

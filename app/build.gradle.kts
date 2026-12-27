@@ -11,8 +11,8 @@ android {
     defaultConfig {
         applicationId = "com.mora.ridecomp"
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 139
-        versionName = "0.13.0-mora.9"
+        versionCode = 140
+        versionName = "0.13.0-mora.10"
         // Strava (D-82): RideComp's public Client ID and its token server. Not secret (the Client ID is in
         // every authorize URL); the client secret lives only on the token server. Empty = Strava hidden.
         // The Strava redirect (SEC-AUTH-03) is claimed by the release app only, see the debug build type.

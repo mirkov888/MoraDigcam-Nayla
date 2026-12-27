@@ -15,8 +15,7 @@ import android.content.Intent
  * - [EXTRA_TRACK_NAME] (`TRACK_NAME`): applied as the ride name.
  * - [EXTRA_TRACK_DESCRIPTION] (`TRACK_DESCRIPTION` / `DESCRIPTION`), [EXTRA_TRACK_CATEGORY]
  *   (`TRACK_CATEGORY` / `CATEGORY`), [EXTRA_TRACK_ICON] (`TRACK_ICON` / `ICON`): accepted and
- *   echoed back in every dashboard stats intent; RideComp has no description/category/icon
- *   column, so they are not persisted with the ride.
+ *   echoed back in every dashboard stats intent and persisted on the ride (stage 4, DB v21).
  * - [EXTRA_STATS_TARGET_PACKAGE] + [EXTRA_STATS_TARGET_CLASS]: dashboard receiver that gets the
  *   live stats, see [DashboardStatsBroadcaster]. The class may be fully qualified or relative
  *   (`.StatsReceiver`, expanded with the package).

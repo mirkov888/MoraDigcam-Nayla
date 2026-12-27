@@ -101,3 +101,16 @@ Dibuat oleh Mora, berdasarkan RideComp karya Wahyu Rama.
 - Public API kompatibel OpenTracks (default OFF di Settings > Ride): StartRecording/StopRecording/CreateMarker + Dashboard live stats broadcast 1 dtk.
 - Peta offline Mapsforge .map + tema XML opsional di Settings peta, berdampingan MapLibre (pratinjau renderer asli).
 - Animasi UI: request refresh rate tertinggi, transisi fade 150ms, animasi draw/graphicsLayer, Frame Meter di Settings > Display (p50/p95/%<=8,3ms). Target 120fps, belum diklaim tercapai tanpa ukur di HP.
+
+## Stage 4 + mode LongRide (0.13.0-mora.10)
+
+- Mode **LongRide** (Settings > Ride > Layar & baterai, default OFF): layar dibatasi 60 Hz,
+  battery Saver jadi lantai (peta breadcrumb tanpa tile online, layar auto-dim), performa
+  diturunkan supaya HP awet sepedahan jauh — tapi GPS tetap akurat penuh 1 Hz dan rencana
+  ride panjang (GPS lambat) diabaikan. Hemat daya sistem tidak bisa dinyalakan aplikasi;
+  ada tombol membuka pengaturan hemat daya sistem. Berlaku mulai ride berikutnya.
+- Peta Mapsforge `.map` yang dipilih di Settings peta sekarang jadi peta ride (posisi mengikuti,
+  garis ridden pink), kecuali baterai kritis/darurat kembali breadcrumb. MapLibre tetap default.
+- Public API: `TRACK_DESCRIPTION`/`TRACK_CATEGORY`/`TRACK_ICON` sekarang tersimpan di ride
+  (migrasi database v20→v21), bukan cuma di-echo di dashboard stats.
+- LeakCanary hanya `debugImplementation`; CI memeriksa `releaseRuntimeClasspath` bersih darinya.

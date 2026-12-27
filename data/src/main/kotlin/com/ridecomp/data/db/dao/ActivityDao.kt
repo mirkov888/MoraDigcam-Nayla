@@ -20,6 +20,12 @@ interface SavedRideEdits {
     @Query("UPDATE ${DbNames.TABLE_ACTIVITIES} SET name = :name WHERE id = :id")
     suspend fun setName(id: Long, name: String)
 
+    @Query(
+        "UPDATE ${DbNames.TABLE_ACTIVITIES} SET description = COALESCE(:description, description), " +
+            "category = COALESCE(:category, category), icon = COALESCE(:icon, icon) WHERE id = :id",
+    )
+    suspend fun setPublicApiMetadata(id: Long, description: String?, category: String?, icon: String?)
+
     @Query("UPDATE ${DbNames.TABLE_ACTIVITIES} SET fit_path = :fitPath, fit_exported_at = :atMs WHERE id = :id")
     suspend fun setFitExported(id: Long, fitPath: String, atMs: Long)
 

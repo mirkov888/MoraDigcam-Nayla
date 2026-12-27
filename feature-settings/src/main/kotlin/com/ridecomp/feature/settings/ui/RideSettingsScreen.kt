@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,6 +29,9 @@ import com.ridecomp.feature.settings.R
 import com.ridecomp.feature.settings.viewmodel.RideSettingsUiEvent
 import com.ridecomp.feature.settings.viewmodel.RideSettingsViewModel
 import com.ridecomp.ui.component.Choice
+import com.ridecomp.ui.component.BigButton
+import com.ridecomp.ui.component.BigButtonSize
+import com.ridecomp.ui.component.BigButtonStyle
 import com.ridecomp.ui.component.ChoiceChips
 import com.ridecomp.ui.component.RideCompCard
 import com.ridecomp.ui.component.ScreenScaffold
@@ -262,6 +266,28 @@ private fun ScreenAndBattery(settings: RideSettings, onEvent: (RideSettingsUiEve
         selected = settings.screenMode,
         onSelect = { onEvent(RideSettingsUiEvent.Screen(it)) },
     )
+    SwitchRow(
+        label = stringResource(R.string.ride_settings_longride_mode),
+        description = stringResource(R.string.ride_settings_longride_mode_description),
+        isChecked = settings.isLongRideEnabled,
+        onCheckedChange = { onEvent(RideSettingsUiEvent.LongRideEnabled(it)) },
+    )
+    if (settings.isLongRideEnabled) {
+        // Android does not let an app switch the system battery saver on; open its settings page.
+        val context = LocalContext.current
+        BigButton(
+            text = stringResource(R.string.ride_settings_longride_system_saver),
+            onClick = {
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS),
+                    )
+                }
+            },
+            style = BigButtonStyle.SECONDARY,
+            size = BigButtonSize.SECONDARY,
+        )
+    }
     SwitchRow(
         label = stringResource(R.string.ride_settings_battery_saver),
         description = stringResource(R.string.ride_settings_battery_saver_description),

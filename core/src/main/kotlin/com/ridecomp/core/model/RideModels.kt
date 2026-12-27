@@ -177,6 +177,10 @@ public data class Activity(
     val gpsClimb: TerrainClimb? = null,
     /** The workout as it was when the ride started (T23.3a); only read by `ActivityRepository.get`. */
     val workout: Workout? = null,
+    /** OpenTracks Public API metadata persisted at start (stage 4); null when not given. */
+    val description: String? = null,
+    val category: String? = null,
+    val icon: String? = null,
 )
 
 /**

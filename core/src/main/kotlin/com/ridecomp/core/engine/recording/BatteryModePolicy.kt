@@ -23,14 +23,18 @@ public data class BatteryModeChange(
  * - Charging returns to the user's choice (NORMAL).
  * - The user may disable Saver only; Critical/Emergency always apply.
  */
-public class BatteryModePolicy(private val isSaverEnabled: Boolean = true) {
-    public var mode: BatteryMode = BatteryMode.NORMAL
+public class BatteryModePolicy(
+    private val isSaverEnabled: Boolean = true,
+    /** LongRide mode: never drop below this, even while charging (stage 4). */
+    private val floorMode: BatteryMode = BatteryMode.NORMAL,
+) {
+    public var mode: BatteryMode = floorMode
         private set
     private var hasWrittenEmergencyFit = false
 
     /** Evaluates a new reading; returns the change to apply, or null when the mode stays the same. */
     public fun update(status: BatteryStatus): BatteryModeChange? {
-        val target = if (status.isCharging) BatteryMode.NORMAL else maxOf(mode, modeFor(status.percent))
+        val target = if (status.isCharging) floorMode else maxOf(mode, floorMode, modeFor(status.percent))
         if (target == mode) return null
         mode = target
         val shouldWriteFit = target == BatteryMode.EMERGENCY && !hasWrittenEmergencyFit

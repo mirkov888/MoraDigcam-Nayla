@@ -136,7 +136,7 @@ abstract class RideCompDatabase : RoomDatabase() {
     abstract fun markerDao(): MarkerDao
 
     companion object {
-        const val VERSION = 20
+        const val VERSION = 21
 
         /**
          * Builds the database in internal storage (SEC-STO-01). Destructive migration is never enabled:
@@ -454,6 +454,15 @@ object RideCompMigrations {
         }
     }
 
+    /** v21 (stage 4): OpenTracks Public API metadata persisted on the ride. */
+    val MIGRATION_20_21: Migration = object : Migration(20, 21) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `${DbNames.TABLE_ACTIVITIES}` ADD COLUMN `description` TEXT")
+            db.execSQL("ALTER TABLE `${DbNames.TABLE_ACTIVITIES}` ADD COLUMN `category` TEXT")
+            db.execSQL("ALTER TABLE `${DbNames.TABLE_ACTIVITIES}` ADD COLUMN `icon` TEXT")
+        }
+    }
+
     private const val CASCADE_ACTIVITY_PROFILES =
         "REFERENCES `${DbNames.TABLE_ACTIVITY_PROFILES}`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE"
     private const val CASCADE_ACTIVITIES =
@@ -534,6 +543,7 @@ object RideCompMigrations {
             MIGRATION_17_18,
             MIGRATION_18_19,
             MIGRATION_19_20,
+            MIGRATION_20_21,
         )
 }
 
