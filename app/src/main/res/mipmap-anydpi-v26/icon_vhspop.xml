@@ -1,3 +1,0 @@
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@drawable/icon_vhspop_bg"/><foreground android:drawable="@drawable/icon_vhspop_fg"/>
-</adaptive-icon>
