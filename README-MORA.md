@@ -49,7 +49,7 @@ hosting sendiri, ubah `MapPacks.ALLOWED_URL_PREFIX` dan `AppUpdates`.
 
 ## Build
 
-Lokal butuh JDK 21 + Android SDK API 37:
+Lokal butuh JDK 21 + Android SDK API 37 (paket sdkmanager `platforms;android-37.0`):
 
 ```bash
 ./gradlew assembleDebug
