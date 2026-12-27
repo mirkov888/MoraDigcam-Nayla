@@ -1,3 +1,0 @@
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@drawable/icon_digicam_bg"/><foreground android:drawable="@drawable/icon_digicam_fg"/>
-</adaptive-icon>
