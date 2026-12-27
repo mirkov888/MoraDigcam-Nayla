@@ -1,0 +1,6 @@
+Google Play services client libraries (com.google.android.gms: play-services-auth, play-services-base, play-services-basement, play-services-tasks and related modules)
+
+Copyright Google LLC. These libraries are not open source. They are provided under the Android Software Development Kit License Agreement:
+https://developer.android.com/studio/terms.html
+
+RideComp uses them only to connect Google Drive for backups. The connection is optional.
