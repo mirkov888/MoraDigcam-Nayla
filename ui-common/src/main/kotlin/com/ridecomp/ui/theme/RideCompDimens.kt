@@ -19,7 +19,7 @@ object RideCompDimens {
     val screenPaddingTop = 24.dp
     val screenPaddingBottom = 24.dp
     val blockGap = 16.dp
-    val cardGap = 10.dp
+    val cardGap = 12.dp
     val cardPaddingHorizontal = 16.dp
     val cardPaddingVertical = 14.dp
 
@@ -50,8 +50,8 @@ object RideCompDimens {
     // Corners
     val cornerRadius = 8.dp
     val cornerRadiusSmall = 12.dp
-    val cornerRadiusCard = 16.dp
-    val cornerRadiusButton = 18.dp
+    val cornerRadiusCard = 20.dp
+    val cornerRadiusButton = 20.dp
     val cornerRadiusHero = 22.dp
 
     // Borders

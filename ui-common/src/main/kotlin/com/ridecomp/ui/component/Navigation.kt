@@ -135,12 +135,17 @@ fun RideCompBottomNav(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val half = items.size / 2
+                // weight() lives on direct Row children only; tabs fill their weighted box.
                 items.subList(0, half).forEachIndexed { index, item ->
-                    NavTab(item, labelStyle, modifier = Modifier.weight(1f)) { onSelect(index) }
+                    Box(modifier = Modifier.weight(1f)) {
+                        NavTab(item, labelStyle, modifier = Modifier.fillMaxWidth()) { onSelect(index) }
+                    }
                 }
                 NavFabButton(centerItem, modifier = Modifier.weight(1f), onClick = onCenterClick)
                 items.subList(half, items.size).forEachIndexed { offset, item ->
-                    NavTab(item, labelStyle, modifier = Modifier.weight(1f)) { onSelect(half + offset) }
+                    Box(modifier = Modifier.weight(1f)) {
+                        NavTab(item, labelStyle, modifier = Modifier.fillMaxWidth()) { onSelect(half + offset) }
+                    }
                 }
             }
         }
@@ -154,6 +159,11 @@ private fun NavTab(item: BottomNavItem, labelStyle: TextStyle, modifier: Modifie
     Column(
         modifier = modifier
             .heightIn(min = RideCompDimens.touchTargetMin)
+            .padding(horizontal = RideCompDimens.spacingXs, vertical = RideCompDimens.spacingXs)
+            .background(
+                if (item.isSelected) colors.accentTint else colors.surfaceAlt,
+                RoundedCornerShape(RideCompDimens.cornerRadiusSmall),
+            )
             .selectable(selected = item.isSelected, role = Role.Tab, onClick = onClick)
             .padding(vertical = RideCompDimens.spacingS),
         horizontalAlignment = Alignment.CenterHorizontally,

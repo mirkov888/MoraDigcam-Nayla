@@ -479,8 +479,8 @@ class RideViewModelsTest {
     }
 
     private companion object {
-        /** Built-in ids follow BuiltInProfiles order in the fake (Road = 1 … Indoor = 4). */
-        const val INDOOR_ID = 4L
+        /** Built-in ids follow BuiltInProfiles order in the fake (Road = 1, Fixie = 2 … Indoor = 5). */
+        const val INDOOR_ID = 5L
         const val TRAINER_BIKE_ID = 2L
         const val UPDATE_PAGE = "https://github.com/wahyurama-creator/Ridecomp/releases/tag/v0.9.2"
         const val STOP_TIMEOUT_MS = 5_000L

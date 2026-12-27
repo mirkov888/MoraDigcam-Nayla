@@ -21,6 +21,7 @@ import kotlin.math.roundToLong
 @StringRes
 fun ActivityKind.labelRes(): Int = when (this) {
     ActivityKind.ROAD -> R.string.profile_kind_road
+    ActivityKind.FIXIE -> R.string.profile_kind_fixie
     ActivityKind.GRAVEL -> R.string.profile_kind_gravel
     ActivityKind.MTB -> R.string.profile_kind_mtb
     ActivityKind.INDOOR -> R.string.profile_kind_indoor

@@ -461,6 +461,21 @@ class RideCompMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate_19_to_20_adds_fixie_profile_once_after_road() {
+        helper.createDatabase(TEST_DB_20, 19).apply {
+            insertProfiles()
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(TEST_DB_20, 20, true, RideCompMigrations.MIGRATION_19_20)
+        db.query("SELECT kind, gps_enabled FROM activity_profiles ORDER BY sort_order ASC, id ASC").use { cursor ->
+            val kinds = mutableListOf<Pair<String, Int>>()
+            while (cursor.moveToNext()) kinds += cursor.getString(0) to cursor.getInt(1)
+            assertEquals(listOf("road" to 1, "fixie" to 1, "mtb" to 1), kinds)
+        }
+        db.close()
+    }
+
     /** Opens a migrated database with the DAOs of the newest version, whatever version the test went to. */
     private fun openLatest(name: String): RideCompDatabase = Room.databaseBuilder(
         InstrumentationRegistry.getInstrumentation().targetContext,
@@ -506,5 +521,6 @@ class RideCompMigrationTest {
         const val TEST_DB_17 = "migration-17-test.db"
         const val TEST_DB_18 = "migration-18-test.db"
         const val TEST_DB_19 = "migration-19-test.db"
+        const val TEST_DB_20 = "migration-20-test.db"
     }
 }

@@ -90,7 +90,7 @@ fun RideCompCard(
 }
 
 private fun CardTone.look(colors: RideCompColors): Pair<Color, BorderStroke?> = when (this) {
-    CardTone.NORMAL -> colors.surface to null
+    CardTone.NORMAL -> colors.surface to BorderStroke(RideCompDimens.borderThin, colors.divider)
     CardTone.WARNING -> colors.warnTint to BorderStroke(RideCompDimens.borderThin, colors.warn)
     CardTone.ACCENT -> colors.surface to BorderStroke(RideCompDimens.borderSelected, colors.accent)
     CardTone.OK -> colors.okTint to BorderStroke(RideCompDimens.borderThin, colors.ok)

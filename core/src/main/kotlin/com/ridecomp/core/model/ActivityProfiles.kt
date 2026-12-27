@@ -3,7 +3,7 @@ package com.ridecomp.core.model
 import com.ridecomp.core.config.ProfileDefaults
 
 /** Built-in profile kinds (12-FEATURE-SPECS §4); CUSTOM = a copy made by the rider. */
-public enum class ActivityKind { ROAD, GRAVEL, MTB, INDOOR, COMMUTE, FOLDING, CUSTOM }
+public enum class ActivityKind { ROAD, FIXIE, GRAVEL, MTB, INDOOR, COMMUTE, FOLDING, CUSTOM }
 
 /**
  * FIT `sport` / `sub_sport` enum values (FIT SDK Profile.xlsx, types `sport` and `sub_sport`). Only the
@@ -79,20 +79,31 @@ public object BuiltInMetricKeys {
     public const val ASCENT: String = "ascent"
     public const val GRADE: String = "grade"
     public const val CADENCE: String = "cadence"
+    public const val AVG_SPEED: String = "avg_speed"
+    public const val MAX_SPEED: String = "max_speed"
+    public const val AVG_CADENCE: String = "avg_cadence"
 
     public val ALL: List<String> =
-        listOf(SPEED, DISTANCE, MOVING_TIME, CLOCK, HEART_RATE, HEART_RATE_ZONE, ALTITUDE, ASCENT, GRADE, CADENCE)
+        listOf(SPEED, DISTANCE, MOVING_TIME, CLOCK, HEART_RATE, HEART_RATE_ZONE, ALTITUDE, ASCENT, GRADE, CADENCE, AVG_SPEED, MAX_SPEED, AVG_CADENCE)
 }
 
 /** The built-in profiles, seeded once into the database (folding bike added in schema v10, D-102). */
 public object BuiltInProfiles {
     public val ALL: List<ActivityProfile> = listOf(
         ActivityProfile(kind = ActivityKind.ROAD, fitSubSport = FitSportValues.SUB_SPORT_ROAD, sortOrder = 0),
+        // Fixie (Mora): fixed gear with GPS on; cadence and speed first, no gear/power fields.
+        // There is no skid metric in the engine, so none is faked here; the MARKER button can tag a skid.
+        ActivityProfile(
+            kind = ActivityKind.FIXIE,
+            fitSubSport = FitSportValues.SUB_SPORT_ROAD,
+            dataPages = FIXIE_PAGES,
+            sortOrder = 1,
+        ),
         ActivityProfile(
             kind = ActivityKind.GRAVEL,
             surface = Surface.GRAVEL,
             fitSubSport = FitSportValues.SUB_SPORT_GRAVEL_CYCLING,
-            sortOrder = 1,
+            sortOrder = 2,
         ),
         ActivityProfile(
             kind = ActivityKind.MTB,
@@ -100,7 +111,7 @@ public object BuiltInProfiles {
             ridingPosition = RidingPosition.TOPS,
             fitSubSport = FitSportValues.SUB_SPORT_MOUNTAIN,
             dataPages = MTB_PAGES,
-            sortOrder = 2,
+            sortOrder = 3,
         ),
         // Indoor: GPS off, speed/distance and auto pause from the wheel sensor, FIT without positions.
         ActivityProfile(
@@ -108,29 +119,33 @@ public object BuiltInProfiles {
             isGpsEnabled = false,
             fitSubSport = FitSportValues.SUB_SPORT_INDOOR_CYCLING,
             dataPages = INDOOR_PAGES,
-            sortOrder = 3,
+            sortOrder = 4,
         ),
         ActivityProfile(
             kind = ActivityKind.COMMUTE,
             ridingPosition = RidingPosition.TOPS,
             fitSubSport = FitSportValues.SUB_SPORT_COMMUTING,
             dataPages = COMMUTE_PAGES,
-            sortOrder = 4,
+            sortOrder = 5,
         ),
         // Folding bike (D-102): upright position on small wheels; FIT has no folding sub sport.
         ActivityProfile(
             kind = ActivityKind.FOLDING,
             ridingPosition = RidingPosition.TOPS,
             fitSubSport = FitSportValues.SUB_SPORT_GENERIC,
-            sortOrder = 5,
+            sortOrder = 6,
         ),
     )
 
     /** The five seeded by the v2→v3 migration; later kinds come with their own migration. */
-    public val FIRST: List<ActivityProfile> = ALL.filter { it.kind != ActivityKind.FOLDING }
+    public val FIRST: List<ActivityProfile> =
+        ALL.filter { it.kind != ActivityKind.FOLDING && it.kind != ActivityKind.FIXIE }
 
     /** Added by the v9→v10 migration. */
     public val FOLDING: List<ActivityProfile> = ALL.filter { it.kind == ActivityKind.FOLDING }
+
+    /** Added by the v19→v20 migration (Mora Fixie profile for existing installs). */
+    public val FIXIE: List<ActivityProfile> = ALL.filter { it.kind == ActivityKind.FIXIE }
 }
 
 /** The wheel a new bike of this kind starts with (D-102): 700x40c, 29x2.2, 700x35c or small folding wheels. */
@@ -139,7 +154,7 @@ public fun ActivityKind.defaultWheelMm(): Int = when (this) {
     ActivityKind.GRAVEL -> ProfileDefaults.GRAVEL_WHEEL_CIRCUMFERENCE_MM
     ActivityKind.MTB -> ProfileDefaults.MTB_WHEEL_CIRCUMFERENCE_MM
     ActivityKind.COMMUTE -> ProfileDefaults.COMMUTE_WHEEL_CIRCUMFERENCE_MM
-    ActivityKind.ROAD, ActivityKind.INDOOR, ActivityKind.CUSTOM -> ProfileDefaults.WHEEL_CIRCUMFERENCE_MM
+    ActivityKind.ROAD, ActivityKind.FIXIE, ActivityKind.INDOOR, ActivityKind.CUSTOM -> ProfileDefaults.WHEEL_CIRCUMFERENCE_MM
 }
 
 /** MTB: elevation and heart rate first (12-FEATURE-SPECS §4). */
@@ -189,6 +204,32 @@ private val INDOOR_PAGES = DataPagesLayout(
                 BuiltInMetricKeys.CLOCK,
             ),
             isFirstFullWidth = true,
+        ),
+    ),
+)
+
+/** Fixie: speed and cadence first (fixed gear), then distance, averages and grade for skid/leg-braking context. */
+private val FIXIE_PAGES = DataPagesLayout(
+    listOf(
+        DataPageLayout(
+            listOf(
+                BuiltInMetricKeys.SPEED,
+                BuiltInMetricKeys.CADENCE,
+                BuiltInMetricKeys.AVG_CADENCE,
+                BuiltInMetricKeys.DISTANCE,
+                BuiltInMetricKeys.MOVING_TIME,
+                BuiltInMetricKeys.AVG_SPEED,
+            ),
+            isFirstFullWidth = true,
+        ),
+        DataPageLayout(
+            listOf(
+                BuiltInMetricKeys.MAX_SPEED,
+                BuiltInMetricKeys.GRADE,
+                BuiltInMetricKeys.ASCENT,
+                BuiltInMetricKeys.HEART_RATE,
+                BuiltInMetricKeys.CLOCK,
+            ),
         ),
     ),
 )

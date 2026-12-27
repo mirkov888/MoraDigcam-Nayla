@@ -128,7 +128,7 @@ private fun lerp(a: BikeShape, b: BikeShape, t: Float): BikeShape {
 private data class BikeLook(val shape: BikeShape, val scene: Path)
 
 private fun ActivityKind.look(): BikeLook = when (this) {
-    ActivityKind.ROAD, ActivityKind.CUSTOM -> ROAD
+    ActivityKind.ROAD, ActivityKind.FIXIE, ActivityKind.CUSTOM -> ROAD
     ActivityKind.GRAVEL -> GRAVEL
     ActivityKind.MTB -> MTB
     ActivityKind.INDOOR -> INDOOR

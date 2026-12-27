@@ -105,14 +105,14 @@ data class PlaceIconColors(
 private object Palette {
     val Black = Color(0xFF000000)
     val White = Color(0xFFFFFFFF)
-    val Surface = Color(0xFF121212)
-    val SurfaceLight = Color(0xFFF2F2F2)
-    val Divider = Color(0xFF2A2A2A)
-    val DividerLight = Color(0xFFBDBDBD)
+    val Surface = Color(0xFF1E141B)
+    val SurfaceLight = Color(0xFFFDEAF2)
+    val Divider = Color(0xFF3A2733)
+    val DividerLight = Color(0xFFD8A7BC)
     val TextSecondary = Color(0xFFA0A0A0)
     val TextSecondaryLight = Color(0xFF4A4A4A)
-    val Accent = Color(0xFFFC6A1E)
-    val AccentLight = Color(0xFFB3390A)
+    val Accent = Color(0xFFFF7EB6)
+    val AccentLight = Color(0xFFB0125C)
     val Track = Color(0xFF2FA8FF)
     val TrackLight = Color(0xFF0B6BB8)
     val Ok = Color(0xFF3DDC84)
@@ -123,17 +123,17 @@ private object Palette {
     val DangerLight = Color(0xFFB3261E)
     val ZoneGrey = Color(0xFF9E9E9E)
     val ZonePurple = Color(0xFFB388FF)
-    val SurfaceAlt = Color(0xFF0A0A0A)
-    val SurfaceAltLight = Color(0xFFEAEAEA)
-    val SurfaceRaised = Color(0xFF1E1E1E)
-    val SurfaceRaisedLight = Color(0xFFDDDDDD)
+    val SurfaceAlt = Color(0xFF170E14)
+    val SurfaceAltLight = Color(0xFFF9DCE8)
+    val SurfaceRaised = Color(0xFF2A1B24)
+    val SurfaceRaisedLight = Color(0xFFF3C9DA)
     val TextTertiary = Color(0xFFC8C8C8)
     val TextTertiaryLight = Color(0xFF2E2E2E)
     val Disabled = Color(0xFF6E6E6E)
     val DisabledLight = Color(0xFF8A8A8A)
     val IndicatorInactive = Color(0xFF4A4A4A)
-    val AccentTint = Color(0xFF1F1208)
-    val AccentTintLight = Color(0xFFFDE8DC)
+    val AccentTint = Color(0xFF331826)
+    val AccentTintLight = Color(0xFFFBDCE9)
     val OkTint = Color(0xFF0B1F13)
     val OkTintLight = Color(0xFFE3F5EA)
     val WarnTint = Color(0xFF1A1500)
@@ -275,7 +275,7 @@ private val LightZoneColors = persistentListOf(
 
 /** Default theme: pure black saves battery on AMOLED and reduces glare (02-DESIGN §1). */
 val DarkRideCompColors = RideCompColors(
-    bg = Palette.Black,
+    bg = Color(0xFF120A10),
     surface = Palette.Surface,
     surfaceAlt = Palette.SurfaceAlt,
     surfaceRaised = Palette.SurfaceRaised,
@@ -312,7 +312,7 @@ val DarkRideCompColors = RideCompColors(
  * ride data), lines, bars and icons ≥ 3:1; checked by `ThemeContrastTest` (T11.10, D-127).
  */
 val LightRideCompColors = RideCompColors(
-    bg = Palette.White,
+    bg = Color(0xFFFFF7FA),
     surface = Palette.SurfaceLight,
     surfaceAlt = Palette.SurfaceAltLight,
     surfaceRaised = Palette.SurfaceRaisedLight,

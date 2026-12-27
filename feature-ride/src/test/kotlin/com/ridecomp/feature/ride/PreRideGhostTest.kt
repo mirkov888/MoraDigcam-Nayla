@@ -224,7 +224,7 @@ class PreRideGhostTest {
     }
 
     private companion object {
-        const val INDOOR_ID = 4L
+        const val INDOOR_ID = 5L
         const val TRAINER_BIKE_ID = 2L
         const val ROUTE_M = 1_000.0
     }

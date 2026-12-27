@@ -67,6 +67,7 @@ fun BestEffortType.titleRes(): Int = when (this) {
 @StringRes
 fun ActivityKind.labelRes(): Int = when (this) {
     ActivityKind.ROAD -> R.string.records_kind_road
+    ActivityKind.FIXIE -> R.string.records_kind_fixie
     ActivityKind.GRAVEL -> R.string.records_kind_gravel
     ActivityKind.MTB -> R.string.records_kind_mtb
     ActivityKind.INDOOR -> R.string.records_kind_indoor

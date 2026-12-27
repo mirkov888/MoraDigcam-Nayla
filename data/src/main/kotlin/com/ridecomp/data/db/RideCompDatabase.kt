@@ -136,7 +136,7 @@ abstract class RideCompDatabase : RoomDatabase() {
     abstract fun markerDao(): MarkerDao
 
     companion object {
-        const val VERSION = 19
+        const val VERSION = 20
 
         /**
          * Builds the database in internal storage (SEC-STO-01). Destructive migration is never enabled:
@@ -436,6 +436,24 @@ object RideCompMigrations {
         }
     }
 
+    /** v20 (Mora): the Fixie profile for existing installs; no schema change, GPS stays on. */
+    val MIGRATION_19_20: Migration = object : Migration(19, 20) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Make room right after Road without touching custom profiles or their order.
+            db.execSQL(
+                "UPDATE `${DbNames.TABLE_ACTIVITY_PROFILES}` SET `sort_order` = `sort_order` + 1 " +
+                    "WHERE `kind` IN ('gravel', 'mtb', 'indoor', 'commute', 'folding') AND `sort_order` >= 1 " +
+                    "AND NOT EXISTS (SELECT 1 FROM `${DbNames.TABLE_ACTIVITY_PROFILES}` WHERE `kind` = 'fixie')",
+            )
+            db.query(
+                "SELECT COUNT(*) FROM `${DbNames.TABLE_ACTIVITY_PROFILES}` WHERE `kind` = 'fixie'",
+            ).use { cursor ->
+                cursor.moveToFirst()
+                if (cursor.getInt(0) == 0) ProfileSeed.insertBuiltIns(db, BuiltInProfiles.FIXIE)
+            }
+        }
+    }
+
     private const val CASCADE_ACTIVITY_PROFILES =
         "REFERENCES `${DbNames.TABLE_ACTIVITY_PROFILES}`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE"
     private const val CASCADE_ACTIVITIES =
@@ -515,6 +533,7 @@ object RideCompMigrations {
             MIGRATION_16_17,
             MIGRATION_17_18,
             MIGRATION_18_19,
+            MIGRATION_19_20,
         )
 }
 

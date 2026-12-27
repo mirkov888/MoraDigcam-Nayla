@@ -126,6 +126,7 @@
     <string name="pre_ride_route_hint">Peringatan keluar jalur, sisa jarak, dan halaman rute aktif.</string>
     <string name="pre_ride_route_clear">Tanpa rute</string>
     <string name="profile_kind_road">Road</string>
+    <string name="profile_kind_fixie">Fixie</string>
     <string name="profile_kind_gravel">Gravel</string>
     <string name="profile_kind_mtb">MTB</string>
     <string name="profile_kind_indoor">Indoor</string>

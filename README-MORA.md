@@ -15,7 +15,7 @@ export FIT/GPX/KML/KMZ, widget dan Quick Settings tile. Bahasa Indonesia/Inggris
 - Nama aplikasi: **Mora RideCompUltimate**
 - applicationId: `com.mora.ridecomp` (package internal Kotlin tetap
   `com.ridecomp.*` supaya diff kecil dan aman)
-- Versi: `0.13.0-mora.6` (versionCode 136)
+- Versi: `0.13.0-mora.7` (versionCode 137)
 - Icon: kepala bajak laut hitam memakai topi cowboy, background pink pastel
   (`docs/brand/MoraRideComp-banner.png`, `MoraRideComp-icon-1024.png`)
 
@@ -85,3 +85,12 @@ GitHub Actions (`.github/workflows/build.yml`) build otomatis tiap push ke
 Artifact: `MoraRideComp-APK` (arm64-v8a + armeabi-v7a).
 
 Dibuat oleh Mora, berdasarkan RideComp karya Wahyu Rama.
+
+## Profil Fixie + poles UI (mora.7)
+
+- Profil **Fixie** bawaan (GPS nyala) sesudah Road: halaman data speed/cadence/avg cadence/
+  jarak/waktu/avg speed, lalu max speed/grade/ascent/HR/jam. Tidak ada metrik skid di engine,
+  jadi tidak dibuat palsu; tombol MARKER bisa menandai skid. User lama dapat profil ini lewat
+  migrasi database v19→v20, profil kustom tidak disentuh.
+- UI dipoles satu bahasa pink pastel/plum gelap: aksen, kartu, bottom nav, radius dan spacing
+  konsisten; tombol tetap ≥48dp (target sentuh utama 56dp). Fungsi tidak diubah.

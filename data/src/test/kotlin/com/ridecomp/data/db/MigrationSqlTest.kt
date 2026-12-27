@@ -133,7 +133,7 @@ class MigrationSqlTest {
 
         assertEquals(1, added.size)
         assertTrue(added.single().startsWith("INSERT INTO `${DbNames.TABLE_ACTIVITY_PROFILES}`"))
-        assertEquals(BuiltInProfiles.ALL.size - 1, first.size)
+        assertEquals(BuiltInProfiles.FIRST.size, first.size)
     }
 
     @Test
