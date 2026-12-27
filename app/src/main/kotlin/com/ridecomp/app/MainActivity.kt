@@ -2,7 +2,9 @@ package com.ridecomp.app
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.view.Display
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
@@ -53,6 +55,7 @@ class MainActivity : ComponentActivity() {
         // The cached theme colors the window and bars before the first frame (T11.9, D-126).
         val theme = ThemeCache.read(this)
         applyWindowTheme(isDark(theme))
+        requestHighestRefreshRate()
         if (savedInstanceState == null) {
             IncomingGpx.offer(intent)
             IncomingStravaAuth.offer(intent)
@@ -84,6 +87,41 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // The display can change while paused (foldable, external screen); re-ask, it is a no-op if already set.
+        requestHighestRefreshRate()
+    }
+
+    /**
+     * Ask for the fastest refresh rate this display offers at its current resolution. Without this, many
+     * phones keep an app at 60 Hz even on a 120 Hz panel. Same physical size only, so no resolution switch
+     * (which would resize the window and reload maps). The system may still cap the rate (battery saver,
+     * thermal, per-app setting); this is a request, not a guarantee of 120 fps.
+     */
+    private fun requestHighestRefreshRate() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val screen: Display? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            display
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay
+        }
+        val current = screen?.mode ?: return
+        val best = screen.supportedModes
+            .filter { it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight }
+            .maxByOrNull { it.refreshRate } ?: return
+        if (best.modeId == current.modeId || best.refreshRate <= current.refreshRate + REFRESH_EPSILON_HZ) return
+        val attrs = window.attributes
+        if (attrs.preferredDisplayModeId == best.modeId) return
+        attrs.preferredDisplayModeId = best.modeId
+        window.attributes = attrs
+        logger.info(TAG) {
+            "Display mode ${current.refreshRate} Hz -> ${best.refreshRate} Hz " +
+                "at ${best.physicalWidth}x${best.physicalHeight}"
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         IncomingGpx.offer(intent)
@@ -104,5 +142,8 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val TAG = "MainActivity"
+
+        /** Ignore float noise between modes that are really the same rate. */
+        const val REFRESH_EPSILON_HZ = 0.5f
     }
 }

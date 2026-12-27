@@ -2,7 +2,6 @@ package com.ridecomp.feature.settings.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -294,8 +293,8 @@ private fun LevelCard(detail: MapDetail, hasStuttered: Boolean) {
         AnimatedContent(
             detail,
             transitionSpec = {
-                fadeIn(RideCompMotion.fade()) togetherWith fadeOut(RideCompMotion.fade()) using
-                    SizeTransform { _, _ -> RideCompMotion.fade() }
+                // Fade only: SizeTransform animated the card size, i.e. layout on every frame.
+                fadeIn(RideCompMotion.fade()) togetherWith fadeOut(RideCompMotion.fade())
             },
             label = "mapDetailCard",
         ) { level ->

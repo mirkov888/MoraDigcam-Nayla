@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -159,17 +160,25 @@ private const val DEBUG_SCREEN_TAG = "DebugScreen"
 private fun RideCompBottomBar(navController: NavHostController, route: String?) {
     val current = TopLevelDestination.fromRoute(route)
     val tabs = TopLevelDestination.TABS
-    val items = tabs.map { destination ->
-        BottomNavItem(stringResource(destination.labelRes), destination.iconRes, isSelected = destination == current)
-    }.toImmutableList()
+    val labels = tabs.map { stringResource(it.labelRes) }
+    val homeLabel = stringResource(TopLevelDestination.HOME.labelRes)
+    // Stable across recompositions that do not change the tab (the root recomposes on every route
+    // change): a fresh ImmutableList/lambdas each time would recompose the whole bar and invalidate
+    // the label measurement inside it.
+    val items = remember(current, labels) {
+        tabs.mapIndexed { index, destination ->
+            BottomNavItem(labels[index], destination.iconRes, isSelected = destination == current)
+        }.toImmutableList()
+    }
+    val centerItem = remember(current, homeLabel) {
+        BottomNavItem(homeLabel, TopLevelDestination.HOME.iconRes, isSelected = current == TopLevelDestination.HOME)
+    }
+    val onSelect = remember(navController) { { index: Int -> navController.navigateToTopLevel(tabs[index]) } }
+    val onCenterClick = remember(navController) { { navController.navigateToTopLevel(TopLevelDestination.HOME) } }
     RideCompBottomNav(
         items = items,
-        onSelect = { index -> navController.navigateToTopLevel(tabs[index]) },
-        centerItem = BottomNavItem(
-            stringResource(TopLevelDestination.HOME.labelRes),
-            TopLevelDestination.HOME.iconRes,
-            isSelected = current == TopLevelDestination.HOME,
-        ),
-        onCenterClick = { navController.navigateToTopLevel(TopLevelDestination.HOME) },
+        onSelect = onSelect,
+        centerItem = centerItem,
+        onCenterClick = onCenterClick,
     )
 }

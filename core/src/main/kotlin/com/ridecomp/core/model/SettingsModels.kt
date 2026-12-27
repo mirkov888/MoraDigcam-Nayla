@@ -98,6 +98,12 @@ public data class RideSettings(
     val isWeatherEnabled: Boolean = false,
     /** Auto-export GPX+KML+KMZ to Downloads after a ride is saved (stage 2); off by default. */
     val isAutoExportEnabled: Boolean = false,
+    /**
+     * OpenTracks-compatible Public/Dashboard API: other apps may start/stop a recording, create a
+     * marker and receive live stats (incl. position) at a target they name. Off by default; while
+     * off every public-API entry point is a no-op.
+     */
+    val isPublicApiEnabled: Boolean = false,
 )
 
 /** Age in whole years at [nowMs] (UTC year difference), or null without a birth year. */

@@ -38,3 +38,24 @@ OpenTracks / OSMDashboard integration (stage 1):
   to Downloads after saving, barometric altitude calibrated to the
   platform MSL altitude (EGM2008-based where Android 14+ provides it;
   no EGM2008 grid is bundled), and indoor BLE recording without GPS.
+- Stage 3 (same attribution, original implementation, no code copied):
+  OpenTracks-compatible Public API (explicit StartRecording /
+  StopRecording / CreateMarker activities with TRACK_NAME,
+  TRACK_DESCRIPTION, TRACK_CATEGORY, TRACK_ICON and
+  STATS_TARGET_PACKAGE / STATS_TARGET_CLASS extras, off by default in
+  Settings) and a Dashboard live-stats broadcast (extras protocol,
+  about once a second to the named receiver while a ride runs; not
+  OpenTracks' content-provider URI dashboard, so OSMDashboard does
+  not consume it as-is).
+
+Mapsforge offline map support (optional module):
+- Mapsforge (org.mapsforge:mapsforge-map-android, mapsforge-map-reader,
+  mapsforge-map, mapsforge-core, mapsforge-themes, version 0.25.0,
+  https://github.com/mapsforge/mapsforge), Copyright mapsforge.org and
+  contributors, licensed under the GNU Lesser General Public License,
+  version 3 or later (LGPL-3.0-or-later). Used as an unmodified library;
+  its source is available from the project above.
+- AndroidSVG (com.caverock:androidsvg 1.4, Mapsforge dependency),
+  Apache License 2.0.
+- Mapsforge .map files and render themes are supplied by the user;
+  map data in them is (c) OpenStreetMap contributors, ODbL 1.0.

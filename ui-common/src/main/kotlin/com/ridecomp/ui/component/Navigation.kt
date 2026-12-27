@@ -1,6 +1,7 @@
 package com.ridecomp.ui.component
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,10 +26,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -42,6 +46,7 @@ import com.ridecomp.ui.R
 import com.ridecomp.ui.preview.RideCompPreview
 import com.ridecomp.ui.preview.ThemePreviews
 import com.ridecomp.ui.theme.RideCompDimens
+import com.ridecomp.ui.theme.RideCompMotion
 import com.ridecomp.ui.theme.RideCompTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -122,12 +127,17 @@ fun RideCompBottomNav(
     modifier: Modifier = Modifier,
 ) {
     val colors = RideCompTheme.colors
+    // A fresh label list / style each recomposition would invalidate FittingLabels' remembered text
+    // measurement and re-measure every label; keep both stable while the tabs themselves are unchanged.
+    val labels = remember(items) { items.map { it.label } }
+    val navLabel = RideCompTheme.typography.navLabel
+    // Bold is the widest: the size stays when another tab is chosen.
+    val fittingStyle = remember(navLabel) { navLabel.copy(fontWeight = FontWeight.Bold) }
     Column(modifier = modifier.fillMaxWidth().background(colors.surfaceAlt)) {
         HorizontalDivider(thickness = RideCompDimens.dividerThickness, color = colors.divider)
         FittingLabels(
-            labels = items.map { it.label },
-            // Bold is the widest: the size stays when another tab is chosen.
-            style = RideCompTheme.typography.navLabel.copy(fontWeight = FontWeight.Bold),
+            labels = labels,
+            style = fittingStyle,
             labelWidth = { it / (items.size + 1) - RideCompDimens.spacingXs },
             modifier = Modifier.navigationBarsPadding(),
         ) { labelStyle ->
@@ -164,14 +174,23 @@ private fun RowScope.NavTabBox(item: BottomNavItem, labelStyle: TextStyle, onCli
 private fun NavTab(item: BottomNavItem, labelStyle: TextStyle, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = RideCompTheme.colors
     val tint = if (item.isSelected) colors.accent else colors.textSecondary
+    val shape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusSmall) }
+    val style = remember(labelStyle, item.isSelected) {
+        labelStyle.copy(fontWeight = if (item.isSelected) FontWeight.Bold else FontWeight.SemiBold)
+    }
+    // Not delegated: the animated colour is read inside drawBehind, so each animation frame only
+    // redraws this tab instead of recomposing it (and its icon/text) at the display rate.
+    val highlight = animateColorAsState(
+        if (item.isSelected) colors.accentTint else colors.surfaceAlt,
+        animationSpec = RideCompMotion.fast(),
+        label = "navTabHighlight",
+    )
     Column(
         modifier = modifier
             .heightIn(min = RideCompDimens.touchTargetMin)
             .padding(horizontal = RideCompDimens.spacingXs, vertical = RideCompDimens.spacingXs)
-            .background(
-                if (item.isSelected) colors.accentTint else colors.surfaceAlt,
-                RoundedCornerShape(RideCompDimens.cornerRadiusSmall),
-            )
+            .clip(shape)
+            .drawBehind { drawRect(highlight.value) }
             .selectable(selected = item.isSelected, role = Role.Tab, onClick = onClick)
             .padding(vertical = RideCompDimens.spacingS),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -181,7 +200,7 @@ private fun NavTab(item: BottomNavItem, labelStyle: TextStyle, modifier: Modifie
         Icon(painterResource(item.iconRes), contentDescription = null, tint = tint)
         Text(
             text = item.label,
-            style = labelStyle.copy(fontWeight = if (item.isSelected) FontWeight.Bold else FontWeight.SemiBold),
+            style = style,
             color = tint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -197,6 +216,7 @@ private fun NavTab(item: BottomNavItem, labelStyle: TextStyle, modifier: Modifie
 @Composable
 private fun NavFabButton(item: BottomNavItem, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = RideCompTheme.colors
+    val shape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusButton) }
     Box(
         modifier = modifier
             .heightIn(min = RideCompDimens.touchTargetMin)
@@ -206,7 +226,7 @@ private fun NavFabButton(item: BottomNavItem, modifier: Modifier = Modifier, onC
         Box(
             modifier = Modifier
                 .size(RideCompDimens.touchTargetMin)
-                .clip(RoundedCornerShape(RideCompDimens.cornerRadiusButton))
+                .clip(shape)
                 .background(colors.accent)
                 .selectable(selected = item.isSelected, role = Role.Tab, onClick = onClick),
             contentAlignment = Alignment.Center,
@@ -225,7 +245,7 @@ fun SegmentedTabs(
     modifier: Modifier = Modifier,
 ) {
     val colors = RideCompTheme.colors
-    val shape = RoundedCornerShape(RideCompDimens.cornerRadiusSmall)
+    val shape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusSmall) }
     val gap = RideCompDimens.spacingXs
     FittingLabels(
         labels = tabs,
@@ -245,12 +265,18 @@ fun SegmentedTabs(
         ) {
             tabs.forEachIndexed { index, label ->
                 val isSelected = index == selectedIndex
+                // Read in drawBehind below: animating the highlight must not recompose the tab each frame.
+                val tabBackground = animateColorAsState(
+                    if (isSelected) colors.textPrimary else colors.surface,
+                    animationSpec = RideCompMotion.fast(),
+                    label = "segmentedTab",
+                )
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = RideCompDimens.chipHeight)
                         .clip(shape)
-                        .background(if (isSelected) colors.textPrimary else colors.surface)
+                        .drawBehind { drawRect(tabBackground.value) }
                         .selectable(selected = isSelected, role = Role.Tab) { onSelect(index) },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -271,6 +297,7 @@ fun SegmentedTabs(
 @Composable
 fun PageIndicator(count: Int, current: Int, description: String, modifier: Modifier = Modifier) {
     val colors = RideCompTheme.colors
+    val shape = remember { RoundedCornerShape(RideCompDimens.pageDotSize) }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -284,7 +311,7 @@ fun PageIndicator(count: Int, current: Int, description: String, modifier: Modif
                 modifier = Modifier
                     .height(RideCompDimens.pageDotSize)
                     .width(if (isActive) RideCompDimens.pageDotActiveWidth else RideCompDimens.pageDotSize)
-                    .clip(RoundedCornerShape(RideCompDimens.pageDotSize))
+                    .clip(shape)
                     .background(if (isActive) colors.textPrimary else colors.indicatorInactive),
             )
         }
@@ -295,8 +322,10 @@ fun PageIndicator(count: Int, current: Int, description: String, modifier: Modif
 @Composable
 fun OnboardingProgress(step: Int, total: Int, label: String, modifier: Modifier = Modifier) {
     val colors = RideCompTheme.colors
-    val shown by animateFloatAsState(step.toFloat(), label = "onboardingProgress")
-    val shape = RoundedCornerShape(RideCompDimens.onboardingProgressHeight)
+    // Not delegated: read inside graphicsLayer, so the fill animates in the draw phase. The old
+    // fillMaxWidth(fraction) re-ran layout of the whole row on every animation frame.
+    val shown = animateFloatAsState(step.toFloat(), animationSpec = RideCompMotion.fade(), label = "onboardingProgress")
+    val shape = remember { RoundedCornerShape(RideCompDimens.onboardingProgressHeight) }
     Row(
         modifier = modifier.fillMaxWidth().semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(RideCompDimens.spacingS),
@@ -312,7 +341,11 @@ fun OnboardingProgress(step: Int, total: Int, label: String, modifier: Modifier 
                 Box(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .fillMaxWidth((shown - index).coerceIn(0f, 1f))
+                        .fillMaxWidth()
+                        .graphicsLayer {
+                            transformOrigin = TransformOrigin(0f, 0.5f)
+                            scaleX = (shown.value - index).coerceIn(0f, 1f)
+                        }
                         .background(colors.accent),
                 )
             }

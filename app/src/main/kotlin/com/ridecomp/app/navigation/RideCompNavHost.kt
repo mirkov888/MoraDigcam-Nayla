@@ -2,6 +2,8 @@ package com.ridecomp.app.navigation
 
 import android.net.Uri
 import android.os.Bundle
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -83,6 +85,7 @@ import com.ridecomp.feature.training.ui.TrainingRoute
 import com.ridecomp.feature.training.ui.WorkoutEditorRoute
 import com.ridecomp.feature.training.ui.WorkoutsRoute
 import com.ridecomp.ui.component.ScreenScaffold
+import com.ridecomp.ui.theme.RideCompMotion
 
 /** Routes that are not bottom-bar tabs, in one place. */
 @Suppress("TooManyFunctions") // One route builder per destination.
@@ -204,7 +207,18 @@ object AppRoutes {
  */
 @Composable
 fun RideCompNavHost(navController: NavHostController, startDestination: String, modifier: Modifier = Modifier) {
-    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
+    // Explicit short fade (18 frames at 120 Hz) instead of the library default: during a crossfade both
+    // screens are composed and drawn, so a long default transition is the most expensive animation in
+    // the app. Alpha only — no slide/size, which would also move layout every frame.
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        modifier = modifier,
+        enterTransition = { fadeIn(RideCompMotion.fast()) },
+        exitTransition = { fadeOut(RideCompMotion.fast()) },
+        popEnterTransition = { fadeIn(RideCompMotion.fast()) },
+        popExitTransition = { fadeOut(RideCompMotion.fast()) },
+    ) {
         composable(AppRoutes.ONBOARDING) {
             OnboardingRoute(
                 onDone = { navController.navigateClearingBackStack(TopLevelDestination.HOME.route) },

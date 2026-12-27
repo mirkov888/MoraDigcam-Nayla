@@ -129,6 +129,39 @@
             tools:ignore="MissingClass"
             tools:node="remove" />
 
+        <!--
+          OpenTracks-compatible Public API. RULE-EXCEPTION: exported so another app (Tasker,
+          Automate, a dashboard) can send an explicit intent to start/stop a recording or create
+          a marker. Every entry point is a no-op unless the rider enabled the Public API in
+          Settings (off by default); extras are treated as untrusted (trimmed, capped, target
+          package/class validated) and live stats go only to the target the caller named.
+          Invisible: translucent, no recents entry, finishes immediately after handling.
+        -->
+        <activity
+            android:name=".publicapi.StartRecording"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/public_api_start_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".publicapi.StopRecording"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/public_api_stop_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".publicapi.CreateMarker"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/public_api_marker_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- Daily training reminder alarm (Fase 16 §7, T16.8); not exported (SEC-PLT-01/02). -->
         <receiver
             android:name=".reminder.TrainingReminderReceiver"

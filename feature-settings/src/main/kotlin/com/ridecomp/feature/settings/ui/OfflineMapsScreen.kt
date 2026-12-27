@@ -165,6 +165,7 @@ fun OfflineMapsScreen(
                 iconRes = UiR.drawable.ic_download,
             )
             HowToCard()
+            MapsforgeSection()
         }
     }
     ProvinceDialogs(state.provinces, onEvent)

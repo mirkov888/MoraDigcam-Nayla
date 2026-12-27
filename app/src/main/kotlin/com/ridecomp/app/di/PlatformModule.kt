@@ -3,6 +3,7 @@ package com.ridecomp.app.di
 import android.content.Context
 import com.ridecomp.app.BuildConfig
 import com.ridecomp.app.map.AndroidMapCacheSource
+import com.ridecomp.app.publicapi.DashboardStatsBroadcaster
 import com.ridecomp.app.widget.RideCompWidget
 import com.ridecomp.core.engine.backup.BackupManifestCodec
 import com.ridecomp.core.engine.recording.RecordingSession
@@ -174,6 +175,8 @@ val platformModule = module {
     single<AppRestarter> { AndroidAppRestarter(androidContext()) }
     single<GpxDocumentSource> { AndroidGpxDocumentSource(androidContext()) }
     single<RideController> { ServiceRideController(androidContext(), get()) }
+    // OpenTracks-compatible Public/Dashboard API: 1 s live-stats broadcast to a named receiver.
+    single { DashboardStatsBroadcaster(androidContext(), get(), get(), get(), get(), get(), get()) }
     single<TrainingReminderScheduler> { AlarmManagerTrainingReminderScheduler(androidContext(), get()) }
     factory { RecordingSession(get(), get(), get(), get()) }
 }

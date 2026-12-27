@@ -52,6 +52,9 @@ sealed interface RideSettingsUiEvent {
     /** Auto-export GPX/KML/KMZ after save (stage 2). */
     data class AutoExportEnabled(val isEnabled: Boolean) : RideSettingsUiEvent
 
+    /** OpenTracks-compatible Public/Dashboard API for other apps; off by default. */
+    data class PublicApiEnabled(val isEnabled: Boolean) : RideSettingsUiEvent
+
     /** Planned hours of a long ride (T28.1); null = off. */
     data class LongRide(val hours: Int?) : RideSettingsUiEvent
 }
@@ -93,6 +96,7 @@ class RideSettingsViewModel(
                 currentState.copy(lightReminderMinutesBefore = event.minutes)
             is RideSettingsUiEvent.WeatherEnabled -> currentState.copy(isWeatherEnabled = event.isEnabled)
             is RideSettingsUiEvent.AutoExportEnabled -> currentState.copy(isAutoExportEnabled = event.isEnabled)
+            is RideSettingsUiEvent.PublicApiEnabled -> currentState.copy(isPublicApiEnabled = event.isEnabled)
             is RideSettingsUiEvent.LongRide -> currentState.copy(longRideHours = event.hours)
         }
         updateState { updated }

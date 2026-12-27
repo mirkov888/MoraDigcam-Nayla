@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,11 +35,19 @@ fun DisplayRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: D
         onBack = onBack,
         backLabel = stringResource(R.string.language_back),
     ) {
-        ThemeChooser(
-            selected = selected,
-            onSelect = viewModel::onEvent,
-            modifier = Modifier.padding(horizontal = RideCompDimens.screenPaddingHorizontal),
-        )
+        // Scrollable: theme chooser + frame meter do not fit every screen/font size.
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    horizontal = RideCompDimens.screenPaddingHorizontal,
+                    vertical = RideCompDimens.cardGap,
+                ),
+            verticalArrangement = Arrangement.spacedBy(RideCompDimens.blockGap),
+        ) {
+            ThemeChooser(selected = selected, onSelect = viewModel::onEvent)
+            FrameMeterCard()
+        }
     }
 }
 

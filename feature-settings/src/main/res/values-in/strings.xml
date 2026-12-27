@@ -54,6 +54,8 @@
     <string name="ride_settings_light_reminder_minutes">Menit sebelum matahari terbenam</string>
     <string name="ride_settings_auto_export">Ekspor otomatis sesudah ride</string>
     <string name="ride_settings_auto_export_description">Simpan GPX, KML dan KMZ ke Download/Mora RideCompUltimate saat ride disimpan</string>
+    <string name="ride_settings_public_api">Public API untuk aplikasi lain (OpenTracks)</string>
+    <string name="ride_settings_public_api_description">Mengizinkan aplikasi lain (mis. Tasker, Automate, dashboard) memulai dan menghentikan rekaman, membuat marker, dan menerima statistik ride langsung termasuk posisimu. Aktifkan hanya untuk aplikasi yang kamu percaya.</string>
     <string name="ride_settings_weather">Ramalan cuaca</string>
     <string name="ride_settings_weather_description">Tampil sebelum ride dan di Latihan, dan satu peringatan saat ride bila mungkin hujan. Perkiraan lokasi (±1 km) dikirim ke Open-Meteo saat kamu menyiapkan ride atau membuka Latihan, dan sekitar sekali per jam selama ride.</string>
     <string name="ride_settings_minutes">%1$d mnt</string>
@@ -228,6 +230,22 @@
     <string name="offline_maps_error_too_large">File peta lebih besar dari 2 GB.</string>
     <string name="offline_maps_error_no_space">Ruang penyimpanan HP tidak cukup.</string>
     <string name="offline_maps_error_read">File peta tidak bisa dibaca.</string>
+    <!-- Peta offline Mapsforge opsional (.map + tema render XML), berdampingan MapLibre. -->
+    <string name="mapsforge_header">Peta Mapsforge (opsional)</string>
+    <string name="mapsforge_hint">Buka file .map Mapsforge milikmu dengan tema render XML kustom opsional. MapLibre tetap jadi peta saat ride; ini pratinjau file Mapsforge.</string>
+    <string name="mapsforge_source_label">Sumber peta</string>
+    <string name="mapsforge_source_maplibre">MapLibre</string>
+    <string name="mapsforge_source_mapsforge">Mapsforge</string>
+    <string name="mapsforge_map_file">File peta: %1$s</string>
+    <string name="mapsforge_no_map_file">Belum ada file .map dipilih.</string>
+    <string name="mapsforge_pick_map">Pilih file .map</string>
+    <string name="mapsforge_copying">Menyalin…</string>
+    <string name="mapsforge_theme_file">Tema: %1$s</string>
+    <string name="mapsforge_no_theme_file">Tanpa tema kustom; tema internal Mapsforge yang dipakai.</string>
+    <string name="mapsforge_pick_theme">Pilih XML tema (opsional)</string>
+    <string name="mapsforge_remove_theme">Hapus tema kustom</string>
+    <string name="mapsforge_fallback">File Mapsforge hilang atau tidak bisa dibuka, jadi MapLibre tetap dipakai. Pilih lagi file .map.</string>
+    <string name="mapsforge_preview_description">Pratinjau peta offline Mapsforge</string>
     <string name="settings_offline_maps_none">Belum ada</string>
     <plurals name="settings_offline_maps_value">
         <item quantity="other">%1$d area · %2$s</item>
@@ -479,6 +497,12 @@
     <string name="display_theme_light_hint">Sering lebih mudah dibaca di bawah terik matahari.</string>
     <string name="display_theme_system">Ikuti HP</string>
     <string name="display_theme_system_hint">Gelap atau terang mengikuti setelan HP-mu.</string>
+    <string name="display_frame_meter">Pengukur frame</string>
+    <string name="display_frame_refresh">Refresh rate layar: %1$s Hz</string>
+    <string name="display_frame_collecting">Mengumpulkan frame…</string>
+    <string name="display_frame_stats">Kerja frame p50 %1$s ms · p95 %2$s ms · %3$s%% di bawah 8,3 ms (%4$d frame)</string>
+    <string name="display_frame_hint">Diukur di layar ini selama terbuka. Menunjukkan kerja frame terhadap budget 120 Hz; ini bukan bukti seluruh aplikasi berjalan 120 fps.</string>
+    <string name="display_frame_reset">Atur ulang pengukuran</string>
 
     <!-- T27.3b -->
     <string name="elevation_source_label">Sumber data tanjakan: Copernicus</string>

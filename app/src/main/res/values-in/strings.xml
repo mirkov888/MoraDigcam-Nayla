@@ -21,4 +21,9 @@
 
     <!-- Tile Quick Settings (T21.4) -->
     <string name="tile_start_ride_label">Mulai ride</string>
+
+    <!-- Public API untuk aplikasi lain (kompatibel OpenTracks, mati secara default) -->
+    <string name="public_api_start_label">Mulai rekaman (Public API)</string>
+    <string name="public_api_stop_label">Hentikan rekaman (Public API)</string>
+    <string name="public_api_marker_label">Buat marker (Public API)</string>
 </resources>

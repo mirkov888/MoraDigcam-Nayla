@@ -55,6 +55,8 @@
     <string name="ride_settings_light_reminder_minutes">Minutes before sunset</string>
     <string name="ride_settings_auto_export">Auto-export after ride</string>
     <string name="ride_settings_auto_export_description">Save GPX, KML and KMZ to Downloads/Mora RideCompUltimate when a ride is saved</string>
+    <string name="ride_settings_public_api">Public API for other apps (OpenTracks)</string>
+    <string name="ride_settings_public_api_description">Lets other apps (e.g. Tasker, Automate, a dashboard) start and stop a recording, create a marker, and receive live ride stats including your position. Only turn this on for apps you trust.</string>
     <string name="ride_settings_weather">Weather forecast</string>
     <string name="ride_settings_weather_description">Shown before a ride and in Training, with one alert during a ride when rain is likely. Your approximate location (±1 km) is sent to Open-Meteo when you prepare a ride or open Training, and about once an hour while you ride.</string>
     <string name="ride_settings_minutes">%1$d min</string>
@@ -235,6 +237,22 @@
     <string name="offline_maps_error_too_large">The map file is larger than 2 GB.</string>
     <string name="offline_maps_error_no_space">Not enough storage on this phone.</string>
     <string name="offline_maps_error_read">The map file cannot be read.</string>
+    <!-- Optional Mapsforge offline map (.map + XML render theme), beside MapLibre. -->
+    <string name="mapsforge_header">Mapsforge map (optional)</string>
+    <string name="mapsforge_hint">Open your own Mapsforge .map file with an optional custom XML render theme. MapLibre stays the map while riding; this is a preview of the Mapsforge file.</string>
+    <string name="mapsforge_source_label">Map source</string>
+    <string name="mapsforge_source_maplibre">MapLibre</string>
+    <string name="mapsforge_source_mapsforge">Mapsforge</string>
+    <string name="mapsforge_map_file">Map file: %1$s</string>
+    <string name="mapsforge_no_map_file">No .map file picked yet.</string>
+    <string name="mapsforge_pick_map">Pick .map file</string>
+    <string name="mapsforge_copying">Copying…</string>
+    <string name="mapsforge_theme_file">Theme: %1$s</string>
+    <string name="mapsforge_no_theme_file">No custom theme; the internal Mapsforge theme is used.</string>
+    <string name="mapsforge_pick_theme">Pick theme XML (optional)</string>
+    <string name="mapsforge_remove_theme">Remove custom theme</string>
+    <string name="mapsforge_fallback">The Mapsforge file is missing or cannot be opened, so MapLibre stays in use. Pick the .map file again.</string>
+    <string name="mapsforge_preview_description">Mapsforge offline map preview</string>
     <string name="settings_offline_maps_none">None yet</string>
     <plurals name="settings_offline_maps_value">
         <item quantity="one">%1$d area · %2$s</item>
@@ -503,6 +521,12 @@
     <string name="display_theme_light_hint">Often easier to read in bright sun.</string>
     <string name="display_theme_system">Follow phone</string>
     <string name="display_theme_system_hint">Dark or light as your phone is set.</string>
+    <string name="display_frame_meter">Frame meter</string>
+    <string name="display_frame_refresh">Display refresh rate: %1$s Hz</string>
+    <string name="display_frame_collecting">Collecting frames…</string>
+    <string name="display_frame_stats">Frame work p50 %1$s ms · p95 %2$s ms · %3$s%% within 8.3 ms (%4$d frames)</string>
+    <string name="display_frame_hint">Measured on this screen while it is open. It shows frame work against the 120 Hz budget; it does not prove the whole app runs at 120 fps.</string>
+    <string name="display_frame_reset">Reset measurement</string>
 
     <!-- T27.3b -->
     <string name="elevation_source" translatable="false">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</string>

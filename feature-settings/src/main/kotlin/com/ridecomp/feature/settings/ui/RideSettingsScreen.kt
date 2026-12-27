@@ -78,6 +78,12 @@ fun RideSettingsScreen(settings: RideSettings, onEvent: (RideSettingsUiEvent) ->
                     isChecked = settings.isAutoExportEnabled,
                     onCheckedChange = { onEvent(RideSettingsUiEvent.AutoExportEnabled(it)) },
                 )
+                SwitchRow(
+                    label = stringResource(R.string.ride_settings_public_api),
+                    description = stringResource(R.string.ride_settings_public_api_description),
+                    isChecked = settings.isPublicApiEnabled,
+                    onCheckedChange = { onEvent(RideSettingsUiEvent.PublicApiEnabled(it)) },
+                )
                 ChoiceChips(
                     label = stringResource(R.string.ride_settings_auto_lap),
                     choices = offOr(

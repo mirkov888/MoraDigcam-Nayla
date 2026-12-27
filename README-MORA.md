@@ -94,3 +94,10 @@ Dibuat oleh Mora, berdasarkan RideComp karya Wahyu Rama.
   migrasi database v19→v20, profil kustom tidak disentuh.
 - UI dipoles satu bahasa pink pastel/plum gelap: aksen, kartu, bottom nav, radius dan spacing
   konsisten; tombol tetap ≥48dp (target sentuh utama 56dp). Fungsi tidak diubah.
+
+
+## Stage 3 + animasi 120Hz (0.13.0-mora.9)
+
+- Public API kompatibel OpenTracks (default OFF di Settings > Ride): StartRecording/StopRecording/CreateMarker + Dashboard live stats broadcast 1 dtk.
+- Peta offline Mapsforge .map + tema XML opsional di Settings peta, berdampingan MapLibre (pratinjau renderer asli).
+- Animasi UI: request refresh rate tertinggi, transisi fade 150ms, animasi draw/graphicsLayer, Frame Meter di Settings > Display (p50/p95/%<=8,3ms). Target 120fps, belum diklaim tercapai tanpa ukur di HP.

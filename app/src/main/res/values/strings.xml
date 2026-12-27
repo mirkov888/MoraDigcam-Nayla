@@ -24,4 +24,9 @@
 
     <!-- Quick Settings tile (T21.4) -->
     <string name="tile_start_ride_label">Start ride</string>
+
+    <!-- Public API for other apps (OpenTracks-compatible, off by default) -->
+    <string name="public_api_start_label">Start recording (Public API)</string>
+    <string name="public_api_stop_label">Stop recording (Public API)</string>
+    <string name="public_api_marker_label">Create marker (Public API)</string>
 </resources>

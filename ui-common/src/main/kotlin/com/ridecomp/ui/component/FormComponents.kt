@@ -31,11 +31,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -49,6 +54,7 @@ import androidx.compose.ui.unit.Dp
 import com.ridecomp.ui.preview.RideCompPreview
 import com.ridecomp.ui.preview.ThemePreviews
 import com.ridecomp.ui.theme.RideCompDimens
+import com.ridecomp.ui.theme.RideCompMotion
 import com.ridecomp.ui.theme.RideCompTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -74,12 +80,14 @@ fun <T> ChoiceChips(
     /** Equal-width chips in rows of this many (13-UI-SCREENS #5: 5 profiles, 3 screen modes); null = wrap. */
     columns: Int? = null,
 ) {
+    val heading = remember(label) { label.uppercase() }
+    val rows = remember(choices, columns) { columns?.let { choices.chunked(it) } ?: emptyList() }
     Column(
         modifier = modifier.fillMaxWidth().padding(horizontal = horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(RideCompDimens.spacingS),
     ) {
         Text(
-            text = label.uppercase(),
+            text = heading,
             style = RideCompTheme.typography.dataLabel,
             color = RideCompTheme.colors.textSecondary,
         )
@@ -98,7 +106,7 @@ fun <T> ChoiceChips(
                 modifier = Modifier.selectableGroup(),
                 verticalArrangement = Arrangement.spacedBy(RideCompDimens.spacingS),
             ) {
-                choices.chunked(columns).forEach { row ->
+                rows.forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(RideCompDimens.spacingS)) {
                         row.forEach { choice ->
                             OptionChip(
@@ -130,19 +138,35 @@ private fun <T> OptionChip(
     isCompact: Boolean,
 ) {
     val colors = RideCompTheme.colors
-    val shape = RoundedCornerShape(RideCompDimens.cornerRadiusSmall)
-    val background by animateColorAsState(if (isSelected) colors.accentTint else colors.surface, label = "chip")
-    val border by animateColorAsState(if (isSelected) colors.accent else colors.surface, label = "chipBorder")
+    val shape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusSmall) }
+    // Not delegated: read inside drawBehind, so a selection change redraws the two affected chips
+    // per frame instead of recomposing every chip in the group at the display rate.
+    val background = animateColorAsState(
+        if (isSelected) colors.accentTint else colors.surface,
+        animationSpec = RideCompMotion.fast(),
+        label = "chip",
+    )
+    val border = animateColorAsState(
+        if (isSelected) colors.accent else colors.surface,
+        animationSpec = RideCompMotion.fast(),
+        label = "chipBorder",
+    )
     Box(
         modifier = modifier
             .heightIn(min = RideCompDimens.touchTargetMin)
             .clip(shape)
-            .background(background)
-            .border(
-                width = RideCompDimens.borderSelected,
-                color = border,
-                shape = shape,
-            )
+            .drawBehind {
+                drawRect(background.value)
+                val stroke = RideCompDimens.borderSelected.toPx()
+                val radius = CornerRadius(RideCompDimens.cornerRadiusSmall.toPx())
+                drawRoundRect(
+                    color = border.value,
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    cornerRadius = radius,
+                    style = Stroke(stroke),
+                )
+            }
             .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(choice.value) }
             .padding(horizontal = if (isCompact) RideCompDimens.spacingXs else RideCompDimens.spacingM),
         contentAlignment = Alignment.Center,
@@ -161,18 +185,43 @@ private fun <T> OptionChip(
 @Composable
 fun RideCompToggle(isChecked: Boolean, modifier: Modifier = Modifier) {
     val colors = RideCompTheme.colors
-    val track by animateColorAsState(if (isChecked) colors.ok else colors.divider, label = "toggleTrack")
-    val knob by animateColorAsState(if (isChecked) colors.bg else colors.textSecondary, label = "toggleKnob")
-    val position by animateFloatAsState(if (isChecked) 1f else -1f, label = "togglePosition")
+    // None of these are delegated: colours are read in drawBehind and the knob offset in graphicsLayer,
+    // so the slide runs in the draw phase only. Animating BiasAlignment instead re-ran layout per frame,
+    // and delegated colours recomposed the toggle (often inside a scrolling settings list) per frame.
+    val track = animateColorAsState(
+        if (isChecked) colors.ok else colors.divider,
+        animationSpec = RideCompMotion.fast(),
+        label = "toggleTrack",
+    )
+    val knob = animateColorAsState(
+        if (isChecked) colors.bg else colors.textSecondary,
+        animationSpec = RideCompMotion.fast(),
+        label = "toggleKnob",
+    )
+    val position = animateFloatAsState(
+        if (isChecked) 1f else -1f,
+        animationSpec = RideCompMotion.snappy(),
+        label = "togglePosition",
+    )
     Box(
         modifier = modifier
             .size(width = RideCompDimens.toggleWidth, height = RideCompDimens.toggleHeight)
             .clip(CircleShape)
-            .background(track)
+            .drawBehind { drawRect(track.value) }
             .padding(RideCompDimens.toggleKnobInset),
-        contentAlignment = BiasAlignment(horizontalBias = position, verticalBias = 0f),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(modifier = Modifier.size(RideCompDimens.toggleKnobSize).background(knob, CircleShape))
+        Box(
+            modifier = Modifier
+                .size(RideCompDimens.toggleKnobSize)
+                .graphicsLayer {
+                    // Half the free travel each way from centre; GraphicsLayerScope is a Density.
+                    val travel = (RideCompDimens.toggleWidth - RideCompDimens.toggleKnobSize -
+                        RideCompDimens.toggleKnobInset * 2).toPx()
+                    translationX = position.value * travel / 2
+                }
+                .drawBehind { drawCircle(knob.value) },
+        )
     }
 }
 
@@ -226,18 +275,21 @@ fun RideCompTextField(
     isPassword: Boolean = false,
 ) {
     val colors = RideCompTheme.colors
-    val shape = RoundedCornerShape(RideCompDimens.cornerRadiusSmall)
-    val textStyle = (if (isLarge) RideCompTheme.typography.title else RideCompTheme.typography.cardTitle)
-        .copy(color = colors.textPrimary)
+    val shape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusSmall) }
+    val heading = remember(label) { label.uppercase() }
+    val baseStyle = if (isLarge) RideCompTheme.typography.title else RideCompTheme.typography.cardTitle
+    val textStyle = remember(baseStyle, colors.textPrimary) { baseStyle.copy(color = colors.textPrimary) }
+    val cursorBrush = remember(colors.accent) { SolidColor(colors.accent) }
+    val options = remember(keyboardType) { KeyboardOptions(keyboardType = keyboardType) }
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(RideCompDimens.spacingXs)) {
-        Text(text = label.uppercase(), style = RideCompTheme.typography.dataLabel, color = colors.textSecondary)
+        Text(text = heading, style = RideCompTheme.typography.dataLabel, color = colors.textSecondary)
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
             textStyle = textStyle,
-            cursorBrush = SolidColor(colors.accent),
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            cursorBrush = cursorBrush,
+            keyboardOptions = options,
             visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
             modifier = Modifier
                 .fillMaxWidth()
@@ -343,9 +395,10 @@ fun <T> PickerDialog(
     onPick: (T) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val dialogShape = remember { RoundedCornerShape(RideCompDimens.cornerRadiusCard) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(RideCompDimens.cornerRadiusCard),
+        shape = dialogShape,
         title = { Text(title, style = RideCompTheme.typography.cardTitle, color = RideCompTheme.colors.textPrimary) },
         text = {
             LazyColumn {
