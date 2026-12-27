@@ -58,11 +58,11 @@ jobs:
           if [ -n "$MORA_KEYSTORE_BASE64" ]; then
             echo "$MORA_KEYSTORE_BASE64" | base64 -d > mora-release.keystore
             cat > keystore.properties <<EOF
-storeFile=mora-release.keystore
-storePassword=$MORA_KEYSTORE_PASSWORD
-keyAlias=$MORA_KEY_ALIAS
-keyPassword=$MORA_KEY_PASSWORD
-EOF
+          storeFile=mora-release.keystore
+          storePassword=$MORA_KEYSTORE_PASSWORD
+          keyAlias=$MORA_KEY_ALIAS
+          keyPassword=$MORA_KEY_PASSWORD
+          EOF
             echo "SIGNING=release" >> "$GITHUB_ENV"
           else
             echo "::warning::Secrets signing kosong, build debug APK saja."
