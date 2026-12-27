@@ -56,6 +56,7 @@ import com.ridecomp.core.usecase.ExportActivityUseCase
 import com.ridecomp.core.usecase.ExportFileStore
 import com.ridecomp.core.usecase.ExportFitUseCase
 import com.ridecomp.core.usecase.ExportGpxUseCase
+import com.ridecomp.core.usecase.ExportKmlUseCase
 import com.ridecomp.core.usecase.ExportedFileHandler
 import com.ridecomp.core.usecase.ExtendTrainingToTodayUseCase
 import com.ridecomp.core.usecase.FindDueComponentsUseCase
@@ -300,6 +301,7 @@ val useCaseModule = module {
     factory { EstimateFtpUseCase(get(), get(), get(), get()) }
     factory { ExportFitUseCase(get(), get(), get(), get(), get()) }
     factory { ExportGpxUseCase(get(), get(), get()) }
+    factory { ExportKmlUseCase(get(), get(), get()) }
     factory { ObserveProfileUseCase(get()) }
     factory { HasProfileUseCase(get()) }
     factory { ObserveHasProfileUseCase(get()) }
@@ -422,7 +424,7 @@ val useCaseModule = module {
     factory { DeleteRouteUseCase(get()) }
     factory { ReverseRouteUseCase(get(), get(), get()) }
     factory { SaveRideAsRouteUseCase(get(), get(), get(), get()) }
-    factory { ExportActivityUseCase(get(), get()) }
+    factory { ExportActivityUseCase(get(), get(), get()) }
     factory { ShareActivityFileUseCase(get(), get()) }
     factory { SaveActivityFileUseCase(get(), get()) }
     factory { SuggestExportFileNameUseCase(get(), get()) }

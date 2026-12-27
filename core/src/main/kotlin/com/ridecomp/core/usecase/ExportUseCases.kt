@@ -5,6 +5,8 @@ import com.ridecomp.core.engine.export.ByteSink
 import com.ridecomp.core.engine.export.FitActivityWriter
 import com.ridecomp.core.engine.export.FitSport
 import com.ridecomp.core.engine.export.GpxWriter
+import com.ridecomp.core.engine.export.KmlWriter
+import com.ridecomp.core.engine.export.KmzPacker
 import com.ridecomp.core.model.Activity
 import com.ridecomp.core.model.RideEventType
 import com.ridecomp.core.model.RideSample
@@ -42,6 +44,8 @@ public interface ExportedFileHandler {
 public enum class ExportFormat(public val extension: String, public val mimeType: String) {
     FIT("fit", "application/octet-stream"),
     GPX("gpx", "application/gpx+xml"),
+    KML("kml", "application/vnd.google-earth.kml+xml"),
+    KMZ("kmz", "application/vnd.google-earth.kmz"),
 }
 
 /** An exported file ready to be shared or saved. */
@@ -186,6 +190,32 @@ public class ExportGpxUseCase(
         }
         return result.fold(
             onSuccess = { ExportedFile(it, fileName, ExportFormat.GPX).asSuccess() },
+            onFailure = { ExportError.WRITE_FAILED.asFailure() },
+        )
+    }
+}
+
+/** KML/KMZ export (OpenTracks-style, for Google Earth/OsmAnd). KMZ packs the KML as doc.kml. */
+public class ExportKmlUseCase(
+    private val repository: ActivityRepository,
+    private val store: ExportFileStore,
+    private val zone: ZoneId,
+) {
+    public suspend operator fun invoke(activityId: Long, format: ExportFormat): Outcome<ExportedFile, ExportError> {
+        require(format == ExportFormat.KML || format == ExportFormat.KMZ)
+        val activity = repository.get(activityId) ?: return ExportError.NOT_FOUND.asFailure()
+        val fileName = ExportFileNames.of(activity, format, zone)
+        val result = runCatchingCancellable {
+            val buffer = java.io.ByteArrayOutputStream()
+            val writer = KmlWriter(object : ByteSink { override fun write(bytes: ByteArray) { buffer.write(bytes) } })
+            writer.begin(activity.name)
+            repository.forEachSample(activity.id, writer::addPoint)
+            writer.end()
+            val bytes = if (format == ExportFormat.KMZ) KmzPacker.pack(buffer.toByteArray()) else buffer.toByteArray()
+            store.write(fileName, bytes)
+        }
+        return result.fold(
+            onSuccess = { ExportedFile(it, fileName, format).asSuccess() },
             onFailure = { ExportError.WRITE_FAILED.asFailure() },
         )
     }

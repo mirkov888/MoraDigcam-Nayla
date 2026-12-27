@@ -128,6 +128,10 @@
     <string name="detail_save_fit_subtitle">Simpan salinan di HP ini</string>
     <string name="detail_send_gpx_title">Kirim file GPX</string>
     <string name="detail_send_gpx_subtitle">Untuk Komoot atau aplikasi peta</string>
+    <string name="detail_send_kml_title">Kirim file KML</string>
+    <string name="detail_send_kml_subtitle">Untuk Google Earth atau OsmAnd (gaya OpenTracks)</string>
+    <string name="detail_send_kmz_title">Kirim file KMZ</string>
+    <string name="detail_send_kmz_subtitle">KML terkemas, untuk Google Earth</string>
     <string name="detail_strava_help_subtitle">Tanpa menautkan akun</string>
     <string name="detail_create_segment_subtitle">Pilih bagian ride ini di grafik</string>
     <string name="detail_save_as_route_title">Jadikan rute</string>

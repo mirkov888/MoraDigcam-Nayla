@@ -435,6 +435,18 @@ private fun ExportSection(
                 leading = { IconTile(UiR.drawable.ic_map) },
             )
             ListCardRow(
+                title = stringResource(R.string.detail_send_kml_title),
+                subtitle = stringResource(R.string.detail_send_kml_subtitle),
+                onClick = guarded { onEvent(ActivityDetailUiEvent.Share(ExportFormat.KML)) },
+                leading = { IconTile(UiR.drawable.ic_map) },
+            )
+            ListCardRow(
+                title = stringResource(R.string.detail_send_kmz_title),
+                subtitle = stringResource(R.string.detail_send_kmz_subtitle),
+                onClick = guarded { onEvent(ActivityDetailUiEvent.Share(ExportFormat.KMZ)) },
+                leading = { IconTile(UiR.drawable.ic_map) },
+            )
+            ListCardRow(
                 title = stringResource(R.string.detail_strava_help),
                 subtitle = stringResource(R.string.detail_strava_help_subtitle),
                 onClick = onOpenStravaHelp,

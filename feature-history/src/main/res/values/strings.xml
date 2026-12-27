@@ -130,6 +130,10 @@
     <string name="detail_save_fit_subtitle">Keep a copy on this phone</string>
     <string name="detail_send_gpx_title">Send GPX file</string>
     <string name="detail_send_gpx_subtitle">For Komoot or map apps</string>
+    <string name="detail_send_kml_title">Send KML file</string>
+    <string name="detail_send_kml_subtitle">For Google Earth or OsmAnd (OpenTracks style)</string>
+    <string name="detail_send_kmz_title">Send KMZ file</string>
+    <string name="detail_send_kmz_subtitle">KML packed, for Google Earth</string>
     <string name="detail_strava_help_subtitle">Without linking your account</string>
     <string name="detail_create_segment_subtitle">Pick a part of this ride on the chart</string>
     <string name="detail_save_as_route_title">Make a route</string>

@@ -21,6 +21,7 @@ class ShareUseCasesTest {
     private val export = ExportActivityUseCase(
         ExportFitUseCase(repository, store, FakeClock(), ZoneOffset.UTC, FakeActivityProfileRepository()),
         ExportGpxUseCase(repository, store, ZoneOffset.UTC),
+        ExportKmlUseCase(repository, store, ZoneOffset.UTC),
     )
 
     @Test

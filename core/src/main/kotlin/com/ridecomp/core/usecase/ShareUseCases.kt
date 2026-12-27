@@ -9,11 +9,16 @@ import com.ridecomp.core.util.onSuccess
 import java.time.ZoneId
 
 /** Builds the requested file of a ride. */
-public class ExportActivityUseCase(private val exportFit: ExportFitUseCase, private val exportGpx: ExportGpxUseCase) {
+public class ExportActivityUseCase(
+    private val exportFit: ExportFitUseCase,
+    private val exportGpx: ExportGpxUseCase,
+    private val exportKml: ExportKmlUseCase,
+) {
     public suspend operator fun invoke(activityId: Long, format: ExportFormat): Outcome<ExportedFile, ExportError> =
         when (format) {
             ExportFormat.FIT -> exportFit(activityId)
             ExportFormat.GPX -> exportGpx(activityId)
+            ExportFormat.KML, ExportFormat.KMZ -> exportKml(activityId, format)
         }
 }
 

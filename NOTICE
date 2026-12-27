@@ -23,3 +23,13 @@ Third-party data attributions (unchanged from upstream):
   Protomaps, ODbL 1.0.
 - Climb/elevation data: Copernicus terms as documented upstream.
 - Weather: Open-Meteo, CC BY 4.0.
+
+OpenTracks / OSMDashboard integration (stage 1):
+- KML/KMZ track export added, inspired by OpenTracks
+  (https://codeberg.org/OpenTracksApp/OpenTracks, Apache License 2.0,
+  Copyright Dennis Guse and the OpenTracks contributors; itself derived
+  from Google My Tracks, Copyright 2010 Google Inc.) and OSMDashboard
+  (https://codeberg.org/OpenTracksApp/OSMDashboard, Apache License 2.0).
+  No source code was copied; the exporter is an original implementation.
+  GPS recording and BLE sensors stay single-source (RideComp engine);
+  OpenTracks code is not bundled to avoid duplicate tracking services.

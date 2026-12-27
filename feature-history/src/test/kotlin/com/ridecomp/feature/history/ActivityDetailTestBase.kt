@@ -32,6 +32,7 @@ import com.ridecomp.core.usecase.EstimateFtpUseCase
 import com.ridecomp.core.usecase.ExportActivityUseCase
 import com.ridecomp.core.usecase.ExportFitUseCase
 import com.ridecomp.core.usecase.ExportGpxUseCase
+import com.ridecomp.core.usecase.ExportKmlUseCase
 import com.ridecomp.core.usecase.GenerateDailyPlanUseCase
 import com.ridecomp.core.usecase.GetComparableRidesUseCase
 import com.ridecomp.core.usecase.GetGhostCandidatesUseCase
@@ -135,6 +136,7 @@ abstract class ActivityDetailTestBase {
         val export = ExportActivityUseCase(
             ExportFitUseCase(repository, store, FakeClock(), ZoneOffset.UTC, FakeActivityProfileRepository()),
             ExportGpxUseCase(repository, store, ZoneOffset.UTC),
+            ExportKmlUseCase(repository, store, ZoneOffset.UTC),
         )
         val useCases = ActivityDetailUseCases(
             observeActivity = ObserveActivityUseCase(repository),
