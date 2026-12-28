@@ -1,0 +1,1 @@
+Rebuild Mora RideComp 0.13.0-mora.11 setelah secret signing ditambahkan.
