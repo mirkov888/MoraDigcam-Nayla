@@ -26,10 +26,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Install platform dan build-tools
+      - name: Install platform dan build-tools (SDK runner)
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.2.12479018"
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.2.12479018"
 
       - name: Setup Rust Android
         uses: dtolnay/rust-toolchain@stable
@@ -37,15 +41,16 @@ jobs:
           targets: aarch64-linux-android,armv7-linux-androideabi
 
       - name: Test dan build Rust core
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           cargo install cargo-ndk --locked
           cd rust/mora-ride-core
           cargo test
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
           cargo ndk -t arm64-v8a -t armeabi-v7a -o ../../app/src/main/jniLibs build --release
           ls -lh ../../app/src/main/jniLibs/arm64-v8a/libmora_ride_core.so ../../app/src/main/jniLibs/armeabi-v7a/libmora_ride_core.so
 
-      - name: Signing dari Secrets (opsional)
+      - name: Signing dari Secrets (wajib)
         env:
           MORA_KEYSTORE_BASE64: ${{ secrets.MORA_KEYSTORE_BASE64 }}
           MORA_KEYSTORE_PASSWORD: ${{ secrets.MORA_KEYSTORE_PASSWORD }}
@@ -62,20 +67,19 @@ jobs:
           EOF
             echo "SIGNING=release" >> "$GITHUB_ENV"
           else
-            echo "::warning::Secrets signing kosong, build debug APK saja."
-            echo "SIGNING=debug" >> "$GITHUB_ENV"
+            echo "::error::Secrets signing kosong. Tambahkan MORA_KEYSTORE_BASE64, MORA_KEYSTORE_PASSWORD, MORA_KEY_ALIAS, MORA_KEY_PASSWORD di Settings > Secrets and variables > Actions."
+            exit 1
           fi
 
       - name: Build APK
         run: |
-          if [ "$SIGNING" = "release" ]; then
-            ./gradlew assembleRelease --stacktrace
-          else
-            ./gradlew assembleDebug --stacktrace
-          fi
+          ./gradlew assembleRelease --stacktrace
+          VERSION=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          APK=$(find app/build/outputs/apk -name '*release*.apk' | head -1)
+          cp "$APK" "MoraRideComp-v${VERSION}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MoraRideComp-APK
-          path: app/build/outputs/apk/**/*.apk
+          path: MoraRideComp-v*.apk
