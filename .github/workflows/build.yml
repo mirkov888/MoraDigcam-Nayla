@@ -83,3 +83,5 @@ jobs:
         with:
           name: MoraRideComp-APK
           path: MoraRideComp-v*.apk
+
+          retention-days: 2
